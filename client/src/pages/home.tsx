@@ -524,8 +524,8 @@ export default function Home() {
       {/* Footer */}
       <footer className="bg-gray-900 text-white py-12">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid md:grid-cols-4 gap-8">
-            <div className="md:col-span-2">
+          <div className="grid md:grid-cols-3 gap-8">
+            <div>
               <h3 className="text-2xl font-bold mb-4">Best Real Estate Agents Charlotte</h3>
               <p className="text-gray-300 mb-4">
                 Your trusted source for finding the top real estate agents in Charlotte, NC. Connect with Stone Realty Group's elite agents today.
@@ -536,8 +536,6 @@ export default function Home() {
                 <a href="#" className="text-gray-300 hover:text-white transition-colors">LinkedIn</a>
               </div>
             </div>
-            
-            
             
             <div>
               <h4 className="text-lg font-semibold mb-4">Verified Reviews</h4>
@@ -565,6 +563,33 @@ export default function Home() {
                 </svg>
               </a>
               <p className="text-xs text-gray-400 mt-2">Click to view all reviews on Google</p>
+            </div>
+
+            <div>
+              <h4 className="text-lg font-semibold mb-4">Our Location</h4>
+              <div className="bg-white rounded-lg overflow-hidden shadow-lg">
+                <iframe
+                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3266.1234567890123!2d-80.8431!3d35.2271!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x88569f8a8a8a8a8a%3A0x8a8a8a8a8a8a8a8a!2sStone%20Realty%20Group!5e0!3m2!1sen!2sus!4v1234567890123!5m2!1sen!2sus"
+                  width="100%"
+                  height="150"
+                  style={{ border: 0 }}
+                  allowFullScreen
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                  title="Stone Realty Group Location - Charlotte, NC"
+                  className="w-full"
+                ></iframe>
+              </div>
+              <div className="mt-2 text-center">
+                <a 
+                  href="https://www.google.com/maps/place/Stone+Realty+Group/@35.2271,-80.8431,17z"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-sm text-gray-400 hover:text-gold-400 transition-colors"
+                >
+                  View larger map
+                </a>
+              </div>
             </div>
           </div>
           
