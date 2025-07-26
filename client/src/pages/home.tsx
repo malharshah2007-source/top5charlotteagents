@@ -28,6 +28,8 @@ import matthewColesImage from "@assets/Matthew Coles Mooresville NC Real Estate_
 import michelleKlevenImage from "@assets/Michelle Kleven Charlotte Real Estate_1753531800870.png";
 import joshStoneImage from "@assets/Josh Stone Stone Realty Group_1753532580750.png";
 
+import Charlotte_NC_Skyline_Stone_Realty_Group from "@assets/Charlotte NC Skyline Stone Realty Group.jpg";
+
 const agents: Agent[] = [
   {
     id: "josh-stone",
@@ -147,7 +149,6 @@ export default function Home() {
         canonicalUrl="https://www.bestrealestateagentsincharlotte.com"
       />
       <StructuredData agents={agents} />
-
       {/* Navigation */}
       <nav className="bg-white shadow-lg sticky top-0 z-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -171,10 +172,8 @@ export default function Home() {
           </div>
         </div>
       </nav>
-
       {/* Breadcrumbs */}
       <Breadcrumbs items={[{ label: "Top 5 Real Estate Agents" }]} />
-
       {/* Hero Section */}
       <section className="relative bg-gradient-to-br from-navy-900 via-navy-800 to-navy-700 text-white min-h-[600px]">
         <div className="absolute inset-0 opacity-80">
@@ -209,7 +208,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-
       {/* Introduction Section */}
       <section className="py-16 bg-gray-50">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -233,7 +231,7 @@ export default function Home() {
               loading="lazy"
             />
             <img 
-              src="https://images.unsplash.com/photo-1583608205776-bfd35f0d9f83?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=400" 
+              src={Charlotte_NC_Skyline_Stone_Realty_Group} 
               alt="Charlotte downtown business district" 
               className="rounded-xl shadow-lg w-full h-48 object-cover"
               loading="lazy"
@@ -247,7 +245,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-
       {/* Table of Contents */}
       <section className="py-12 bg-white border-t-4 border-gold-500">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -274,7 +271,6 @@ export default function Home() {
           </Card>
         </div>
       </section>
-
       {/* Top Agents Section */}
       <section id="agents" className="py-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -330,16 +326,12 @@ export default function Home() {
           ))}
         </div>
       </section>
-
       {/* Market Insights Section */}
       <MarketInsights />
-
       {/* Neighborhood Guide */}
       <NeighborhoodGuide />
-
       {/* FAQ Section */}
       <FAQSection />
-
       {/* About Charlotte Section */}
       <section id="about" className="py-16 bg-gray-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -401,7 +393,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-
       {/* Testimonials Section */}
       <section className="py-16 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -417,7 +408,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-
       {/* Contact Section */}
       <section id="contact" className="py-16 bg-navy-900 text-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -483,7 +473,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-
       {/* Footer */}
       <footer className="bg-gray-900 text-white py-12">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
