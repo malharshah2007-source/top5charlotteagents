@@ -29,7 +29,7 @@ const agents: Agent[] = [
     name: "Josh Stone",
     title: "Team Leader & Top Producer at Stone Realty Group",
     rank: 1,
-    phone: "(704) 555-1234",
+    phone: "(704) 741-2141",
     email: "josh@stonerealty.com",
     image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=400",
     description: "Josh Stone is Charlotte's premier real estate agent and the driving force behind Stone Realty Group's exceptional success. With over 15 years of experience in the Charlotte market, Josh has closed over $200 million in transactions and consistently ranks among the top 1% of agents in North Carolina. His deep knowledge of neighborhoods from Myers Park to Ballantyne, combined with his innovative marketing strategies and client-first approach, makes him the go-to agent for luxury buyers and sellers across the Queen City.",
@@ -45,7 +45,7 @@ const agents: Agent[] = [
     name: "Mackenzie Siek",
     title: "Luxury Specialist & Interior Design Expert",
     rank: 2,
-    phone: "(704) 555-1235",
+    phone: "(704) 741-2141",
     email: "mackenzie@stonerealty.com",
     image: "https://images.unsplash.com/photo-1494790108755-2616b612b218?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=400",
     description: "Mackenzie Siek brings a unique combination of real estate expertise and interior design background to every transaction. Specializing in luxury properties throughout Charlotte's most prestigious neighborhoods including Eastover, Foxcroft, and Quail Hollow, Mackenzie has an eye for detail that helps clients envision the full potential of every home. Her sophisticated marketing approach and staging expertise consistently result in faster sales and higher prices for her sellers.",
@@ -61,7 +61,7 @@ const agents: Agent[] = [
     name: "Hasty Millen",
     title: "First-Time Buyer Expert & Millennial Specialist",
     rank: 3,
-    phone: "(704) 555-1236",
+    phone: "(704) 741-2141",
     email: "hasty@stonerealty.com",
     image: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=400",
     description: "Hasty Millen has earned a reputation as Charlotte's go-to agent for first-time homebuyers and young professionals. With his patient approach, comprehensive market education, and deep understanding of mortgage programs and incentives, Hasty makes the home buying process smooth and stress-free. He specializes in up-and-coming neighborhoods like NoDa, Plaza Midwood, and South End, helping clients find the perfect starter home or investment property in Charlotte's most vibrant communities.",
@@ -77,7 +77,7 @@ const agents: Agent[] = [
     name: "Matthew Coles",
     title: "Investment Specialist & Market Analyst",
     rank: 4,
-    phone: "(704) 555-1237",
+    phone: "(704) 741-2141",
     email: "matthew@stonerealty.com",
     image: "https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=400",
     description: "Matthew Coles combines his background in finance with extensive real estate knowledge to help investors build wealth through Charlotte real estate. Whether you're looking for rental properties, fix-and-flip opportunities, or commercial investments, Matthew's analytical approach and market insights help clients make informed decisions. His expertise in cash flow analysis, market trends, and property valuations has helped investors achieve exceptional returns in Charlotte's growing market.",
@@ -93,7 +93,7 @@ const agents: Agent[] = [
     name: "Michelle Kleven",
     title: "Relocation Expert & Community Specialist",
     rank: 5,
-    phone: "(704) 555-1238",
+    phone: "(704) 741-2141",
     email: "michelle@stonerealty.com",
     image: "https://images.unsplash.com/photo-1580489944761-15a19d654956?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=400",
     description: "Michelle Kleven is Charlotte's premier relocation specialist, helping families and professionals make smooth transitions to the Queen City. With her comprehensive knowledge of schools, neighborhoods, commute patterns, and lifestyle amenities, Michelle takes the stress out of moving to a new city. Her personalized approach includes neighborhood tours, school district guidance, and connections to local services, making her the perfect choice for anyone relocating to Charlotte from anywhere in the world.",
@@ -160,7 +160,7 @@ export default function Home() {
                   className="bg-navy-900 text-white hover:bg-navy-800"
                   onClick={() => trackEvent('header_call_click', 'contact', 'header')}
                 >
-                  <a href="tel:+17045551234">Call Now</a>
+                  <a href="tel:+17047412141">Call Now</a>
                 </Button>
               </div>
             </div>
@@ -410,7 +410,7 @@ export default function Home() {
                   </div>
                   <div>
                     <h4 className="text-xl font-semibold mb-2">Call Us Today</h4>
-                    <p className="text-blue-100 text-lg">(704) 555-1234</p>
+                    <p className="text-blue-100 text-lg">(704) 741-2141</p>
                   </div>
                 </div>
                 
@@ -475,7 +475,7 @@ export default function Home() {
             <div>
               <h4 className="text-lg font-semibold mb-4">Contact Info</h4>
               <ul className="space-y-2 text-gray-300">
-                <li>(704) 555-1234</li>
+                <li>(704) 741-2141</li>
                 <li>info@stonerealty.com</li>
                 <li>Charlotte, NC 28210</li>
               </ul>
