@@ -164,7 +164,7 @@ export default function Home() {
           <div className="nav-flex flex justify-between items-center h-16">
             <div className="flex-shrink-0">
               <a href="/" className="hover:opacity-80 transition-opacity" aria-label="Return to homepage - Best Real Estate Agents in Charlotte">
-                <h1 className="text-xl font-bold text-navy-900">Best Real Estate Agents in Charlotte</h1>
+                <div className="text-xl font-bold text-navy-900">Best Real Estate Agents in Charlotte</div>
               </a>
             </div>
             <div className="hidden md:block">
@@ -201,10 +201,10 @@ export default function Home() {
         <div className="absolute inset-0 bg-black/20"></div>
         <div className="container relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 flex items-center min-h-[600px]">
           <div className="hero-content text-center w-full bg-gray-900/60 backdrop-blur-sm rounded-2xl p-6 md:p-9 max-w-3xl mx-auto">
-            <h2 className="hero-title text-3xl md:text-5xl font-bold mb-6 leading-tight text-white">
+            <div className="hero-title text-3xl md:text-5xl font-bold mb-6 leading-tight text-white">
               Top 5 Best Real Estate Agents in{" "}
               <span className="text-gold-400">Charlotte NC</span> 2025
-            </h2>
+            </div>
             <p className="hero-subtitle text-xl md:text-2xl mb-8 text-gray-100 max-w-3xl mx-auto">
               Meet the elite real estate professionals who consistently deliver exceptional results for buyers and sellers in the Queen City
             </p>
@@ -225,7 +225,7 @@ export default function Home() {
       <section className="py-8 bg-white">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h1 className="text-4xl md:text-5xl font-bold text-navy-900 mb-4">
-            Charlotte's Top Real Estate Agents
+            Charlotte's Top 5 Real Estate Agents
           </h1>
           <p className="text-xl md:text-2xl text-gray-700 font-medium">
             Vetted by performance. Trusted by locals. Powered by Stone Realty Group.
