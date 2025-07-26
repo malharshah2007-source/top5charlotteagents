@@ -195,7 +195,6 @@ export default function Home() {
             decoding="async"
             width="900"
             height="600"
-
           />
         </div>
         <div className="absolute inset-0 bg-black/20"></div>
