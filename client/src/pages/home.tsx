@@ -80,7 +80,7 @@ const agents: Agent[] = [
   {
     id: "matthew-coles",
     name: "Matthew Coles",
-    title: "Belmont Resident & Lake Wylie Specialist",
+    title: "Results-Driven Realtor with a Passion for People",
     rank: 4,
     phone: "(704) 741-3281",
     email: "matthew@stonerealty.com",
