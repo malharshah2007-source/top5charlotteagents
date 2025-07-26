@@ -2,7 +2,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { ArrowLeft, Calendar, User } from "lucide-react";
-import rankingLogo from "@assets/real_estate_agent_rankings_white (1)_1753540702721.png";
+import rankingLogo from "@assets/real_estate_agent_rankings_white (1)_1753544056768.png";
 
 export default function WhitePapers() {
   return (
@@ -233,13 +233,11 @@ export default function WhitePapers() {
               Your trusted source for finding the top real estate agents in Charlotte, NC.
             </p>
             <div className="mb-4 flex justify-center">
-              <div className="h-48 overflow-hidden flex items-center">
-                <img 
-                  src={rankingLogo}
-                  alt="Real Estate Agent Rankings"
-                  className="h-64 w-auto max-w-[600px] opacity-70 hover:opacity-100 transition-opacity object-center"
-                />
-              </div>
+              <img 
+                src={rankingLogo}
+                alt="Real Estate Agent Rankings"
+                className="h-32 w-auto max-w-[400px] opacity-70 hover:opacity-100 transition-opacity"
+              />
             </div>
             <p className="text-gray-300">
               &copy; 2025 Best Real Estate Agents Charlotte. All rights reserved. | Powered by Stone Realty Group
