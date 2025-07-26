@@ -408,11 +408,11 @@ export default function Home() {
       {/* Top Agents Section */}
       <section id="agents" className="py-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          {agents.map((agent) => (
-            <div key={agent.id}>
+          {agents.map((agent, index) => (
+            <div key={agent.id} className={index > 0 ? "mt-20" : ""}>
               <AgentCard agent={agent} />
               {/* Client Testimonials for Each Agent */}
-              <Card className="mt-8 border-l-4 border-gold-500">
+              <Card className="mt-4 mb-12 border-l-4 border-gold-500">
                 <CardContent className="p-6">
                   {agent.id === "josh-stone" && (
                     <ExpandableReview 
