@@ -58,7 +58,7 @@ Submitted at: ${new Date().toLocaleString()}
 
   return await sendEmail({
     to: 'Hello@mattstoneteam.com',
-    from: 'noreply@replit.com', // Using verified Replit sender
+    from: 'hello@mattstoneteam.com', // Using verified SendGrid sender
     subject: `New Contact Form Submission from ${data.name}`,
     text: emailText,
     html: emailHtml,
