@@ -16,6 +16,8 @@ import MooresvilleMarketUpdate from "@/pages/market-updates/mooresville";
 import UptownCharlotteMarketUpdate from "@/pages/market-updates/uptown-charlotte";
 import BelmontMarketUpdate from "@/pages/market-updates/belmont";
 import DavidsonMarketUpdate from "@/pages/market-updates/davidson";
+import { CookieConsent } from "@/components/cookie-consent";
+import { AccessibilityTools } from "@/components/accessibility-tools";
 
 function Router() {
   return (
@@ -37,12 +39,20 @@ function Router() {
 }
 
 function App() {
-
   return (
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
+        {/* Skip link for accessibility */}
+        <a href="#main-content" className="skip-link">
+          Skip to main content
+        </a>
+        
         <Router />
         <Toaster />
+        
+        {/* Global Components */}
+        <CookieConsent />
+        <AccessibilityTools />
       </TooltipProvider>
     </QueryClientProvider>
   );

@@ -184,7 +184,7 @@ export default function Home() {
       {/* Breadcrumbs */}
       <Breadcrumbs items={[{ label: "Top 5 Real Estate Agents" }]} />
       {/* Hero Section */}
-      <section className="relative bg-gradient-to-br from-navy-900 via-navy-800 to-navy-700 text-white min-h-[600px]">
+      <section id="main-content" className="relative bg-gradient-to-br from-navy-900 via-navy-800 to-navy-700 text-white min-h-[600px]">
         <div className="absolute inset-0 opacity-80">
           <img 
             src={charlotteHomeImage} 

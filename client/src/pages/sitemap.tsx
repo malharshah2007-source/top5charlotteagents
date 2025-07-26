@@ -37,6 +37,45 @@ export default function Sitemap() {
     }
   ];
 
+  const marketUpdatePages = [
+    {
+      title: "Charlotte Market Update",
+      url: "/market-updates/charlotte",
+      description: "Charlotte Real Estate: Balanced, Strong & Still Growing",
+      lastModified: "2025-01-26"
+    },
+    {
+      title: "Fort Mill Market Update",
+      url: "/market-updates/fort-mill",
+      description: "Fort Mill Market Heats Up with Double-Digit Gains",
+      lastModified: "2025-01-26"
+    },
+    {
+      title: "Mooresville Market Update",
+      url: "/market-updates/mooresville",
+      description: "Mooresville Market on a Positive Track with Growing Opportunities",
+      lastModified: "2025-01-26"
+    },
+    {
+      title: "Uptown Charlotte Market Update",
+      url: "/market-updates/uptown-charlotte",
+      description: "Uptown Condo Market Shows Resilience Amid Higher Inventory",
+      lastModified: "2025-01-26"
+    },
+    {
+      title: "Belmont Market Update",
+      url: "/market-updates/belmont",
+      description: "Belmont's Buyer-Friendly Market Offers Opportunities",
+      lastModified: "2025-01-26"
+    },
+    {
+      title: "Davidson Market Update",
+      url: "/market-updates/davidson",
+      description: "Davidson's Market Delivers: High Demand, Higher Equity",
+      lastModified: "2025-01-26"
+    }
+  ];
+
   const siteAnchors = [
     {
       title: "Market Insights",
@@ -117,6 +156,40 @@ export default function Sitemap() {
             <h2 className="text-3xl font-bold text-navy-900 mb-8">Main Pages</h2>
             <div className="grid gap-6">
               {sitePages.map((page, index) => (
+                <Card key={index} className="hover:shadow-lg transition-shadow">
+                  <CardContent className="p-6">
+                    <div className="flex items-center justify-between">
+                      <div className="flex-1">
+                        <h3 className="text-xl font-semibold text-navy-900 mb-2">
+                          <a 
+                            href={page.url} 
+                            className="hover:text-gold-600 transition-colors inline-flex items-center"
+                          >
+                            {page.title}
+                            <ExternalLink className="w-4 h-4 ml-2" />
+                          </a>
+                        </h3>
+                        <p className="text-gray-600 mb-2">{page.description}</p>
+                        <p className="text-sm text-gray-400">
+                          URL: <code className="bg-gray-100 px-2 py-1 rounded">{page.url}</code>
+                        </p>
+                      </div>
+                      <div className="text-right text-sm text-gray-500">
+                        <p>Last Modified:</p>
+                        <p>{page.lastModified}</p>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+          </div>
+
+          {/* Market Update Pages */}
+          <div>
+            <h2 className="text-3xl font-bold text-navy-900 mb-8">Market Analysis Pages</h2>
+            <div className="grid gap-6">
+              {marketUpdatePages.map((page, index) => (
                 <Card key={index} className="hover:shadow-lg transition-shadow">
                   <CardContent className="p-6">
                     <div className="flex items-center justify-between">
