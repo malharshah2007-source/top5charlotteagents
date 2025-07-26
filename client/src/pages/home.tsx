@@ -22,6 +22,7 @@ import { NeighborhoodGuide } from "@/components/neighborhood-guide";
 import { MarketInsights } from "@/components/market-insights";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import charlotteHomeImage from "@assets/Dilworth Charlotte Home_1753521333641.jpg";
+import hastyMillenImage from "@assets/Hasty Millen Charlotte Real Estate Agent_1753525128748.jpg";
 
 const agents: Agent[] = [
   {
@@ -63,7 +64,7 @@ const agents: Agent[] = [
     rank: 3,
     phone: "(704) 389-9956",
     email: "hasty@stonerealty.com",
-    image: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=400",
+    image: hastyMillenImage,
     description: "Hasty Millen has earned a reputation as Charlotte's go-to agent for first-time homebuyers and young professionals. With his patient approach, comprehensive market education, and deep understanding of mortgage programs and incentives, Hasty makes the home buying process smooth and stress-free. He specializes in up-and-coming neighborhoods like NoDa, Plaza Midwood, and South End, helping clients find the perfect starter home or investment property in Charlotte's most vibrant communities.",
     stats: {
       volume: "250+",
