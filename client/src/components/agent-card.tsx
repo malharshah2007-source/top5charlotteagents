@@ -25,6 +25,15 @@ function getStatsLabel(agent: Agent, statType: 'volume' | 'transactions' | 'expe
     }
   }
   
+  // Special labels for Matthew Coles (agent ID: matthew-coles)
+  if (agent.id === 'matthew-coles') {
+    switch (statType) {
+      case 'volume': return 'Recent Sales';
+      case 'transactions': return 'Price Range';
+      case 'experience': return 'Average Price';
+    }
+  }
+  
   // Default labels for other agents
   switch (statType) {
     case 'volume': return 'Sales Volume';
