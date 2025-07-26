@@ -1,0 +1,106 @@
+# Replit.md
+
+## Overview
+
+This is a comprehensive real estate website showcasing Charlotte's top 5 real estate agents with advanced SEO optimization and AI search visibility. Built with React/TypeScript frontend and Express.js backend, it features professional agent profiles, market insights, neighborhood guides, FAQ sections, and lead generation systems optimized for search engines and AI platforms.
+
+## Recent Changes (January 2025)
+
+✓ Enhanced SEO with comprehensive structured data (Organization, FAQPage, LocalBusiness schemas)
+✓ Added Google Analytics integration with conversion tracking
+✓ Implemented neighborhood guide with local market data
+✓ Created market insights section with real-time statistics
+✓ Built FAQ section optimized for AI search queries
+✓ Enhanced meta tags for social media and search optimization
+✓ Added breadcrumb navigation for better UX and SEO
+✓ Implemented call-to-action sections for lead generation
+
+## User Preferences
+
+Preferred communication style: Simple, everyday language.
+
+## System Architecture
+
+### Frontend Architecture
+- **Framework**: React 18 with TypeScript
+- **Build Tool**: Vite for development and production builds
+- **UI Framework**: Shadcn/ui components built on Radix UI primitives
+- **Styling**: Tailwind CSS with custom design system (navy/gold color scheme)
+- **Routing**: Wouter for client-side routing
+- **State Management**: TanStack Query for server state management
+- **Forms**: React Hook Form with Zod validation
+
+### Backend Architecture
+- **Runtime**: Node.js with Express.js
+- **Language**: TypeScript with ES modules
+- **API Style**: RESTful endpoints
+- **Data Storage**: In-memory storage (MemStorage class) with interface for future database integration
+- **Development**: Vite middleware integration for seamless dev experience
+
+### Key Components
+
+#### Frontend Components
+- **AgentCard**: Displays individual agent profiles with stats and contact info
+- **ContactForm**: Lead capture form with validation and submission handling
+- **SEOHead**: Dynamic meta tag management for search optimization
+- **StructuredData**: JSON-LD schema markup for rich search results
+- **TestimonialCard**: Customer review display component
+
+#### Backend Components
+- **Storage Interface**: Abstracted data layer supporting in-memory and future database implementations
+- **Routes**: Contact form submission and admin endpoints
+- **Schema Validation**: Shared Zod schemas between frontend and backend
+
+## Data Flow
+
+1. **Contact Form Submission**:
+   - User fills out contact form on frontend
+   - React Hook Form validates data using Zod schema
+   - Form submits to `/api/contact` endpoint
+   - Backend validates and stores submission
+   - Success/error feedback displayed to user
+
+2. **Agent Data**:
+   - Static agent profiles defined in frontend
+   - Structured data generated for SEO purposes
+   - No backend storage required for agent information
+
+## External Dependencies
+
+### UI and Styling
+- **Radix UI**: Accessible component primitives
+- **Tailwind CSS**: Utility-first styling framework
+- **Lucide React**: Icon library
+- **Class Variance Authority**: Component variant management
+
+### Development and Build
+- **Vite**: Build tool and dev server
+- **TypeScript**: Type safety across the stack
+- **ESBuild**: Backend bundling for production
+
+### Analytics and SEO
+- **Google Analytics**: User behavior tracking
+- **Structured Data**: Schema.org markup for search engines
+
+### Database (Future)
+- **Drizzle ORM**: Configured for PostgreSQL integration
+- **Neon Database**: Serverless PostgreSQL (via connection string)
+- Database schema defined but currently using in-memory storage
+
+## Deployment Strategy
+
+### Build Process
+- **Frontend**: Vite builds static assets to `dist/public`
+- **Backend**: ESBuild bundles server code to `dist/index.js`
+- **Database**: Drizzle migrations ready for PostgreSQL deployment
+
+### Environment Configuration
+- `NODE_ENV`: Development/production mode switching
+- `DATABASE_URL`: PostgreSQL connection (configured but not currently used)
+- `VITE_GA_MEASUREMENT_ID`: Google Analytics tracking ID
+
+### Development vs Production
+- **Development**: Vite dev server with HMR, in-memory storage
+- **Production**: Static file serving, bundled backend, ready for database integration
+
+The application is architected to easily transition from in-memory storage to PostgreSQL by updating the storage implementation while maintaining the same interface contract. The Drizzle configuration and schema are already in place for this transition.

@@ -1,0 +1,84 @@
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { Phone, Mail, Star } from "lucide-react";
+import type { Agent } from "@shared/schema";
+
+interface AgentCardProps {
+  agent: Agent;
+}
+
+export function AgentCard({ agent }: AgentCardProps) {
+  return (
+    <div id={agent.id} className="mb-20">
+      <Card className="bg-gradient-to-r from-navy-50 to-yellow-50 border-none shadow-xl">
+        <CardContent className="p-8 md:p-12">
+          <div className="flex flex-col lg:flex-row items-center gap-8">
+            <div className="lg:w-1/3">
+              <img 
+                src={agent.image}
+                alt={`${agent.name} - Top Real Estate Agent in Charlotte NC`}
+                className="w-64 h-64 rounded-xl object-cover shadow-lg mx-auto"
+                loading="lazy"
+              />
+            </div>
+            <div className="lg:w-2/3">
+              <div className="flex items-center mb-4">
+                <Badge className="bg-gold-500 text-navy-900 text-2xl font-bold px-4 py-2 mr-4">
+                  #{agent.rank}
+                </Badge>
+                <h2 className="text-3xl md:text-4xl font-bold text-navy-900">{agent.name}</h2>
+              </div>
+              <h3 className="text-xl text-navy-700 mb-4 font-semibold">{agent.title}</h3>
+              <p className="text-gray-700 text-lg leading-relaxed mb-6">
+                {agent.description}
+              </p>
+              <div className="grid md:grid-cols-3 gap-4 mb-6">
+                <div className="bg-white p-4 rounded-lg shadow">
+                  <div className="text-2xl font-bold text-navy-900">{agent.stats.volume}</div>
+                  <div className="text-sm text-gray-600">Total Sales Volume</div>
+                </div>
+                <div className="bg-white p-4 rounded-lg shadow">
+                  <div className="text-2xl font-bold text-navy-900">{agent.stats.transactions}</div>
+                  <div className="text-sm text-gray-600">Homes Sold</div>
+                </div>
+                <div className="bg-white p-4 rounded-lg shadow">
+                  <div className="text-2xl font-bold text-navy-900">{agent.stats.experience}</div>
+                  <div className="text-sm text-gray-600">Years Experience</div>
+                </div>
+              </div>
+              <div className="flex flex-wrap gap-2 mb-6">
+                {agent.specialties.map((specialty, index) => (
+                  <Badge key={index} variant="secondary" className="bg-navy-100 text-navy-800">
+                    {specialty}
+                  </Badge>
+                ))}
+              </div>
+              <div className="flex flex-col sm:flex-row gap-4">
+                <Button 
+                  asChild
+                  className="bg-navy-900 text-white hover:bg-navy-800"
+                >
+                  <a href={`tel:${agent.phone}`}>
+                    <Phone className="w-4 h-4 mr-2" />
+                    Call {agent.name.split(' ')[0]}: {agent.phone}
+                  </a>
+                </Button>
+                <Button 
+                  variant="outline"
+                  asChild
+                  className="border-navy-900 text-navy-900 hover:bg-navy-900 hover:text-white"
+                >
+                  <a href={`mailto:${agent.email}`}>
+                    <Mail className="w-4 h-4 mr-2" />
+                    Email {agent.name.split(' ')[0]}
+                  </a>
+                </Button>
+              </div>
+            </div>
+          </div>
+        </CardContent>
+      </Card>
+    </div>
+  );
+}

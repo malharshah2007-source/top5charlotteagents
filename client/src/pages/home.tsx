@@ -1,0 +1,485 @@
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { Phone, Mail, MapPin, Star, ArrowRight } from "lucide-react";
+import { SEOHead } from "@/components/seo-head";
+import { StructuredData } from "@/components/structured-data";
+import { AgentCard } from "@/components/agent-card";
+import { TestimonialCard } from "@/components/testimonial-card";
+import { ContactForm } from "@/components/contact-form";
+import type { Agent } from "@shared/schema";
+import { trackEvent } from "@/lib/analytics";
+import { FAQSection } from "@/components/faq-section";
+import { NeighborhoodGuide } from "@/components/neighborhood-guide";
+import { MarketInsights } from "@/components/market-insights";
+import { Breadcrumbs } from "@/components/breadcrumbs";
+
+const agents: Agent[] = [
+  {
+    id: "josh-stone",
+    name: "Josh Stone",
+    title: "Team Leader & Top Producer at Stone Realty Group",
+    rank: 1,
+    phone: "(704) 555-1234",
+    email: "josh@stonerealty.com",
+    image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=400",
+    description: "Josh Stone is Charlotte's premier real estate agent and the driving force behind Stone Realty Group's exceptional success. With over 15 years of experience in the Charlotte market, Josh has closed over $200 million in transactions and consistently ranks among the top 1% of agents in North Carolina. His deep knowledge of neighborhoods from Myers Park to Ballantyne, combined with his innovative marketing strategies and client-first approach, makes him the go-to agent for luxury buyers and sellers across the Queen City.",
+    stats: {
+      volume: "$200M+",
+      transactions: "500+",
+      experience: "15+"
+    },
+    specialties: ["Luxury Homes", "Market Analysis", "Negotiation", "Investment Properties"]
+  },
+  {
+    id: "mackenzie-siek",
+    name: "Mackenzie Siek",
+    title: "Luxury Specialist & Interior Design Expert",
+    rank: 2,
+    phone: "(704) 555-1235",
+    email: "mackenzie@stonerealty.com",
+    image: "https://images.unsplash.com/photo-1494790108755-2616b612b218?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=400",
+    description: "Mackenzie Siek brings a unique combination of real estate expertise and interior design background to every transaction. Specializing in luxury properties throughout Charlotte's most prestigious neighborhoods including Eastover, Foxcroft, and Quail Hollow, Mackenzie has an eye for detail that helps clients envision the full potential of every home. Her sophisticated marketing approach and staging expertise consistently result in faster sales and higher prices for her sellers.",
+    stats: {
+      volume: "$150M+",
+      transactions: "98%",
+      experience: "12"
+    },
+    specialties: ["Luxury Properties", "Home Staging", "Interior Design", "Eastover Specialist"]
+  },
+  {
+    id: "hasty-millen",
+    name: "Hasty Millen",
+    title: "First-Time Buyer Expert & Millennial Specialist",
+    rank: 3,
+    phone: "(704) 555-1236",
+    email: "hasty@stonerealty.com",
+    image: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=400",
+    description: "Hasty Millen has earned a reputation as Charlotte's go-to agent for first-time homebuyers and young professionals. With his patient approach, comprehensive market education, and deep understanding of mortgage programs and incentives, Hasty makes the home buying process smooth and stress-free. He specializes in up-and-coming neighborhoods like NoDa, Plaza Midwood, and South End, helping clients find the perfect starter home or investment property in Charlotte's most vibrant communities.",
+    stats: {
+      volume: "250+",
+      transactions: "$75M+",
+      experience: "8+"
+    },
+    specialties: ["First-Time Buyers", "FHA Loans", "Emerging Neighborhoods", "Young Professionals"]
+  },
+  {
+    id: "matthew-coles",
+    name: "Matthew Coles",
+    title: "Investment Specialist & Market Analyst",
+    rank: 4,
+    phone: "(704) 555-1237",
+    email: "matthew@stonerealty.com",
+    image: "https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=400",
+    description: "Matthew Coles combines his background in finance with extensive real estate knowledge to help investors build wealth through Charlotte real estate. Whether you're looking for rental properties, fix-and-flip opportunities, or commercial investments, Matthew's analytical approach and market insights help clients make informed decisions. His expertise in cash flow analysis, market trends, and property valuations has helped investors achieve exceptional returns in Charlotte's growing market.",
+    stats: {
+      volume: "$100M+",
+      transactions: "15%",
+      experience: "200+"
+    },
+    specialties: ["Investment Properties", "Market Analysis", "Cash Flow Analysis", "Commercial Real Estate"]
+  },
+  {
+    id: "michelle-kleven",
+    name: "Michelle Kleven",
+    title: "Relocation Expert & Community Specialist",
+    rank: 5,
+    phone: "(704) 555-1238",
+    email: "michelle@stonerealty.com",
+    image: "https://images.unsplash.com/photo-1580489944761-15a19d654956?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=400",
+    description: "Michelle Kleven is Charlotte's premier relocation specialist, helping families and professionals make smooth transitions to the Queen City. With her comprehensive knowledge of schools, neighborhoods, commute patterns, and lifestyle amenities, Michelle takes the stress out of moving to a new city. Her personalized approach includes neighborhood tours, school district guidance, and connections to local services, making her the perfect choice for anyone relocating to Charlotte from anywhere in the world.",
+    stats: {
+      volume: "300+",
+      transactions: "$90M+",
+      experience: "10+"
+    },
+    specialties: ["Relocation Services", "School Districts", "Corporate Moves", "Neighborhood Guide"]
+  }
+];
+
+const testimonials = [
+  {
+    quote: "Working with Josh was an absolute pleasure. He sold our home in Myers Park in just 3 days and helped us find our dream home in Ballantyne. His market knowledge is incredible!",
+    author: "David & Lisa Chen",
+    location: "Myers Park → Ballantyne"
+  },
+  {
+    quote: "Mackenzie's luxury market expertise and staging advice resulted in multiple offers above asking price. We couldn't be happier with the outcome!",
+    author: "Robert & Karen Williams",
+    location: "Eastover Luxury Sale"
+  },
+  {
+    quote: "As first-time buyers, Hasty made the process so easy to understand. He found us the perfect home in Plaza Midwood within our budget. Highly recommend!",
+    author: "James & Emily Rodriguez",
+    location: "First-Time Buyers"
+  }
+];
+
+export default function Home() {
+  const handleCallClick = (agentName: string) => {
+    trackEvent('call_agent', 'contact', agentName);
+  };
+
+  const handleEmailClick = (agentName: string) => {
+    trackEvent('email_agent', 'contact', agentName);
+  };
+
+  return (
+    <>
+      <SEOHead
+        title="Top 5 Best Real Estate Agents in Charlotte NC 2025 | Expert Local Realtors"
+        description="Discover Charlotte's top 5 real estate agents in 2025. Expert local realtors Josh Stone, Mackenzie Siek, Hasty Millen, Matthew Coles & Michelle Kleven at Stone Realty Group."
+        keywords="best real estate agents charlotte nc, top realtors charlotte, stone realty group, charlotte real estate, luxury homes charlotte"
+        canonicalUrl="https://www.bestrealestateagentsincharlotte.com"
+      />
+      <StructuredData agents={agents} />
+
+      {/* Navigation */}
+      <nav className="bg-white shadow-lg sticky top-0 z-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex justify-between items-center h-16">
+            <div className="flex-shrink-0">
+              <h1 className="text-xl font-bold text-navy-900">Best Real Estate Agents Charlotte</h1>
+            </div>
+            <div className="hidden md:block">
+              <div className="ml-10 flex items-baseline space-x-4">
+                <a href="#agents" className="text-gray-600 hover:text-navy-900 px-3 py-2 text-sm font-medium">Top Agents</a>
+                <a href="#about" className="text-gray-600 hover:text-navy-900 px-3 py-2 text-sm font-medium">About Charlotte</a>
+                <a href="#contact" className="text-gray-600 hover:text-navy-900 px-3 py-2 text-sm font-medium">Contact</a>
+                <Button 
+                  asChild 
+                  className="bg-navy-900 text-white hover:bg-navy-800"
+                  onClick={() => trackEvent('header_call_click', 'contact', 'header')}
+                >
+                  <a href="tel:+17045551234">Call Now</a>
+                </Button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </nav>
+
+      {/* Breadcrumbs */}
+      <Breadcrumbs items={[{ label: "Top 5 Real Estate Agents" }]} />
+
+      {/* Hero Section */}
+      <section className="relative bg-gradient-to-br from-navy-900 via-navy-800 to-navy-700 text-white">
+        <div className="absolute inset-0 opacity-20">
+          <img 
+            src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&h=1080" 
+            alt="Charlotte NC skyline" 
+            className="w-full h-full object-cover"
+            loading="eager"
+          />
+        </div>
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24">
+          <div className="text-center">
+            <h1 className="text-4xl md:text-6xl font-bold mb-6 leading-tight">
+              Top 5 Best Real Estate Agents in{" "}
+              <span className="text-gold-400">Charlotte NC</span> (2025)
+            </h1>
+            <p className="text-xl md:text-2xl mb-8 text-blue-100 max-w-3xl mx-auto">
+              Meet the elite real estate professionals who consistently deliver exceptional results for buyers and sellers in the Queen City
+            </p>
+            <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
+              <Button 
+                asChild 
+                className="bg-gold-500 text-navy-900 hover:bg-gold-400 px-8 py-4 text-lg"
+                onClick={() => trackEvent('hero_cta_click', 'engagement', 'meet_agents')}
+              >
+                <a href="#agents">Meet Our Top Agents</a>
+              </Button>
+              <Button 
+                variant="outline" 
+                asChild
+                className="border-2 border-white text-white hover:bg-white hover:text-navy-900 px-8 py-4 text-lg"
+                onClick={() => trackEvent('hero_call_click', 'contact', 'hero')}
+              >
+                <a href="tel:+17045551234">Call (704) 555-1234</a>
+              </Button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Introduction Section */}
+      <section className="py-16 bg-gray-50">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl md:text-4xl font-bold text-navy-900 mb-6">
+              Why These Agents Lead Charlotte's Real Estate Market
+            </h2>
+            <p className="text-lg text-gray-700 leading-relaxed">
+              Looking for the <strong>best real estate agents in Charlotte, North Carolina</strong>? Whether you're buying your dream home, selling fast, or relocating to the Queen City, the right real estate agent makes all the difference. We've identified the top 5 agents at Stone Realty Group who consistently deliver results through their unmatched expertise, innovative marketing, and client-first approach.
+            </p>
+          </div>
+          
+          <div className="grid md:grid-cols-3 gap-6 mb-12">
+            <img 
+              src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=400" 
+              alt="Charlotte uptown skyline at sunset" 
+              className="rounded-xl shadow-lg w-full h-48 object-cover"
+              loading="lazy"
+            />
+            <img 
+              src="https://images.unsplash.com/photo-1583608205776-bfd35f0d9f83?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=400" 
+              alt="Charlotte downtown business district" 
+              className="rounded-xl shadow-lg w-full h-48 object-cover"
+              loading="lazy"
+            />
+            <img 
+              src="https://images.unsplash.com/photo-1564013799919-ab600027ffc6?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=400" 
+              alt="Charlotte residential neighborhoods" 
+              className="rounded-xl shadow-lg w-full h-48 object-cover"
+              loading="lazy"
+            />
+          </div>
+        </div>
+      </section>
+
+      {/* Table of Contents */}
+      <section className="py-12 bg-white border-t-4 border-gold-500">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h3 className="text-2xl font-bold text-navy-900 mb-8 text-center">Table of Contents</h3>
+          <Card className="bg-gray-50">
+            <CardContent className="p-8">
+              <ol className="space-y-3 text-lg">
+                {agents.map((agent, index) => (
+                  <li key={agent.id} className="flex items-center">
+                    <Badge className="bg-navy-900 text-white rounded-full w-8 h-8 flex items-center justify-center text-sm font-bold mr-4">
+                      {index + 1}
+                    </Badge>
+                    <a 
+                      href={`#${agent.id}`} 
+                      className="text-navy-700 hover:text-navy-900 font-medium flex-1"
+                      onClick={() => trackEvent('toc_click', 'navigation', agent.name)}
+                    >
+                      {agent.name} - {agent.title.split(' & ')[0]}
+                    </a>
+                  </li>
+                ))}
+              </ol>
+            </CardContent>
+          </Card>
+        </div>
+      </section>
+
+      {/* Top Agents Section */}
+      <section id="agents" className="py-20 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          {agents.map((agent) => (
+            <div key={agent.id}>
+              <AgentCard agent={agent} />
+              {/* Client Testimonial for Josh Stone */}
+              {agent.id === "josh-stone" && (
+                <Card className="mt-8 border-l-4 border-gold-500">
+                  <CardContent className="p-6">
+                    <p className="text-gray-700 italic text-lg mb-4">
+                      "Josh made our dream of owning a home in Myers Park a reality. His market knowledge and negotiation skills are unmatched. We couldn't have asked for a better agent!"
+                    </p>
+                    <div className="text-navy-900 font-semibold">- Sarah & Michael Thompson, Myers Park</div>
+                  </CardContent>
+                </Card>
+              )}
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Market Insights Section */}
+      <MarketInsights />
+
+      {/* Neighborhood Guide */}
+      <NeighborhoodGuide />
+
+      {/* FAQ Section */}
+      <FAQSection />
+
+      {/* About Charlotte Section */}
+      <section id="about" className="py-16 bg-gray-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl md:text-4xl font-bold text-navy-900 mb-6">
+              Why Charlotte is America's Fastest Growing City
+            </h2>
+            <p className="text-lg text-gray-700 max-w-3xl mx-auto">
+              Charlotte's booming economy, world-class amenities, and Southern charm make it one of the most desirable places to live in the United States. Our agents know every neighborhood, from historic charm to modern luxury.
+            </p>
+          </div>
+          
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+            <img 
+              src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=400" 
+              alt="Modern luxury home in Charlotte" 
+              className="rounded-xl shadow-lg w-full h-48 object-cover"
+              loading="lazy"
+            />
+            <img 
+              src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=400" 
+              alt="Traditional luxury home in Charlotte" 
+              className="rounded-xl shadow-lg w-full h-48 object-cover"
+              loading="lazy"
+            />
+            <img 
+              src="https://images.unsplash.com/photo-1600566753151-384129cf4e3e?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=400" 
+              alt="Contemporary luxury home in Charlotte" 
+              className="rounded-xl shadow-lg w-full h-48 object-cover"
+              loading="lazy"
+            />
+            <img 
+              src="https://images.unsplash.com/photo-1564013799919-ab600027ffc6?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=400" 
+              alt="Luxury home with pool in Charlotte" 
+              className="rounded-xl shadow-lg w-full h-48 object-cover"
+              loading="lazy"
+            />
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-8">
+            <Card>
+              <CardContent className="p-6">
+                <h3 className="text-xl font-bold text-navy-900 mb-4">Economic Growth</h3>
+                <p className="text-gray-700">Home to major corporations like Bank of America, Wells Fargo, and Amazon's East Coast operations hub.</p>
+              </CardContent>
+            </Card>
+            <Card>
+              <CardContent className="p-6">
+                <h3 className="text-xl font-bold text-navy-900 mb-4">Top-Rated Schools</h3>
+                <p className="text-gray-700">Excellent public and private schools, plus proximity to prestigious universities like Duke and UNC.</p>
+              </CardContent>
+            </Card>
+            <Card>
+              <CardContent className="p-6">
+                <h3 className="text-xl font-bold text-navy-900 mb-4">Cultural Scene</h3>
+                <p className="text-gray-700">World-class dining, entertainment, sports teams, and arts scene in the heart of the New South.</p>
+              </CardContent>
+            </Card>
+          </div>
+        </div>
+      </section>
+
+      {/* Testimonials Section */}
+      <section className="py-16 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl md:text-4xl font-bold text-navy-900 mb-6">What Our Clients Say</h2>
+            <p className="text-lg text-gray-700">Real results from real people who trusted Stone Realty Group with their biggest investment.</p>
+          </div>
+          
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {testimonials.map((testimonial, index) => (
+              <TestimonialCard key={index} {...testimonial} />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Contact Section */}
+      <section id="contact" className="py-16 bg-navy-900 text-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl md:text-4xl font-bold mb-6">Ready to Work with Charlotte's Best?</h2>
+            <p className="text-xl text-blue-100 max-w-2xl mx-auto">
+              Contact Stone Realty Group today to connect with one of Charlotte's top-rated real estate agents. Your dream home is just a call away.
+            </p>
+          </div>
+          
+          <div className="grid lg:grid-cols-2 gap-12">
+            <div className="text-gray-900">
+              <ContactForm />
+            </div>
+            
+            <div className="space-y-8">
+              <img 
+                src="https://images.unsplash.com/photo-1497366216548-37526070297c?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=300" 
+                alt="Stone Realty Group office in Charlotte" 
+                className="rounded-xl shadow-lg w-full h-48 object-cover"
+                loading="lazy"
+              />
+              
+              <div className="space-y-6">
+                <div className="flex items-start space-x-4">
+                  <div className="bg-gold-500 p-3 rounded-lg">
+                    <Phone className="w-6 h-6 text-navy-900" />
+                  </div>
+                  <div>
+                    <h4 className="text-xl font-semibold mb-2">Call Us Today</h4>
+                    <p className="text-blue-100 text-lg">(704) 555-1234</p>
+                  </div>
+                </div>
+                
+                <div className="flex items-start space-x-4">
+                  <div className="bg-gold-500 p-3 rounded-lg">
+                    <Mail className="w-6 h-6 text-navy-900" />
+                  </div>
+                  <div>
+                    <h4 className="text-xl font-semibold mb-2">Email Us</h4>
+                    <p className="text-blue-100 text-lg">info@stonerealty.com</p>
+                  </div>
+                </div>
+                
+                <div className="flex items-start space-x-4">
+                  <div className="bg-gold-500 p-3 rounded-lg">
+                    <MapPin className="w-6 h-6 text-navy-900" />
+                  </div>
+                  <div>
+                    <h4 className="text-xl font-semibold mb-2">Visit Our Office</h4>
+                    <p className="text-blue-100 text-lg">SouthPark Area<br />Charlotte, NC 28210</p>
+                  </div>
+                </div>
+              </div>
+              
+              <img 
+                src="https://images.unsplash.com/photo-1560472354-b33ff0c44a43?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=300" 
+                alt="Professional real estate office reception area" 
+                className="rounded-xl shadow-lg w-full h-48 object-cover"
+                loading="lazy"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="bg-gray-900 text-white py-12">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid md:grid-cols-4 gap-8">
+            <div className="md:col-span-2">
+              <h3 className="text-2xl font-bold mb-4">Best Real Estate Agents Charlotte</h3>
+              <p className="text-gray-300 mb-4">
+                Your trusted source for finding the top real estate agents in Charlotte, NC. Connect with Stone Realty Group's elite agents today.
+              </p>
+              <div className="flex space-x-4">
+                <a href="#" className="text-gray-300 hover:text-white transition-colors">Facebook</a>
+                <a href="#" className="text-gray-300 hover:text-white transition-colors">Instagram</a>
+                <a href="#" className="text-gray-300 hover:text-white transition-colors">LinkedIn</a>
+              </div>
+            </div>
+            
+            <div>
+              <h4 className="text-lg font-semibold mb-4">Quick Links</h4>
+              <ul className="space-y-2 text-gray-300">
+                <li><a href="#agents" className="hover:text-white transition-colors">Top Agents</a></li>
+                <li><a href="#about" className="hover:text-white transition-colors">About Charlotte</a></li>
+                <li><a href="#contact" className="hover:text-white transition-colors">Contact</a></li>
+                <li><a href="/privacy" className="hover:text-white transition-colors">Privacy Policy</a></li>
+              </ul>
+            </div>
+            
+            <div>
+              <h4 className="text-lg font-semibold mb-4">Contact Info</h4>
+              <ul className="space-y-2 text-gray-300">
+                <li>(704) 555-1234</li>
+                <li>info@stonerealty.com</li>
+                <li>Charlotte, NC 28210</li>
+              </ul>
+            </div>
+          </div>
+          
+          <div className="border-t border-gray-700 mt-8 pt-8 text-center text-gray-300">
+            <p>&copy; 2025 Best Real Estate Agents Charlotte. All rights reserved. | Powered by Stone Realty Group</p>
+          </div>
+        </div>
+      </footer>
+    </>
+  );
+}
