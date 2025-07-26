@@ -67,9 +67,9 @@ const agents: Agent[] = [
     image: hastyMillenImage,
     description: "Hasty Millen has earned a reputation as Charlotte's go-to agent for first-time homebuyers and young professionals. With his patient approach, comprehensive market education, and deep understanding of mortgage programs and incentives, Hasty makes the home buying process smooth and stress-free. He specializes in up-and-coming neighborhoods like NoDa, Plaza Midwood, and South End, helping clients find the perfect starter home or investment property in Charlotte's most vibrant communities.",
     stats: {
-      volume: "250+",
-      transactions: "$75M+",
-      experience: "8+"
+      volume: "132",
+      transactions: "$75K-$1.8M",
+      experience: "$608K"
     },
     specialties: ["First-Time Buyers", "FHA Loans", "Emerging Neighborhoods", "Young Professionals"]
   },

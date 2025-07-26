@@ -3,9 +3,90 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Phone, Mail, Star } from "lucide-react";
 import type { Agent } from "@shared/schema";
+import { useState, useEffect, useRef } from "react";
+
+// Helper function to get appropriate labels based on agent and data type
+function getStatsLabel(agent: Agent, statType: 'volume' | 'transactions' | 'experience'): string {
+  // Special labels for Hasty Millen (agent ID: hasty-millen)
+  if (agent.id === 'hasty-millen') {
+    switch (statType) {
+      case 'volume': return 'Total Sales';
+      case 'transactions': return 'Price Range';
+      case 'experience': return 'Average Price';
+    }
+  }
+  
+  // Default labels for other agents
+  switch (statType) {
+    case 'volume': return 'Sales Volume';
+    case 'transactions': return 'Homes Sold';
+    case 'experience': return 'Years Experience';
+    default: return '';
+  }
+}
 
 interface AgentCardProps {
   agent: Agent;
+}
+
+// Animated counter component
+function AnimatedCounter({ value, label }: { value: string; label: string }) {
+  const [displayValue, setDisplayValue] = useState("0");
+  const [isVisible, setIsVisible] = useState(false);
+  const elementRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting && !isVisible) {
+          setIsVisible(true);
+          animateValue();
+        }
+      },
+      { threshold: 0.3 }
+    );
+
+    if (elementRef.current) {
+      observer.observe(elementRef.current);
+    }
+
+    return () => observer.disconnect();
+  }, [isVisible]);
+
+  const animateValue = () => {
+    // Extract numeric value for animation
+    const numericValue = parseInt(value.replace(/[^0-9]/g, ''));
+    
+    if (isNaN(numericValue)) {
+      setDisplayValue(value);
+      return;
+    }
+
+    const duration = 2000; // 2 seconds
+    const steps = 60;
+    const increment = numericValue / steps;
+    let current = 0;
+
+    const timer = setInterval(() => {
+      current += increment;
+      if (current >= numericValue) {
+        setDisplayValue(value);
+        clearInterval(timer);
+      } else {
+        // Keep non-numeric parts of the original value
+        const prefix = value.match(/^[^0-9]*/)?.[0] || '';
+        const suffix = value.match(/[^0-9]*$/)?.[0] || '';
+        setDisplayValue(`${prefix}${Math.floor(current)}${suffix}`);
+      }
+    }, duration / steps);
+  };
+
+  return (
+    <div ref={elementRef} className="bg-white p-4 rounded-lg shadow">
+      <div className="text-2xl font-bold text-navy-900">{displayValue}</div>
+      <div className="text-sm text-gray-600">{label}</div>
+    </div>
+  );
 }
 
 export function AgentCard({ agent }: AgentCardProps) {
@@ -34,18 +115,18 @@ export function AgentCard({ agent }: AgentCardProps) {
                 {agent.description}
               </p>
               <div className="grid md:grid-cols-3 gap-4 mb-6">
-                <div className="bg-white p-4 rounded-lg shadow">
-                  <div className="text-2xl font-bold text-navy-900">{agent.stats.volume}</div>
-                  <div className="text-sm text-gray-600">Total Sales Volume</div>
-                </div>
-                <div className="bg-white p-4 rounded-lg shadow">
-                  <div className="text-2xl font-bold text-navy-900">{agent.stats.transactions}</div>
-                  <div className="text-sm text-gray-600">Homes Sold</div>
-                </div>
-                <div className="bg-white p-4 rounded-lg shadow">
-                  <div className="text-2xl font-bold text-navy-900">{agent.stats.experience}</div>
-                  <div className="text-sm text-gray-600">Years Experience</div>
-                </div>
+                <AnimatedCounter 
+                  value={agent.stats.volume} 
+                  label={getStatsLabel(agent, 'volume')} 
+                />
+                <AnimatedCounter 
+                  value={agent.stats.transactions} 
+                  label={getStatsLabel(agent, 'transactions')} 
+                />
+                <AnimatedCounter 
+                  value={agent.stats.experience} 
+                  label={getStatsLabel(agent, 'experience')} 
+                />
               </div>
               <div className="flex flex-wrap gap-2 mb-6">
                 {agent.specialties.map((specialty, index) => (
