@@ -159,21 +159,22 @@ export default function Home() {
       />
       <StructuredData agents={agents} />
       {/* Navigation */}
-      <nav className="nav-bar bg-white shadow-lg sticky top-0 z-50">
+      <nav className="nav-bar bg-white shadow-lg sticky top-0 z-50" role="navigation" aria-label="Main navigation">
         <div className="container max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="nav-flex flex justify-between items-center h-16">
             <div className="flex-shrink-0">
-              <a href="/" className="hover:opacity-80 transition-opacity">
+              <a href="/" className="hover:opacity-80 transition-opacity" aria-label="Return to homepage - Best Real Estate Agents in Charlotte">
                 <h1 className="text-xl font-bold text-navy-900">Best Real Estate Agents in Charlotte</h1>
               </a>
             </div>
             <div className="hidden md:block">
               <div className="ml-10 flex items-baseline space-x-4">
-                <a href="#market-insights" className="text-gray-600 hover:text-navy-900 px-3 py-2 text-sm font-medium">About Charlotte</a>
+                <a href="#market-insights" className="text-gray-600 hover:text-navy-900 px-3 py-2 text-sm font-medium" aria-label="Learn about Charlotte market insights">About Charlotte</a>
                 <Button 
                   asChild 
                   className="bg-navy-900 text-white hover:bg-navy-800"
                   onClick={() => trackEvent('header_contact_click', 'contact', 'header')}
+                  aria-label="Contact our real estate agents"
                 >
                   <a href="#contact">Contact</a>
                 </Button>
@@ -184,14 +185,13 @@ export default function Home() {
       </nav>
 
       {/* Hero Section */}
-      <section id="main-content" className="hero-section relative bg-gradient-to-br from-navy-900 via-navy-800 to-navy-700 text-white min-h-[600px]">
+      <section id="main-content" className="hero-section relative bg-gradient-to-br from-navy-900 via-navy-800 to-navy-700 text-white min-h-[600px]" role="banner" aria-label="Top real estate agents in Charlotte NC">
         <div className="absolute inset-0 opacity-80">
           <img 
             src={charlotteHomeImage} 
             alt="Beautiful Charlotte home in Dilworth neighborhood" 
             className="w-full h-full object-cover"
             loading="eager"
-
             decoding="async"
             width="900"
             height="600"
@@ -200,10 +200,10 @@ export default function Home() {
         <div className="absolute inset-0 bg-black/20"></div>
         <div className="container relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 flex items-center min-h-[600px]">
           <div className="hero-content text-center w-full bg-gray-900/60 backdrop-blur-sm rounded-2xl p-6 md:p-9 max-w-3xl mx-auto">
-            <h1 className="hero-title text-3xl md:text-5xl font-bold mb-6 leading-tight text-white">
+            <h2 className="hero-title text-3xl md:text-5xl font-bold mb-6 leading-tight text-white">
               Top 5 Best Real Estate Agents in{" "}
               <span className="text-gold-400">Charlotte NC</span> 2025
-            </h1>
+            </h2>
             <p className="hero-subtitle text-xl md:text-2xl mb-8 text-gray-100 max-w-3xl mx-auto">
               Meet the elite real estate professionals who consistently deliver exceptional results for buyers and sellers in the Queen City
             </p>
@@ -212,6 +212,7 @@ export default function Home() {
                 href="#agents"
                 className="btn-primary bg-gold-500 text-navy-900 hover:bg-gold-400 px-8 py-4 text-lg font-semibold rounded-lg no-underline"
                 onClick={() => trackEvent('hero_cta_click', 'engagement', 'meet_agents')}
+                aria-label="Navigate to meet our top 5 Charlotte real estate agents"
               >
                 Meet Our Top Agents
               </a>
