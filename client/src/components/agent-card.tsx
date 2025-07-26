@@ -225,7 +225,11 @@ export function AgentCard({ agent }: AgentCardProps) {
                   asChild
                   className="border-navy-900 text-navy-900 hover:bg-navy-900 hover:text-white"
                 >
-                  {agent.id === 'hasty-millen' ? (
+                  {agent.id === 'josh-stone' ? (
+                    <a href="https://mattstoneteam.com/josh-stone/" target="_blank" rel="noopener noreferrer">
+                      View {agent.name.split(' ')[0]}'s Profile
+                    </a>
+                  ) : agent.id === 'hasty-millen' ? (
                     <a href="https://mattstoneteam.com/hasty-millen/" target="_blank" rel="noopener noreferrer">
                       View {agent.name.split(' ')[0]}'s Profile
                     </a>
