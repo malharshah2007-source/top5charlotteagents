@@ -16,6 +16,7 @@ export function StructuredData({ agents }: StructuredDataProps) {
       "url": "https://www.bestrealestateagentsincharlotte.com",
       "sameAs": [
         "https://www.fastexpert.com/real-estate-company/stonearealtyagroup-charlotte-nc-66700/",
+        "https://realestate.usnews.com/agents/profile/matt-stone-3919413",
         "https://mattstoneteam.com/"
       ],
       "telephone": "+17045551234",
