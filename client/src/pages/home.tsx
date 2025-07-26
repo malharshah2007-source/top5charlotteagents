@@ -39,9 +39,9 @@ const agents: Agent[] = [
     image: joshStoneImage,
     description: "Josh Stone is Charlotte's premier real estate agent and the driving force behind Stone Realty Group's exceptional success. With over 15 years of experience in the Charlotte market, Josh has closed over $200 million in transactions and consistently ranks among the top 1% of agents in North Carolina. His deep knowledge of neighborhoods from Myers Park to Ballantyne, combined with his innovative marketing strategies and client-first approach, makes him the go-to agent for luxury buyers and sellers across the Queen City.",
     stats: {
-      volume: "$200M+",
-      transactions: "500+",
-      experience: "15+"
+      volume: "54",
+      transactions: "$195K-$1.5M",
+      experience: "$560K"
     },
     specialties: ["Luxury Homes", "Market Analysis", "Negotiation", "Investment Properties"]
   },
