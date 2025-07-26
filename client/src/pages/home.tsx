@@ -36,48 +36,7 @@ import _4941_S_Hill_View_Dr from "@assets/4941 S Hill View Dr.jpg";
 import Davidson_NC_Home_by_Stone_Realty_Group from "@assets/Davidson NC Home by Stone Realty Group.jpg";
 import rankingLogo from "@assets/real_estate_agent_rankings_white (1)_1753544056768.png";
 
-// Expandable Review Component
-function ExpandableReview({ text, author }: { text: string; author: string }) {
-  const [isExpanded, setIsExpanded] = useState(false);
-  const [showButton, setShowButton] = useState(false);
-  const textRef = useRef<HTMLParagraphElement>(null);
 
-  useEffect(() => {
-    if (textRef.current) {
-      const lineHeight = parseInt(window.getComputedStyle(textRef.current).lineHeight);
-      const maxHeight = lineHeight * 2; // 2 lines
-      setShowButton(textRef.current.scrollHeight > maxHeight);
-    }
-  }, [text]);
-
-  return (
-    <div>
-      <p 
-        ref={textRef}
-        className={`text-gray-700 italic text-lg mb-4 transition-all duration-300 ${
-          !isExpanded ? 'line-clamp-2' : ''
-        }`}
-        style={!isExpanded ? { 
-          display: '-webkit-box',
-          WebkitLineClamp: 2,
-          WebkitBoxOrient: 'vertical',
-          overflow: 'hidden'
-        } : {}}
-      >
-        "{text}"
-      </p>
-      {showButton && (
-        <button
-          onClick={() => setIsExpanded(!isExpanded)}
-          className="mb-4 text-navy-900 hover:text-navy-700 font-medium flex items-center gap-1 text-sm transition-colors"
-        >
-          {isExpanded ? 'View less' : 'View more'}
-        </button>
-      )}
-      <div className="text-navy-900 font-semibold">- {author}</div>
-    </div>
-  );
-}
 
 const agents: Agent[] = [
   {
@@ -411,41 +370,6 @@ export default function Home() {
           {agents.map((agent, index) => (
             <div key={agent.id} className={index > 0 ? "mt-20" : ""}>
               <AgentCard agent={agent} />
-              {/* Client Testimonials for Each Agent */}
-              <Card className="mt-4 mb-12 border-l-4 border-gold-500">
-                <CardContent className="p-6">
-                  {agent.id === "josh-stone" && (
-                    <ExpandableReview 
-                      text="Josh took over our listing after it sat for 114 days on the market. One day on, one showing, one offer and a smooth closing. Trust me, fire your realtor and get signed up with Josh Stone. His agents will go out of their way to get you to the closing table and make you feel like more than a commission check. He answered my calls while he was on vacation for his parents wedding anniversary as well. Great experience."
-                      author="Scott Grossman"
-                    />
-                  )}
-                  {agent.id === "mackenzie-siek" && (
-                    <ExpandableReview 
-                      text="I cannot express how wonderful it was to work with Mackenzie! For over a year and a half we hunted for a home that fit all of requirements and with Mackenzie's help we were able to find it! She was beyond helpful, extremely patient and so knowledgeable during the whole process. I would highly recommend anyone and everyone to work with Mackenzie when looking for their future home"
-                      author="Ray Archer"
-                    />
-                  )}
-                  {agent.id === "hasty-millen" && (
-                    <ExpandableReview 
-                      text="Hasty was incredibly accommodating the whole way through our home buying process. She gave us a lot of help and a lot of her time throughout the whole process. She showed my wife and I that she genuinely cared about us getting into our house and did everything she possibly could to help us! Highly recommend working with Hasty!"
-                      author="Levi Bittner"
-                    />
-                  )}
-                  {agent.id === "matthew-coles" && (
-                    <ExpandableReview 
-                      text="Matthew Coles did an excellent job representing us in our relo from Nevada. He was always available and responsive, even across time zones and months of looking. He readily met with us when we traveled to Charlotte. He was transparent throughout the process and gave accurate advice. His dedication and honesty resulted in a fair deal for all concerned. Highly recommended."
-                      author="Jan Harlee"
-                    />
-                  )}
-                  {agent.id === "michelle-kleven" && (
-                    <ExpandableReview 
-                      text="We can't speak highly enough of our experience with Michelle. She went above and beyond to ensure the process of purchasing our dream home was nothing short of outstanding. She was professional, readily available to answer questions/concerns we had, and we felt well informed throughout the process. Michelle's friendly disposition and genuine enthusiasm for what she does made it feel like we were working with a close friend and not just a real estate agent. We will definitely be recommending Michelle any chance we get!"
-                      author="Eric Yurtkuran"
-                    />
-                  )}
-                </CardContent>
-              </Card>
             </div>
           ))}
         </div>
