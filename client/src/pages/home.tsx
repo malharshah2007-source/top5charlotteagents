@@ -366,7 +366,7 @@ export default function Home() {
         </div>
       </section>
       {/* Top Agents Section */}
-      <section id="agents" className="py-20 bg-white">
+      <section id="agents" className="pt-20 pb-8 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {agents.map((agent, index) => (
             <div key={agent.id} className={index > 0 ? "mt-20" : ""}>
