@@ -71,7 +71,7 @@ const agents: Agent[] = [
       transactions: "$75K-$1.8M",
       experience: "$608K"
     },
-    specialties: ["First-Time Buyers", "FHA Loans", "Emerging Neighborhoods", "Young Professionals"]
+    specialties: ["Relocation", "Local Schools", "Luxury Buyers", "South Charlotte"]
   },
   {
     id: "matthew-coles",
