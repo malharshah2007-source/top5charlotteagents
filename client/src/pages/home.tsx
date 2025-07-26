@@ -192,20 +192,13 @@ export default function Home() {
               <p className="text-xl md:text-2xl mb-8 text-gray-100 max-w-3xl mx-auto">
                 Meet the elite real estate professionals who consistently deliver exceptional results for buyers and sellers in the Queen City
               </p>
-              <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
+              <div className="flex justify-center">
                 <Button 
                   asChild 
                   className="bg-gold-500 text-navy-900 hover:bg-gold-400 px-8 py-4 text-lg font-semibold"
                   onClick={() => trackEvent('hero_cta_click', 'engagement', 'meet_agents')}
                 >
                   <a href="#agents">Meet Our Top Agents</a>
-                </Button>
-                <Button 
-                  asChild
-                  className="bg-gold-500 text-navy-900 hover:bg-gold-400 px-8 py-4 text-lg font-semibold"
-                  onClick={() => trackEvent('hero_call_click', 'contact', 'hero')}
-                >
-                  <a href="tel:+17045551234">Call (704) 555-1234</a>
                 </Button>
               </div>
             </div>
