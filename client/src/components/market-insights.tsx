@@ -42,7 +42,7 @@ const topAreas = [
 
 export function MarketInsights() {
   return (
-    <section className="py-16 bg-navy-900 text-white">
+    <section id="market-insights" className="py-16 bg-navy-900 text-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-12">
           <Badge className="bg-gold-500 text-navy-900 mb-4">Market Insights</Badge>

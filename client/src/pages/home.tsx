@@ -206,8 +206,7 @@ export default function Home() {
             </div>
             <div className="hidden md:block">
               <div className="ml-10 flex items-baseline space-x-4">
-                <a href="#agents" className="text-gray-600 hover:text-navy-900 px-3 py-2 text-sm font-medium">Top Agents</a>
-                <a href="#about" className="text-gray-600 hover:text-navy-900 px-3 py-2 text-sm font-medium">About Charlotte</a>
+                <a href="#market-insights" className="text-gray-600 hover:text-navy-900 px-3 py-2 text-sm font-medium">About Charlotte</a>
                 <Button 
                   asChild 
                   className="bg-navy-900 text-white hover:bg-navy-800"
