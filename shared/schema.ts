@@ -12,12 +12,28 @@ export const contactSubmissions = pgTable("contact_submissions", {
   createdAt: timestamp("created_at").defaultNow().notNull(),
 });
 
-export const insertContactSubmissionSchema = createInsertSchema(contactSubmissions).pick({
-  name: true,
-  email: true,
-  phone: true,
-  goals: true,
-});
+export const insertContactSubmissionSchema = createInsertSchema(contactSubmissions)
+  .pick({
+    name: true,
+    email: true,
+    phone: true,
+    goals: true,
+  })
+  .extend({
+    email: z.string().email("Please enter a valid email address"),
+    phone: z.string().optional().refine(
+      (phone) => {
+        if (!phone || phone === "") return true; // Optional field
+        // Phone regex for US format: (XXX) XXX-XXXX, XXX-XXX-XXXX, or XXXXXXXXXX
+        const phoneRegex = /^(\([0-9]{3}\)\s?|[0-9]{3}[-\s]?)[0-9]{3}[-\s]?[0-9]{4}$/;
+        return phoneRegex.test(phone);
+      },
+      {
+        message: "Please enter a valid phone number (e.g., (704) 555-0123)",
+      }
+    ),
+    website: z.string().optional(), // Honeypot field
+  });
 
 export type InsertContactSubmission = z.infer<typeof insertContactSubmissionSchema>;
 export type ContactSubmission = typeof contactSubmissions.$inferSelect;
