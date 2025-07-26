@@ -589,6 +589,13 @@ export default function Home() {
                 </svg>
               </a>
               <p className="text-xs text-gray-400 mt-2">Click to view all reviews on Google</p>
+              <div className="mt-3 flex justify-center">
+                <img 
+                  src="/attached_assets/real_estate_agent_rankings_white (1)_1753540702721.png"
+                  alt="Real Estate Agent Rankings"
+                  className="h-6 opacity-70 hover:opacity-100 transition-opacity"
+                />
+              </div>
             </div>
           </div>
           
