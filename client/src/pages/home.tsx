@@ -184,7 +184,7 @@ export default function Home() {
         <div className="absolute inset-0 bg-black/20"></div>
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 flex items-center min-h-[600px]">
           <div className="text-center w-full">
-            <div className="bg-gray-900/75 backdrop-blur-sm rounded-2xl p-8 md:p-12 max-w-4xl mx-auto">
+            <div className="bg-gray-900/60 backdrop-blur-sm rounded-2xl p-6 md:p-9 max-w-3xl mx-auto">
               <h1 className="text-3xl md:text-5xl font-bold mb-6 leading-tight text-white">
                 Top 5 Best Real Estate Agents in{" "}
                 <span className="text-gold-400">Charlotte NC</span> (2025)
