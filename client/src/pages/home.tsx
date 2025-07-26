@@ -439,52 +439,9 @@ export default function Home() {
             
           </div>
           
-          <div className="grid lg:grid-cols-2 gap-12">
+          <div className="max-w-4xl mx-auto">
             <div className="text-gray-900">
               <ContactForm />
-            </div>
-            
-            <div className="space-y-8">
-              <img 
-                src="https://images.unsplash.com/photo-1497366216548-37526070297c?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=300" 
-                alt="Stone Realty Group office in Charlotte" 
-                className="rounded-xl shadow-lg w-full h-48 object-cover"
-                loading="lazy"
-              />
-              
-              <div className="space-y-6">
-                <div className="flex items-start space-x-4">
-                  <div className="bg-gold-500 p-3 rounded-lg">
-                    <Phone className="w-6 h-6 text-navy-900" />
-                  </div>
-                  <div>
-                    <h4 className="text-xl font-semibold mb-2">Call Us Today</h4>
-                    <p className="text-blue-100 text-lg">(704) 741-2141</p>
-                  </div>
-                </div>
-                
-                <div className="flex items-start space-x-4">
-                  <div className="bg-gold-500 p-3 rounded-lg">
-                    <Mail className="w-6 h-6 text-navy-900" />
-                  </div>
-                  <div>
-                    <h4 className="text-xl font-semibold mb-2">Email Us</h4>
-                    <p className="text-blue-100 text-lg">info@stonerealty.com</p>
-                  </div>
-                </div>
-                
-                <div className="flex items-start space-x-4">
-                  <div className="bg-gold-500 p-3 rounded-lg">
-                    <MapPin className="w-6 h-6 text-navy-900" />
-                  </div>
-                  <div>
-                    <h4 className="text-xl font-semibold mb-2">Visit Our Office</h4>
-                    <p className="text-blue-100 text-lg">SouthPark Area<br />Charlotte, NC 28210</p>
-                  </div>
-                </div>
-              </div>
-              
-              
             </div>
           </div>
         </div>
