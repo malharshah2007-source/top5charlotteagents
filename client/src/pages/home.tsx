@@ -237,7 +237,7 @@ export default function Home() {
             <div className="bg-gray-900/60 backdrop-blur-sm rounded-2xl p-6 md:p-9 max-w-3xl mx-auto">
               <h1 className="text-3xl md:text-5xl font-bold mb-6 leading-tight text-white">
                 Top 5 Best Real Estate Agents in{" "}
-                <span className="text-gold-400">Charlotte NC</span> (2025)
+                <span className="text-gold-400">Charlotte NC</span> 2025
               </h1>
               <p className="text-xl md:text-2xl mb-8 text-gray-100 max-w-3xl mx-auto">
                 Meet the elite real estate professionals who consistently deliver exceptional results for buyers and sellers in the Queen City
