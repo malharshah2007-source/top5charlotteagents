@@ -591,11 +591,13 @@ export default function Home() {
               </a>
               <p className="text-xs text-gray-400 mt-2">Click to view all reviews on Google</p>
               <div className="mt-3 flex justify-center">
-                <img 
-                  src={rankingLogo}
-                  alt="Real Estate Agent Rankings"
-                  className="h-64 w-auto max-w-[80%] opacity-70 hover:opacity-100 transition-opacity"
-                />
+                <div className="h-48 overflow-hidden flex items-center">
+                  <img 
+                    src={rankingLogo}
+                    alt="Real Estate Agent Rankings"
+                    className="h-64 w-auto max-w-[80%] opacity-70 hover:opacity-100 transition-opacity object-center"
+                  />
+                </div>
               </div>
             </div>
           </div>
