@@ -5,24 +5,18 @@ import { z } from "zod";
 
 export const contactSubmissions = pgTable("contact_submissions", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
-  firstName: text("first_name").notNull(),
-  lastName: text("last_name").notNull(),
+  name: text("name").notNull(),
   email: text("email").notNull(),
-  phone: text("phone").notNull(),
-  lookingFor: text("looking_for").notNull(),
-  message: text("message"),
-  agentPreference: text("agent_preference"),
+  phone: text("phone"),
+  goals: text("goals"),
   createdAt: timestamp("created_at").defaultNow().notNull(),
 });
 
 export const insertContactSubmissionSchema = createInsertSchema(contactSubmissions).pick({
-  firstName: true,
-  lastName: true,
+  name: true,
   email: true,
   phone: true,
-  lookingFor: true,
-  message: true,
-  agentPreference: true,
+  goals: true,
 });
 
 export type InsertContactSubmission = z.infer<typeof insertContactSubmissionSchema>;

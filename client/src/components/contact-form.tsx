@@ -3,10 +3,8 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
 import { apiRequest } from "@/lib/queryClient";
@@ -20,26 +18,26 @@ export function ContactForm() {
   const form = useForm<InsertContactSubmission>({
     resolver: zodResolver(insertContactSubmissionSchema),
     defaultValues: {
-      firstName: "",
-      lastName: "",
+      name: "",
       email: "",
       phone: "",
-      lookingFor: "",
-      message: "",
-      agentPreference: "",
+      goals: "",
     },
   });
 
   const submitMutation = useMutation({
     mutationFn: async (data: InsertContactSubmission) => {
-      const response = await apiRequest("POST", "/api/contact", data);
+      const response = await apiRequest("POST", "/api/contact", {
+        ...data,
+        website: "", // Honeypot field for spam protection
+      });
       return response.json();
     },
     onSuccess: () => {
       setIsSubmitted(true);
       toast({
-        title: "Thank you for your inquiry!",
-        description: "One of our top agents will contact you within 24 hours.",
+        title: "Thank you for reaching out!",
+        description: "We'll get back to you within 24 hours.",
       });
       form.reset();
     },
@@ -58,170 +56,108 @@ export function ContactForm() {
 
   if (isSubmitted) {
     return (
-      <Card>
-        <CardContent className="p-8 text-center">
-          <h3 className="text-2xl font-bold text-navy-900 mb-4">Thank You!</h3>
-          <p className="text-gray-700 mb-6">
-            We've received your inquiry and one of our top real estate agents will contact you within 24 hours.
-          </p>
-          <Button 
-            onClick={() => setIsSubmitted(false)}
-            variant="outline"
-            className="border-navy-900 text-navy-900"
-          >
-            Submit Another Inquiry
-          </Button>
-        </CardContent>
-      </Card>
+      <div className="text-center p-6 bg-green-50 rounded-lg border border-green-200">
+        <h3 className="text-xl font-bold text-green-800 mb-2">Thank You!</h3>
+        <p className="text-green-700 mb-4">
+          We've received your message and will get back to you within 24 hours.
+        </p>
+        <Button 
+          onClick={() => setIsSubmitted(false)}
+          variant="outline"
+          className="border-green-600 text-green-600 hover:bg-green-50"
+        >
+          Send Another Message
+        </Button>
+      </div>
     );
   }
 
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle className="text-2xl font-bold text-navy-900">Get Started Today</CardTitle>
-      </CardHeader>
-      <CardContent>
-        <Form {...form}>
-          <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
-            <div className="grid md:grid-cols-2 gap-4">
-              <FormField
-                control={form.control}
-                name="firstName"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>First Name</FormLabel>
-                    <FormControl>
-                      <Input placeholder="First Name" {...field} />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-              <FormField
-                control={form.control}
-                name="lastName"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Last Name</FormLabel>
-                    <FormControl>
-                      <Input placeholder="Last Name" {...field} />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-            </div>
-
+    <div className="bg-white p-6 rounded-lg">
+      <h3 className="text-2xl font-bold text-navy-900 mb-6">Get in Touch</h3>
+      <Form {...form}>
+        <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+          {/* Honeypot field for spam protection - hidden from users */}
+          <input 
+            type="text" 
+            name="website" 
+            style={{ display: 'none' }} 
+            tabIndex={-1} 
+            autoComplete="off" 
+          />
+          
+          <div className="grid md:grid-cols-2 gap-4">
+            <FormField
+              control={form.control}
+              name="name"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Name *</FormLabel>
+                  <FormControl>
+                    <Input placeholder="Your full name" {...field} />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+            
             <FormField
               control={form.control}
               name="email"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Email Address</FormLabel>
+                  <FormLabel>Email *</FormLabel>
                   <FormControl>
-                    <Input type="email" placeholder="Email Address" {...field} />
+                    <Input type="email" placeholder="your@email.com" {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
               )}
             />
+          </div>
 
-            <FormField
-              control={form.control}
-              name="phone"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Phone Number</FormLabel>
-                  <FormControl>
-                    <Input type="tel" placeholder="Phone Number" {...field} />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
+          <FormField
+            control={form.control}
+            name="phone"
+            render={({ field }) => (
+              <FormItem>
+                <FormLabel>Phone (Optional)</FormLabel>
+                <FormControl>
+                  <Input type="tel" placeholder="(704) 555-0123" {...field} value={field.value || ""} />
+                </FormControl>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
 
-            <FormField
-              control={form.control}
-              name="lookingFor"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>I'm looking to...</FormLabel>
-                  <Select onValueChange={field.onChange} defaultValue={field.value}>
-                    <FormControl>
-                      <SelectTrigger>
-                        <SelectValue placeholder="Select an option" />
-                      </SelectTrigger>
-                    </FormControl>
-                    <SelectContent>
-                      <SelectItem value="buy">Buy a home</SelectItem>
-                      <SelectItem value="sell">Sell my home</SelectItem>
-                      <SelectItem value="buy-and-sell">Buy and sell</SelectItem>
-                      <SelectItem value="market-analysis">Get a market analysis</SelectItem>
-                      <SelectItem value="investment">Investment property</SelectItem>
-                      <SelectItem value="relocation">Relocation assistance</SelectItem>
-                    </SelectContent>
-                  </Select>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
+          <FormField
+            control={form.control}
+            name="goals"
+            render={({ field }) => (
+              <FormItem>
+                <FormLabel>What are you looking to achieve?</FormLabel>
+                <FormControl>
+                  <Textarea 
+                    placeholder="Tell us about your real estate goals..."
+                    rows={4}
+                    {...field}
+                    value={field.value || ""}
+                  />
+                </FormControl>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
 
-            <FormField
-              control={form.control}
-              name="agentPreference"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Preferred Agent (Optional)</FormLabel>
-                  <Select onValueChange={field.onChange} defaultValue={field.value || ""}>
-                    <FormControl>
-                      <SelectTrigger>
-                        <SelectValue placeholder="No preference" />
-                      </SelectTrigger>
-                    </FormControl>
-                    <SelectContent>
-                      <SelectItem value="no-preference">No preference</SelectItem>
-                      <SelectItem value="josh-stone">Josh Stone</SelectItem>
-                      <SelectItem value="mackenzie-siek">Mackenzie Siek</SelectItem>
-                      <SelectItem value="hasty-millen">Hasty Millen</SelectItem>
-                      <SelectItem value="matthew-coles">Matthew Coles</SelectItem>
-                      <SelectItem value="michelle-kleven">Michelle Kleven</SelectItem>
-                    </SelectContent>
-                  </Select>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-
-            <FormField
-              control={form.control}
-              name="message"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Tell us about your real estate needs...</FormLabel>
-                  <FormControl>
-                    <Textarea 
-                      placeholder="Tell us about your real estate needs..."
-                      rows={4}
-                      {...field}
-                      value={field.value || ""}
-                    />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-
-            <Button 
-              type="submit" 
-              className="w-full bg-navy-900 text-white hover:bg-navy-800"
-              disabled={submitMutation.isPending}
-            >
-              {submitMutation.isPending ? "Connecting..." : "Connect with an Agent"}
-            </Button>
-          </form>
-        </Form>
-      </CardContent>
-    </Card>
+          <Button 
+            type="submit" 
+            className="w-full bg-gold-500 text-navy-900 hover:bg-gold-400 font-semibold"
+            disabled={submitMutation.isPending}
+          >
+            {submitMutation.isPending ? "Sending..." : "Send Message"}
+          </Button>
+        </form>
+      </Form>
+    </div>
   );
 }
