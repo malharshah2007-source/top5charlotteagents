@@ -164,7 +164,7 @@ export default function Home() {
           <div className="flex justify-between items-center h-16">
             <div className="flex-shrink-0">
               <a href="/" className="hover:opacity-80 transition-opacity">
-                <h1 className="text-xl font-bold text-navy-900">Best Real Estate Agents Charlotte</h1>
+                <h1 className="text-xl font-bold text-navy-900">Best Real Estate Agents in Charlotte</h1>
               </a>
             </div>
             <div className="hidden md:block">
@@ -218,7 +218,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-      
       {/* Above-the-Fold Section */}
       <section className="py-8 bg-white">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
@@ -230,7 +229,6 @@ export default function Home() {
           </p>
         </div>
       </section>
-      
       {/* Introduction Section */}
       <section className="py-8 bg-gray-50">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
