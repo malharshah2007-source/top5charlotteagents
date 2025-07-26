@@ -34,6 +34,7 @@ import Charlotte_NC_Skyline_Stone_Realty_Group from "@assets/Charlotte NC Skylin
 import _4941_S_Hill_View_Dr from "@assets/4941 S Hill View Dr.jpg";
 
 import Davidson_NC_Home_by_Stone_Realty_Group from "@assets/Davidson NC Home by Stone Realty Group.jpg";
+import rankingLogo from "@assets/real_estate_agent_rankings_white (1)_1753540702721.png";
 
 // Expandable Review Component
 function ExpandableReview({ text, author }: { text: string; author: string }) {
@@ -591,7 +592,7 @@ export default function Home() {
               <p className="text-xs text-gray-400 mt-2">Click to view all reviews on Google</p>
               <div className="mt-3 flex justify-center">
                 <img 
-                  src="/attached_assets/real_estate_agent_rankings_white (1)_1753540702721.png"
+                  src={rankingLogo}
                   alt="Real Estate Agent Rankings"
                   className="h-6 opacity-70 hover:opacity-100 transition-opacity"
                 />
