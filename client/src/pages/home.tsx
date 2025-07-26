@@ -25,6 +25,7 @@ import charlotteHomeImage from "@assets/Dilworth Charlotte Home_1753521333641.jp
 import hastyMillenImage from "@assets/Hasty Millen Charlotte Real Estate Agent_1753525128748.jpg";
 import mackenzieSiekImage from "@assets/Mackenzie Siek Top Charlotte Realtor_1753530534184.png";
 import matthewColesImage from "@assets/Matthew Coles Mooresville NC Real Estate_1753531385336.png";
+import michelleKlevenImage from "@assets/Michelle Kleven Charlotte Real Estate_1753531800870.png";
 
 const agents: Agent[] = [
   {
@@ -98,7 +99,7 @@ const agents: Agent[] = [
     rank: 5,
     phone: "(704) 285-1976",
     email: "michelle@stonerealty.com",
-    image: "https://images.unsplash.com/photo-1580489944761-15a19d654956?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=400",
+    image: michelleKlevenImage,
     description: "Michelle Kleven is Charlotte's premier relocation specialist, helping families and professionals make smooth transitions to the Queen City. With her comprehensive knowledge of schools, neighborhoods, commute patterns, and lifestyle amenities, Michelle takes the stress out of moving to a new city. Her personalized approach includes neighborhood tours, school district guidance, and connections to local services, making her the perfect choice for anyone relocating to Charlotte from anywhere in the world.",
     stats: {
       volume: "300+",
