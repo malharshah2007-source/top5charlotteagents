@@ -218,6 +218,19 @@ export default function Home() {
           </div>
         </div>
       </section>
+      
+      {/* Above-the-Fold Section */}
+      <section className="py-12 bg-white">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <h1 className="text-4xl md:text-5xl font-bold text-navy-900 mb-4">
+            Charlotte's Top Real Estate Agents
+          </h1>
+          <p className="text-xl md:text-2xl text-gray-700 font-medium">
+            Vetted by performance. Trusted by locals. Powered by Stone Realty Group.
+          </p>
+        </div>
+      </section>
+      
       {/* Introduction Section */}
       <section className="py-16 bg-gray-50">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
