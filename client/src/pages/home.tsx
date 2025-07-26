@@ -8,7 +8,15 @@ import { AgentCard } from "@/components/agent-card";
 import { TestimonialCard } from "@/components/testimonial-card";
 import { ContactForm } from "@/components/contact-form";
 import type { Agent } from "@shared/schema";
-import { trackEvent } from "@/lib/analytics";
+// Analytics tracking function
+const trackEvent = (action: string, category?: string, label?: string) => {
+  if (typeof window !== 'undefined' && window.gtag) {
+    window.gtag('event', action, {
+      event_category: category,
+      event_label: label,
+    });
+  }
+};
 import { FAQSection } from "@/components/faq-section";
 import { NeighborhoodGuide } from "@/components/neighborhood-guide";
 import { MarketInsights } from "@/components/market-insights";
