@@ -1,6 +1,7 @@
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { MapPin, TrendingUp, Users, GraduationCap } from "lucide-react";
+import { MapPin, TrendingUp, Users, GraduationCap, ChevronDown, ChevronUp } from "lucide-react";
+import { useState } from "react";
 
 const neighborhoods = [
   {
@@ -60,6 +61,8 @@ const neighborhoods = [
 ];
 
 export function NeighborhoodGuide() {
+  const [isExpanded, setIsExpanded] = useState(false);
+
   return (
     <section className="py-16 bg-gray-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -73,7 +76,25 @@ export function NeighborhoodGuide() {
           </p>
         </div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {/* Mobile Collapsible Button - Only shown on mobile */}
+        <div className="md:hidden mb-6">
+          <button
+            onClick={() => setIsExpanded(!isExpanded)}
+            className="w-full flex items-center justify-between p-4 bg-white rounded-lg shadow-sm border border-gray-200 hover:bg-gray-50 transition-colors"
+          >
+            <span className="text-lg font-semibold text-navy-900">
+              View All Neighborhoods ({neighborhoods.length})
+            </span>
+            {isExpanded ? (
+              <ChevronUp className="w-5 h-5 text-navy-900" />
+            ) : (
+              <ChevronDown className="w-5 h-5 text-navy-900" />
+            )}
+          </button>
+        </div>
+
+        {/* Desktop Grid - Always visible on desktop, collapsible on mobile */}
+        <div className={`grid md:grid-cols-2 lg:grid-cols-3 gap-6 ${!isExpanded ? 'hidden md:grid' : 'grid'}`}>
           {neighborhoods.map((neighborhood, index) => (
             <Card 
               key={index} 
