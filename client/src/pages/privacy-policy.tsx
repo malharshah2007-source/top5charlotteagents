@@ -135,7 +135,6 @@ export default function PrivacyPolicy() {
                   If you have any questions about this privacy policy or our data practices, please contact us:
                 </p>
                 <div className="bg-gray-50 p-4 rounded-lg">
-                  <p><strong>Stone Realty Group</strong></p>
                   <p>Charlotte, NC</p>
                   <p>Email: info@stonerealty.com</p>
                   <p>Phone: (704) 741-2141</p>
