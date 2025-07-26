@@ -80,18 +80,18 @@ const agents: Agent[] = [
   {
     id: "matthew-coles",
     name: "Matthew Coles",
-    title: "Results-Driven Realtor with a Passion for People",
+    title: "Lake Norman Specialist & Military Veteran",
     rank: 4,
     phone: "(704) 741-3281",
     email: "matthew@stonerealty.com",
     image: matthewColesImage,
-    description: "As a proud resident of Belmont, North Carolina, I've found the perfect balance of small-town charm and big-city access—and I love helping others do the same. Whether you're buying your dream home near the lake or selling in one of Charlotte's dynamic surrounding communities, I bring a results-driven, people-first approach to every transaction.\n\nI specialize in Belmont and the Lake Wylie region, including sought-after neighborhoods like McLean, Eagle Park, South Point Ridge, Stowe Pointe, Reflection Pointe, and Timberlake. My clients also rely on me for deep market knowledge in nearby areas like Mount Holly, Cramerton, Lake Wylie, and South Gastonia, where lifestyle, schools, and investment potential all play a critical role in decision-making.\n\nWith a strong background in negotiation, local expertise, and an intuitive understanding of client needs, I'm known for being responsive, strategic, and highly personable. I don't just help clients buy or sell—I help them move forward with confidence, clarity, and results they can feel great about.\n\nOutside of real estate, I'm a passionate endurance athlete and father to two amazing daughters. A 22-time marathon finisher, including the Boston Marathon, I bring the same level of grit, discipline, and commitment to real estate that I do to the racecourse. My goal is simple: to deliver exceptional outcomes while making the process feel seamless and rewarding.\n\nIf you're looking for a seasoned agent who knows Belmont and Lake Wylie like a local—because I am one—and who will advocate fiercely for your goals, I'd be honored to guide your next move.",
+    description: "For Matthew Coles, real estate is about more than closing deals—it's about guiding people through life's transitions with clarity, calm, and trust. A U.S. military veteran with a background in tech and operations, Matthew brings discipline, strategic thinking, and modern efficiency to every step of the process—creating a smarter, smoother experience for his clients.\n\nBased in Mooresville, Matthew specializes in the Lake Norman real estate market, including highly sought-after communities like The Point, The Peninsula, Sailview, Morrison Plantation, Jetton Cove, and waterfront properties along Brawley School Road. He also serves nearby cities including Cornelius, Davidson, Huntersville, and Troutman, with in-depth knowledge of neighborhoods like Antiquity, Bailey Springs, MacAulay, and Monteith Park.\n\nWhether he's helping a buyer relocate to the Lake Norman area or advising a seller on strategic timing, pricing, and presentation, Matthew is known for deep listening, clear communication, and a steady, client-first approach. His reputation is built on trust, consistency, and delivering results without the stress.\n\nThe buying or selling process may be complex—but with the right agent, it doesn't have to feel that way. With Matthew, clients gain not only a skilled negotiator and knowledgeable advisor, but also a calm and grounded partner throughout their real estate journey.",
     stats: {
       volume: "22",
       transactions: "$68K-$1M",
       experience: "$470K"
     },
-    specialties: ["Belmont", "Lake Wylie", "Endurance Athlete", "Family-Focused"]
+    specialties: ["Lake Norman Area", "Waterfront Properties", "Military Relocation", "Mooresville"]
   },
   {
     id: "michelle-kleven",
