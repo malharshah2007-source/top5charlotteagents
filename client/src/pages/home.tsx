@@ -594,7 +594,7 @@ export default function Home() {
                 <img 
                   src={rankingLogo}
                   alt="Real Estate Agent Rankings"
-                  className="h-32 w-auto max-w-[80%] opacity-70 hover:opacity-100 transition-opacity"
+                  className="h-24 w-auto max-w-[80%] opacity-70 hover:opacity-100 transition-opacity"
                 />
               </div>
             </div>

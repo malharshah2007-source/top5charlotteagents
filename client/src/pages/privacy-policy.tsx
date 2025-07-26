@@ -158,7 +158,7 @@ export default function PrivacyPolicy() {
               <img 
                 src={rankingLogo}
                 alt="Real Estate Agent Rankings"
-                className="h-32 w-auto max-w-[400px] opacity-70 hover:opacity-100 transition-opacity"
+                className="h-24 w-auto max-w-[400px] opacity-70 hover:opacity-100 transition-opacity"
               />
             </div>
             <p className="text-gray-300">
