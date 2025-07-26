@@ -313,7 +313,7 @@ export default function Home() {
                     href="/market-updates/charlotte" 
                     className="text-navy-700 hover:text-navy-900 font-medium flex-1"
                   >
-                    City of Charlotte - Vibrant market with 11.4% increase in home sales and steady pricing
+                    City of Charlotte - 🔹 Charlotte Real Estate: Balanced, Strong & Still Growing
                   </a>
                 </li>
                 <li className="flex items-center">
@@ -324,7 +324,7 @@ export default function Home() {
                     href="/market-updates/fort-mill" 
                     className="text-navy-700 hover:text-navy-900 font-medium flex-1"
                   >
-                    Fort Mill - Sizzling market with 33.6% surge in sales and 16.6% price appreciation
+                    Fort Mill - 🔹 Fort Mill Market Heats Up with Double-Digit Gains
                   </a>
                 </li>
                 <li className="flex items-center">
@@ -335,7 +335,7 @@ export default function Home() {
                     href="/market-updates/mooresville" 
                     className="text-navy-700 hover:text-navy-900 font-medium flex-1"
                   >
-                    Mooresville - Lake Norman market with 17.1% increase in closed sales and steady growth
+                    Mooresville - 🔹 Mooresville's Momentum: Sales Surge, Prices Climb
                   </a>
                 </li>
                 <li className="flex items-center">
@@ -346,7 +346,7 @@ export default function Home() {
                     href="/market-updates/uptown-charlotte" 
                     className="text-navy-700 hover:text-navy-900 font-medium flex-1"
                   >
-                    Uptown Charlotte - Urban condo market with 34.6% surge in new listings and strong demand
+                    Uptown Charlotte - 🔹 Uptown Charlotte: More Listings, More Opportunity
                   </a>
                 </li>
                 <li className="flex items-center">
@@ -357,7 +357,7 @@ export default function Home() {
                     href="/market-updates/belmont" 
                     className="text-navy-700 hover:text-navy-900 font-medium flex-1"
                   >
-                    Belmont - Thriving community market with growing inventory and robust buyer demand
+                    Belmont - 🔹 Belmont's Boom: Inventory Up, Demand Stays Hot
                   </a>
                 </li>
                 <li className="flex items-center">
@@ -368,7 +368,7 @@ export default function Home() {
                     href="/market-updates/davidson" 
                     className="text-navy-700 hover:text-navy-900 font-medium flex-1"
                   >
-                    Davidson - Premium market with 21% jump in closed sales and strong price appreciation
+                    Davidson - 🔹 Davidson's Market Delivers: High Demand, Higher Equity
                   </a>
                 </li>
               </ol>
