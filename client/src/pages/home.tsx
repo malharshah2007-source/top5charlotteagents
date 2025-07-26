@@ -279,17 +279,51 @@ export default function Home() {
           {agents.map((agent) => (
             <div key={agent.id}>
               <AgentCard agent={agent} />
-              {/* Client Testimonial for Josh Stone */}
-              {agent.id === "josh-stone" && (
-                <Card className="mt-8 border-l-4 border-gold-500">
-                  <CardContent className="p-6">
-                    <p className="text-gray-700 italic text-lg mb-4">
-                      "Josh made our dream of owning a home in Myers Park a reality. His market knowledge and negotiation skills are unmatched. We couldn't have asked for a better agent!"
-                    </p>
-                    <div className="text-navy-900 font-semibold">- Sarah & Michael Thompson, Myers Park</div>
-                  </CardContent>
-                </Card>
-              )}
+              {/* Client Testimonials for Each Agent */}
+              <Card className="mt-8 border-l-4 border-gold-500">
+                <CardContent className="p-6">
+                  {agent.id === "josh-stone" && (
+                    <>
+                      <p className="text-gray-700 italic text-lg mb-4">
+                        "Josh made our dream of owning a home in Myers Park a reality. His market knowledge and negotiation skills are unmatched. We couldn't have asked for a better agent!"
+                      </p>
+                      <div className="text-navy-900 font-semibold">- Sarah & Michael Thompson, Myers Park</div>
+                    </>
+                  )}
+                  {agent.id === "mackenzie-siek" && (
+                    <>
+                      <p className="text-gray-700 italic text-lg mb-4">
+                        "Mackenzie's eye for design helped us see the potential in our South End condo. Her staging advice and market knowledge resulted in multiple offers above asking price!"
+                      </p>
+                      <div className="text-navy-900 font-semibold">- Jennifer & Mark Davis, South End</div>
+                    </>
+                  )}
+                  {agent.id === "hasty-millen" && (
+                    <>
+                      <p className="text-gray-700 italic text-lg mb-4">
+                        "As first-time buyers relocating to Charlotte, Hasty was invaluable. Her knowledge of schools and neighborhoods helped us find the perfect home in Ballantyne for our family."
+                      </p>
+                      <div className="text-navy-900 font-semibold">- David & Amanda Rodriguez, Ballantyne</div>
+                    </>
+                  )}
+                  {agent.id === "matthew-coles" && (
+                    <>
+                      <p className="text-gray-700 italic text-lg mb-4">
+                        "Matthew's investment expertise helped us build our rental property portfolio. His analysis and market insights generated exceptional returns in Charlotte's growing market."
+                      </p>
+                      <div className="text-navy-900 font-semibold">- Robert & Lisa Chen, Investment Portfolio</div>
+                    </>
+                  )}
+                  {agent.id === "michelle-kleven" && (
+                    <>
+                      <p className="text-gray-700 italic text-lg mb-4">
+                        "Michelle made our corporate relocation seamless. Her knowledge of schools, neighborhoods, and local services helped our family settle into Charlotte with ease."
+                      </p>
+                      <div className="text-navy-900 font-semibold">- Tom & Karen Williams, Corporate Relocation</div>
+                    </>
+                  )}
+                </CardContent>
+              </Card>
             </div>
           ))}
         </div>
