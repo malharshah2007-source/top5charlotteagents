@@ -89,7 +89,7 @@ export default function PrivacyPolicy() {
                   We may share your information with:
                 </p>
                 <ul className="mb-6">
-                  <li><strong>Stone Realty Group agents:</strong> To provide you with real estate services</li>
+                  <li><strong>Our Partner agents:</strong> To provide you with real estate services</li>
                   <li><strong>Service providers:</strong> Third parties who help us operate our website and provide services</li>
                   <li><strong>Legal requirements:</strong> When required by law or to protect our rights</li>
                 </ul>
