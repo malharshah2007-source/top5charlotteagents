@@ -206,11 +206,19 @@ export default function About() {
               Connect with Charlotte's most trusted agents. Local experts. Proven results.
             </p>
             <div className="mb-4 flex justify-center items-center space-x-6 flex-wrap gap-y-4">
-              <img 
-                src={rankingLogo}
-                alt="Real Estate Agent Rankings"
-                className="h-11 w-auto max-w-[400px] opacity-70 hover:opacity-100 transition-opacity"
-              />
+              <a 
+                href="https://mattstoneteam.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="opacity-70 hover:opacity-100 transition-opacity"
+                aria-label="Visit Stone Realty Group official website"
+              >
+                <img 
+                  src={rankingLogo}
+                  alt="Real Estate Agent Rankings"
+                  className="h-11 w-auto max-w-[400px]"
+                />
+              </a>
               <a 
                 href="https://www.fastexpert.com/real-estate-company/stonearealtyagroup-charlotte-nc-66700/"
                 target="_blank"

@@ -574,11 +574,19 @@ export default function Home() {
 
             {/* Logos */}
             <div className="mb-8 flex justify-center items-center space-x-6 flex-wrap gap-y-4">
-              <img 
-                src="/stone-realty-group-logo.png"
-                alt="Stone Realty Group"
-                className="h-11 w-auto max-w-[300px] opacity-70 hover:opacity-100 transition-opacity"
-              />
+              <a 
+                href="https://mattstoneteam.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="opacity-70 hover:opacity-100 transition-opacity"
+                aria-label="Visit Stone Realty Group official website"
+              >
+                <img 
+                  src="/stone-realty-group-logo.png"
+                  alt="Stone Realty Group"
+                  className="h-11 w-auto max-w-[300px]"
+                />
+              </a>
               <img 
                 src={rankingLogo}
                 alt="Real Estate Agent Rankings"
