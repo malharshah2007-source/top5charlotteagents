@@ -6,6 +6,28 @@ const app = express();
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
 
+// Performance optimizations - Cache headers for static assets
+app.use('/assets', (req, res, next) => {
+  // Cache static assets for 1 year
+  res.set('Cache-Control', 'public, max-age=31536000, immutable');
+  next();
+});
+
+app.use('/favicon.ico', (req, res, next) => {
+  res.set('Cache-Control', 'public, max-age=86400'); // 24 hours
+  next();
+});
+
+app.use('*.png', (req, res, next) => {
+  res.set('Cache-Control', 'public, max-age=604800'); // 7 days
+  next();
+});
+
+app.use('*.jpg', (req, res, next) => {
+  res.set('Cache-Control', 'public, max-age=604800'); // 7 days
+  next();
+});
+
 app.use((req, res, next) => {
   const start = Date.now();
   const path = req.path;

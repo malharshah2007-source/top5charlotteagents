@@ -191,6 +191,9 @@ export default function Home() {
             alt="Beautiful Charlotte home in Dilworth neighborhood" 
             className="w-full h-full object-cover"
             loading="eager"
+            decoding="async"
+            width="900"
+            height="600"
           />
         </div>
         <div className="absolute inset-0 bg-black/20"></div>
@@ -247,18 +250,27 @@ export default function Home() {
               alt="Charlotte uptown skyline at sunset" 
               className="rounded-xl shadow-lg w-full h-48 object-cover"
               loading="lazy"
+              width="320"
+              height="192"
+              decoding="async"
             />
             <img 
               src={Charlotte_NC_Skyline_Stone_Realty_Group} 
               alt="Charlotte downtown business district" 
               className="rounded-xl shadow-lg w-full h-48 object-cover"
               loading="lazy"
+              width="320"
+              height="192"
+              decoding="async"
             />
             <img 
               src={Davidson_NC_Home_by_Stone_Realty_Group} 
               alt="Charlotte residential neighborhoods" 
               className="rounded-xl shadow-lg w-full h-48 object-cover"
               loading="lazy"
+              width="320"
+              height="240"
+              decoding="async"
             />
           </div>
 

@@ -245,6 +245,9 @@ export function AgentCard({ agent }: AgentCardProps) {
                 alt={`${agent.name} - Top Real Estate Agent in Charlotte NC`}
                 className="w-64 h-80 rounded-xl object-cover object-top shadow-lg mx-auto mb-4"
                 loading="lazy"
+                width="320"
+                height="320"
+                decoding="async"
               />
               
               {/* Action Buttons under photo - Desktop only */}
