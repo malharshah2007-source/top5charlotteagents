@@ -23,6 +23,7 @@ import { MarketInsights } from "@/components/market-insights";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import charlotteHomeImage from "@assets/Dilworth Charlotte Home_1753521333641.jpg";
 import hastyMillenImage from "@assets/Hasty Millen Charlotte Real Estate Agent_1753525128748.jpg";
+import mackenzieSiekImage from "@assets/Mackenzie Siek Top Charlotte Realtor_1753530534184.png";
 
 const agents: Agent[] = [
   {
@@ -48,14 +49,14 @@ const agents: Agent[] = [
     rank: 2,
     phone: "(704) 610-0959",
     email: "mackenzie@stonerealty.com",
-    image: "https://images.unsplash.com/photo-1494790108755-2616b612b218?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=400",
+    image: mackenzieSiekImage,
     description: "Mackenzie Siek brings a unique combination of real estate expertise and interior design background to every transaction. Specializing in luxury properties throughout Charlotte's most prestigious neighborhoods including Eastover, Foxcroft, and Quail Hollow, Mackenzie has an eye for detail that helps clients envision the full potential of every home. Her sophisticated marketing approach and staging expertise consistently result in faster sales and higher prices for her sellers.",
     stats: {
-      volume: "$150M+",
-      transactions: "98%",
-      experience: "12"
+      volume: "32",
+      transactions: "$120K-$910K",
+      experience: "$410K"
     },
-    specialties: ["Luxury Properties", "Home Staging", "Interior Design", "Eastover Specialist"]
+    specialties: ["In-Town Charlotte", "Uptown Condos", "First-Time Buyers", "Interior Design"]
   },
   {
     id: "hasty-millen",

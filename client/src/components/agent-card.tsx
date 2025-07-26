@@ -16,6 +16,15 @@ function getStatsLabel(agent: Agent, statType: 'volume' | 'transactions' | 'expe
     }
   }
   
+  // Special labels for Mackenzie Siek (agent ID: mackenzie-siek)
+  if (agent.id === 'mackenzie-siek') {
+    switch (statType) {
+      case 'volume': return 'Recent Sales';
+      case 'transactions': return 'Price Range';
+      case 'experience': return 'Average Price';
+    }
+  }
+  
   // Default labels for other agents
   switch (statType) {
     case 'volume': return 'Sales Volume';
@@ -200,6 +209,10 @@ export function AgentCard({ agent }: AgentCardProps) {
                 >
                   {agent.id === 'hasty-millen' ? (
                     <a href="https://mattstoneteam.com/hasty-millen/" target="_blank" rel="noopener noreferrer">
+                      View {agent.name.split(' ')[0]}'s Profile
+                    </a>
+                  ) : agent.id === 'mackenzie-siek' ? (
+                    <a href="https://www.mackenziesiek.com/" target="_blank" rel="noopener noreferrer">
                       View {agent.name.split(' ')[0]}'s Profile
                     </a>
                   ) : (
