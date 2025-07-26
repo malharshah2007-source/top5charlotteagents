@@ -32,6 +32,8 @@ import Charlotte_NC_Skyline_Stone_Realty_Group from "@assets/Charlotte NC Skylin
 
 import _4941_S_Hill_View_Dr from "@assets/4941 S Hill View Dr.jpg";
 
+import Davidson_NC_Home_by_Stone_Realty_Group from "@assets/Davidson NC Home by Stone Realty Group.jpg";
+
 const agents: Agent[] = [
   {
     id: "josh-stone",
@@ -239,7 +241,7 @@ export default function Home() {
               loading="lazy"
             />
             <img 
-              src="https://images.unsplash.com/photo-1564013799919-ab600027ffc6?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=400" 
+              src={Davidson_NC_Home_by_Stone_Realty_Group} 
               alt="Charlotte residential neighborhoods" 
               className="rounded-xl shadow-lg w-full h-48 object-cover"
               loading="lazy"
