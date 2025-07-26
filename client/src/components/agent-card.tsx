@@ -3,39 +3,21 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Phone, Mail, Star, ChevronDown, ChevronUp, ExternalLink } from "lucide-react";
 import type { Agent } from "@shared/schema";
-import { useState, useEffect, useRef } from "react";
+import { useState } from "react";
 
-// ExpandableReview component moved here from home.tsx
+// Static review component - no DOM measurements
 function ExpandableReview({ text, author }: { text: string; author: string }) {
   const [isExpanded, setIsExpanded] = useState(false);
-  const [showButton, setShowButton] = useState(false);
-  const textRef = useRef<HTMLParagraphElement>(null);
-
-  useEffect(() => {
-    if (textRef.current) {
-      const lineHeight = parseInt(window.getComputedStyle(textRef.current).lineHeight);
-      const maxHeight = lineHeight * 2; // 2 lines
-      setShowButton(textRef.current.scrollHeight > maxHeight);
-    }
-  }, [text]);
+  
+  // Use character length instead of DOM measurements
+  const shouldTruncate = text.length > 120;
 
   return (
     <div className="bg-gray-50 p-4 rounded-lg border-l-4 border-gold-500">
-      <p 
-        ref={textRef}
-        className={`text-gray-700 italic text-sm mb-3 transition-all duration-300 ${
-          !isExpanded ? 'line-clamp-2' : ''
-        }`}
-        style={!isExpanded ? { 
-          display: '-webkit-box',
-          WebkitLineClamp: 2,
-          WebkitBoxOrient: 'vertical',
-          overflow: 'hidden'
-        } : {}}
-      >
-        "{text}"
+      <p className="text-gray-700 italic text-sm mb-3">
+        "{!isExpanded && shouldTruncate ? `${text.substring(0, 120)}...` : text}"
       </p>
-      {showButton && (
+      {shouldTruncate && (
         <button
           onClick={() => setIsExpanded(!isExpanded)}
           className="mb-3 text-navy-900 hover:text-navy-700 font-medium flex items-center gap-1 text-sm transition-colors"

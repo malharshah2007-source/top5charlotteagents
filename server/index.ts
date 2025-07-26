@@ -37,8 +37,12 @@ app.use((req, res, next) => {
   
   // Resource hints for better performance
   if (req.path === '/') {
-    res.set('Link', '</assets/Dilworth%20Charlotte%20Home_1753521333641-C0tJmqJ_.jpg>; rel=preload; as=image; fetchpriority=high');
+    res.set('Link', '</assets/Dilworth%20Charlotte%20Home_1753521333641-C0tJmqJ_.jpg>; rel=preload; as=image');
   }
+  
+  // Additional performance headers
+  res.set('X-DNS-Prefetch-Control', 'on');
+  res.set('X-Powered-By', ''); // Remove server signature
   
   next();
 });

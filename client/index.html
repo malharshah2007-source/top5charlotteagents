@@ -7,13 +7,12 @@
     <!-- Performance optimizations -->
     <link rel="preconnect" href="https://www.googletagmanager.com">
     <link rel="preconnect" href="https://www.google-analytics.com">
-    <link rel="preload" href="/assets/Dilworth%20Charlotte%20Home_1753521333641-C0tJmqJ_.jpg" as="image" fetchpriority="high">
+    <link rel="preload" href="/assets/Dilworth%20Charlotte%20Home_1753521333641-C0tJmqJ_.jpg" as="image">
     <link rel="dns-prefetch" href="//replit.com">
     <link rel="modulepreload" href="/src/main.tsx">
     <link rel="preload" href="/assets/index-B2LzGn6C.js" as="script">
-    <!-- Non-blocking CSS loading -->
-    <link rel="preload" href="/assets/index-DyOJOj8d.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
-    <noscript><link rel="stylesheet" href="/assets/index-DyOJOj8d.css"></noscript>
+    <!-- Immediate CSS loading for fastest render -->
+    <link rel="stylesheet" href="/assets/index-DyOJOj8d.css">
     
     <!-- Critical CSS inlined for faster rendering -->
     <style>
@@ -92,6 +91,13 @@
       .focus\:left-0:focus{left:0}
       .z-50{z-index:50}
       .p-2{padding:0.5rem}
+      .object-cover{object-fit:cover}
+      .h-full{height:100%}
+      .min-h-\[600px\]{min-height:600px}
+      .py-24{padding-top:6rem;padding-bottom:6rem}
+      .items-center{align-items:center}
+      .bg-black\/20{background-color:rgba(0,0,0,0.2)}
+      .font-semibold{font-weight:600}
       @media (min-width:640px){.container{padding:0 1.5rem}.hero-title{font-size:3rem}.hero-subtitle{font-size:1.5rem}}
       @media (min-width:768px){.p-6{padding:2.25rem}.text-3xl{font-size:3rem}.text-xl{font-size:1.5rem}}
       @media (min-width:1024px){.container{padding:0 2rem}}
@@ -230,7 +236,14 @@
     <a href="#main-content" className="sr-only focus:not-sr-only focus:absolute focus:top-0 focus:left-0 bg-navy-900 text-white p-2 z-50">Skip to main content</a>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx" defer></script>
-    <!-- This is a replit script which adds a banner on the top of the page when opened in development mode outside the replit environment -->
-    <script type="text/javascript" src="https://replit.com/public/js/replit-dev-banner.js" defer></script>
+    <!-- Only load Replit banner in development -->
+    <script>
+      if (window.location.hostname === 'localhost' || window.location.hostname.includes('replit.dev')) {
+        const script = document.createElement('script');
+        script.src = 'https://replit.com/public/js/replit-dev-banner.js';
+        script.async = true;
+        document.head.appendChild(script);
+      }
+    </script>
   </body>
 </html>
