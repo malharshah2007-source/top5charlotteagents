@@ -180,12 +180,12 @@ export default function About() {
                 </p>
 
                 <div className="bg-gradient-to-r from-navy-900 to-navy-800 text-white rounded-xl p-8 text-center">
-                  <h2 className="text-3xl font-bold mb-4">Your Home Is Your Biggest Asset</h2>
-                  <p className="text-xl text-navy-100 mb-6">Choose an Agent Based on Truth, Not Hype</p>
-                  <p className="text-lg text-navy-200 leading-relaxed">
+                  <h2 className="text-3xl font-bold mb-4 text-white">Your Home Is Your Biggest Asset</h2>
+                  <p className="text-xl text-gold-400 mb-6">Choose an Agent Based on Truth, Not Hype</p>
+                  <p className="text-lg text-gray-100 leading-relaxed">
                     At the end of the day, real estate is too important to leave to guesswork. Whether you're relocating to Charlotte, downsizing, buying your first home, or selling a luxury property in Myers Park, you deserve to work with an agent who is verified, vetted, and trusted.
                   </p>
-                  <p className="text-lg text-navy-200 mt-4 leading-relaxed">
+                  <p className="text-lg text-gray-100 mt-4 leading-relaxed">
                     This platform makes that possible—by exposing the data, cross-checking it across reliable sources, and putting transparency back into the hands of the consumer.
                   </p>
                 </div>
