@@ -172,10 +172,10 @@ export default function Home() {
 
       {/* Hero Section */}
       <section className="relative bg-gradient-to-br from-navy-900 via-navy-800 to-navy-700 text-white">
-        <div className="absolute inset-0 opacity-20">
+        <div className="absolute inset-0 opacity-30">
           <img 
-            src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&h=1080" 
-            alt="Charlotte NC skyline" 
+            src="/attached_assets/Dilworth Charlotte Home_1753521333641.jpg" 
+            alt="Beautiful Charlotte home in Dilworth neighborhood" 
             className="w-full h-full object-cover"
             loading="eager"
           />
