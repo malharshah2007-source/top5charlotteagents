@@ -159,13 +159,12 @@ export default function Home() {
               <div className="ml-10 flex items-baseline space-x-4">
                 <a href="#agents" className="text-gray-600 hover:text-navy-900 px-3 py-2 text-sm font-medium">Top Agents</a>
                 <a href="#about" className="text-gray-600 hover:text-navy-900 px-3 py-2 text-sm font-medium">About Charlotte</a>
-                <a href="#contact" className="text-gray-600 hover:text-navy-900 px-3 py-2 text-sm font-medium">Contact</a>
                 <Button 
                   asChild 
                   className="bg-navy-900 text-white hover:bg-navy-800"
-                  onClick={() => trackEvent('header_call_click', 'contact', 'header')}
+                  onClick={() => trackEvent('header_contact_click', 'contact', 'header')}
                 >
-                  <a href="tel:+17047412141">Call Now</a>
+                  <a href="#contact">Contact</a>
                 </Button>
               </div>
             </div>
