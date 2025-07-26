@@ -534,16 +534,7 @@ export default function Home() {
               Connect with Charlotte's most trusted agents. Local experts. Proven results.
             </p>
             
-            {/* Single Row Navigation */}
-            <div className="flex flex-wrap justify-center items-center space-x-6 mb-8">
-              <a href="/privacy-policy" className="text-gray-300 hover:text-white transition-colors">Privacy Policy</a>
-              <span className="text-gray-600">|</span>
-              <a href="/sitemap" className="text-gray-300 hover:text-white transition-colors">Sitemap</a>
-              <span className="text-gray-600">|</span>
-              <a href="/about" className="text-gray-300 hover:text-white transition-colors">About Us</a>
-              <span className="text-gray-600">|</span>
-              <FooterAccessibility />
-            </div>
+
 
             {/* Google Reviews */}
             <div className="mb-6">
@@ -573,7 +564,7 @@ export default function Home() {
             </div>
 
             {/* Logos */}
-            <div className="mb-6 flex justify-center items-center space-x-8">
+            <div className="mb-8 flex justify-center items-center space-x-8">
               <img 
                 src="/stone-realty-group-logo.png"
                 alt="Stone Realty Group"
@@ -584,6 +575,17 @@ export default function Home() {
                 alt="Real Estate Agent Rankings"
                 className="h-11 w-auto max-w-[300px] opacity-70 hover:opacity-100 transition-opacity"
               />
+            </div>
+
+            {/* Navigation Links */}
+            <div className="flex flex-wrap justify-center items-center space-x-6 mb-6">
+              <a href="/privacy-policy" className="text-gray-300 hover:text-white transition-colors">Privacy Policy</a>
+              <span className="text-gray-600">|</span>
+              <a href="/sitemap" className="text-gray-300 hover:text-white transition-colors">Sitemap</a>
+              <span className="text-gray-600">|</span>
+              <a href="/about" className="text-gray-300 hover:text-white transition-colors">About Us</a>
+              <span className="text-gray-600">|</span>
+              <FooterAccessibility />
             </div>
           </div>
           
