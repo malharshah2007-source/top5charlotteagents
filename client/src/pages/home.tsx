@@ -60,7 +60,7 @@ const agents: Agent[] = [
   {
     id: "hasty-millen",
     name: "Hasty Millen",
-    title: "First-Time Buyer Expert & Millennial Specialist",
+    title: "Buyer Specialist & Relocation Expert",
     rank: 3,
     phone: "(704) 389-9956",
     email: "hasty@stonerealty.com",
