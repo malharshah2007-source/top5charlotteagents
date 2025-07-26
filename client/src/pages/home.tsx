@@ -222,7 +222,10 @@ export default function Home() {
               Why These Agents Lead Charlotte's Real Estate Market
             </h2>
             <p className="text-lg text-gray-700 leading-relaxed">
-              Looking for the <strong>best real estate agents in Charlotte, North Carolina</strong>? Whether you're buying your dream home, selling fast, or relocating to the Queen City, the right real estate agent makes all the difference. We've identified the top 5 agents at Stone Realty Group who consistently deliver results through their unmatched expertise, innovative marketing, and client-first approach.
+              Searching for the <strong>top real estate agents in Charlotte, North Carolina</strong>? Whether you're buying your forever home, selling for top dollar, or relocating to the Queen City, having the right agent on your side is critical.
+            </p>
+            <p className="text-lg text-gray-700 leading-relaxed mt-4">
+              We've handpicked five standout professionals who consistently outperform the competition. Backed by deep market expertise, cutting-edge marketing strategies, and an unwavering commitment to client success, these agents are raising the bar in Charlotte real estate—and getting exceptional results to prove it.
             </p>
           </div>
           
