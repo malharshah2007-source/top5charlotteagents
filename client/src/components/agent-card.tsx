@@ -123,37 +123,19 @@ interface AgentCardProps {
   agent: Agent;
 }
 
-// Expandable text component
+// Static text component - no DOM measurements to prevent reflows
 function ExpandableText({ text, maxLines = 3 }: { text: string; maxLines?: number }) {
   const [isExpanded, setIsExpanded] = useState(false);
-  const [showButton, setShowButton] = useState(false);
-  const textRef = useRef<HTMLParagraphElement>(null);
-
-  useEffect(() => {
-    if (textRef.current) {
-      const lineHeight = parseInt(window.getComputedStyle(textRef.current).lineHeight);
-      const maxHeight = lineHeight * maxLines;
-      setShowButton(textRef.current.scrollHeight > maxHeight);
-    }
-  }, [text, maxLines]);
+  
+  // Estimate if text needs truncation without DOM measurements
+  const shouldTruncate = text.length > 200; // Simple length-based check
 
   return (
     <div className="mb-6">
-      <p 
-        ref={textRef}
-        className={`text-gray-700 text-lg leading-relaxed transition-all duration-300 ${
-          !isExpanded ? `line-clamp-${maxLines}` : ''
-        }`}
-        style={!isExpanded ? { 
-          display: '-webkit-box',
-          WebkitLineClamp: maxLines,
-          WebkitBoxOrient: 'vertical',
-          overflow: 'hidden'
-        } : {}}
-      >
-        {text}
+      <p className="text-gray-700 text-lg leading-relaxed">
+        {!isExpanded && shouldTruncate ? `${text.substring(0, 200)}...` : text}
       </p>
-      {showButton && (
+      {shouldTruncate && (
         <button
           onClick={() => setIsExpanded(!isExpanded)}
           className="mt-2 text-navy-900 hover:text-navy-700 font-medium flex items-center gap-1 text-sm transition-colors"

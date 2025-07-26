@@ -29,11 +29,17 @@ app.use('*.jpg', (req, res, next) => {
   next();
 });
 
-// Add compression for better performance
+// Add compression and performance headers
 app.use((req, res, next) => {
   res.set('X-Content-Type-Options', 'nosniff');
   res.set('X-Frame-Options', 'DENY');
   res.set('X-XSS-Protection', '1; mode=block');
+  
+  // Resource hints for better performance
+  if (req.path === '/') {
+    res.set('Link', '</assets/Dilworth%20Charlotte%20Home_1753521333641-C0tJmqJ_.jpg>; rel=preload; as=image; fetchpriority=high');
+  }
+  
   next();
 });
 

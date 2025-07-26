@@ -191,6 +191,7 @@ export default function Home() {
             alt="Beautiful Charlotte home in Dilworth neighborhood" 
             className="w-full h-full object-cover"
             loading="eager"
+
             decoding="async"
             width="900"
             height="600"
