@@ -127,26 +127,7 @@ export function NeighborhoodGuide() {
           ))}
         </div>
 
-        <div className="text-center mt-12">
-          <p className="text-gray-600 mb-6">
-            Want detailed insights about a specific neighborhood?
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <a 
-              href="#contact" 
-              className="inline-flex items-center px-6 py-3 bg-navy-900 text-white rounded-lg hover:bg-navy-800 transition-colors"
-            >
-              <MapPin className="w-4 h-4 mr-2" />
-              Get Neighborhood Report
-            </a>
-            <a 
-              href="tel:+17045551234" 
-              className="inline-flex items-center px-6 py-3 border border-navy-900 text-navy-900 rounded-lg hover:bg-navy-50 transition-colors"
-            >
-              Schedule Neighborhood Tour
-            </a>
-          </div>
-        </div>
+        
       </div>
     </section>
   );
