@@ -505,15 +505,7 @@ export default function Home() {
               </div>
             </div>
             
-            <div>
-              <h4 className="text-lg font-semibold mb-4">Quick Links</h4>
-              <ul className="space-y-2 text-gray-300">
-                <li><a href="#agents" className="hover:text-white transition-colors">Top Agents</a></li>
-                <li><a href="#about" className="hover:text-white transition-colors">About Charlotte</a></li>
-                <li><a href="#contact" className="hover:text-white transition-colors">Contact</a></li>
-                <li><a href="/privacy" className="hover:text-white transition-colors">Privacy Policy</a></li>
-              </ul>
-            </div>
+            
             
             <div>
               <h4 className="text-lg font-semibold mb-4">Contact Info</h4>
