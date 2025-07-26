@@ -207,7 +207,7 @@ export default function About() {
               <img 
                 src={rankingLogo}
                 alt="Real Estate Agent Rankings"
-                className="h-9 w-auto max-w-[400px] opacity-70 hover:opacity-100 transition-opacity"
+                className="h-11 w-auto max-w-[400px] opacity-70 hover:opacity-100 transition-opacity"
               />
             </div>
             <p className="text-gray-300">
