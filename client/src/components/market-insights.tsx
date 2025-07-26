@@ -115,20 +115,12 @@ export function MarketInsights() {
           <p className="text-blue-100 mb-6">
             Want a personalized market analysis for your property?
           </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <a 
-              href="#contact" 
-              className="inline-flex items-center px-6 py-3 bg-gold-500 text-navy-900 rounded-lg hover:bg-gold-400 transition-colors font-semibold"
-            >
-              Get Free Market Analysis
-            </a>
-            <a 
-              href="tel:+17045551234" 
-              className="inline-flex items-center px-6 py-3 border border-white text-white rounded-lg hover:bg-white hover:text-navy-900 transition-colors"
-            >
-              Speak with an Expert
-            </a>
-          </div>
+          <a 
+            href="#contact" 
+            className="inline-flex items-center px-6 py-3 bg-gold-500 text-navy-900 rounded-lg hover:bg-gold-400 transition-colors font-semibold"
+          >
+            Get in Touch
+          </a>
         </div>
       </div>
     </section>
