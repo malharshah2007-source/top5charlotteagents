@@ -10,7 +10,7 @@ function getStatsLabel(agent: Agent, statType: 'volume' | 'transactions' | 'expe
   // Special labels for Hasty Millen (agent ID: hasty-millen)
   if (agent.id === 'hasty-millen') {
     switch (statType) {
-      case 'volume': return 'Total Sales';
+      case 'volume': return 'Recent Sales';
       case 'transactions': return 'Price Range';
       case 'experience': return 'Average Price';
     }
