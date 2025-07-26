@@ -43,7 +43,7 @@ const agents: Agent[] = [
       transactions: "$195K-$1.5M",
       experience: "$560K"
     },
-    specialties: ["Belmont", "Lake Wylie", "Endurance Athlete", "Family-Focused"]
+    specialties: ["Belmont/Lake Wylie", "Seller Specialist", "Relocation", "New Construction"]
   },
   {
     id: "mackenzie-siek",
