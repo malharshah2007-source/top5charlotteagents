@@ -7,27 +7,27 @@ import { useState } from "react";
 const faqs = [
   {
     question: "How do I choose the best real estate agent in Charlotte?",
-    answer: "Look for agents with proven track records, local market expertise, strong communication skills, and positive client reviews. Our top 5 agents have consistently closed deals, have deep Charlotte market knowledge, and maintain 98% client satisfaction rates."
+    answer: "Choosing the right real estate agent in Charlotte starts with local expertise, proven results, and strong communication. Look for an agent who specializes in your target neighborhoods, understands market trends, and has a track record of client satisfaction. Read reviews, check recent sales, and don't hesitate to ask how they handle pricing strategy and negotiation. A good agent should offer more than just access to listings—they should educate, advocate, and guide. Whether buying or selling, your agent should be responsive, knowledgeable, and aligned with your goals."
   },
   {
     question: "What makes Charlotte's real estate market unique?",
-    answer: "Charlotte's market is driven by strong job growth from major corporations like Bank of America and Wells Fargo, excellent schools, no state income tax, and lower cost of living compared to other major cities. This creates high demand and steady appreciation."
+    answer: "Charlotte's real estate market is shaped by rapid growth, strong job migration, and a mix of historic charm and new development. From walkable in-town neighborhoods like Dilworth and NoDa to master-planned suburbs and lakefront communities, Charlotte offers diversity in both style and price point. The market attracts everyone from first-time buyers to luxury home seekers and out-of-state relocators. Its relatively affordable cost of living, compared to other metro areas, makes it particularly appealing for those seeking value and opportunity."
   },
   {
     question: "How much does it cost to buy a home in Charlotte?",
-    answer: "The median home price in Charlotte is around $350,000-$400,000, though prices vary significantly by neighborhood. Myers Park and Ballantyne command premium prices, while areas like NoDa and Plaza Midwood offer more affordable options."
+    answer: "The cost of buying a home in Charlotte depends on several factors—neighborhood, property type, condition, and timing. While prices have risen in recent years, Charlotte is still considered affordable compared to major coastal and northern cities. Entry-level condos and townhomes can be found in some areas, while neighborhoods like Myers Park or SouthPark may command a premium. Lakefront homes, new construction, and homes in top school zones typically come with higher price points. Your agent can help you understand pricing trends in your target areas."
   },
   {
     question: "Should I buy or rent in Charlotte?",
-    answer: "With Charlotte's strong appreciation rates and relatively affordable home prices compared to other major cities, buying often makes financial sense for those planning to stay 3+ years. Our agents can help analyze your specific situation."
+    answer: "Whether to buy or rent in Charlotte depends on your timeline, financial goals, and lifestyle. Buying can be a smart investment, especially if you plan to stay for 3–5 years or more. Many neighborhoods have appreciated steadily over time, offering equity potential. Renting, on the other hand, may offer flexibility—especially for those new to the area or unsure about long-term plans. Charlotte has a strong rental market, but rents can be high in some in-town areas, often rivaling mortgage payments. Consider your personal situation and speak with a trusted agent about what makes sense for you."
   },
   {
-    question: "What are the best neighborhoods in Charlotte for families?",
-    answer: "Top family neighborhoods include Myers Park (excellent schools, historic charm), Ballantyne (newer developments, great amenities), Matthews (small-town feel), and Davidson (near Lake Norman). Each offers unique advantages for different family needs."
+    question: "What should I know before relocating to Charlotte?",
+    answer: "Charlotte is one of the fastest-growing cities in the Southeast, attracting newcomers for its career opportunities, climate, and cost of living. Whether you're relocating for work, family, or lifestyle, understanding the city's layout is key. Traffic patterns, school zones, and commute times vary widely by neighborhood. Some areas are known for historic charm (like Elizabeth or Plaza Midwood), while others offer new construction and planned communities (like Ballantyne or Berewick). Research neighborhoods, visit if possible, and work with an agent who understands relocation needs and can guide you through the process."
   },
   {
-    question: "How long does it take to sell a home in Charlotte?",
-    answer: "Average days on market in Charlotte is 25-35 days for properly priced homes. Our top agents often sell homes faster through strategic pricing, professional staging, and targeted marketing to qualified buyers."
+    question: "What factors affect how quickly a home sells in Charlotte?",
+    answer: "Several factors influence how quickly a home sells in Charlotte—location, pricing strategy, condition, and market timing all play a role. Homes in high-demand neighborhoods, close to Uptown, top schools, or lakefront areas, often move faster. Staging, curb appeal, and modern upgrades can also reduce days on market. Seasonality matters, with spring and early summer traditionally being peak selling months. Competitive pricing—based on accurate comps—can attract multiple offers and speed up the process. Your agent's marketing strategy and network also make a significant difference."
   }
 ];
 
