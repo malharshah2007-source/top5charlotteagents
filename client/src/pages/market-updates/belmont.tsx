@@ -134,9 +134,9 @@ export default function BelmontMarketUpdate() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid md:grid-cols-3 gap-8">
             <div>
-              <h3 className="text-2xl font-bold mb-4">Best Real Estate Agents Charlotte</h3>
+              <h3 className="text-2xl font-bold mb-4">Top Real Estate Agents in Charlotte, NC</h3>
               <p className="text-gray-300 mb-4">
-                Your trusted source for finding the top real estate agents in Charlotte, NC. Connect with Stone Realty Group's elite agents today.
+                Connect with Charlotte's most trusted agents. Local experts. Proven results.
               </p>
               <div className="flex space-x-4">
                 <a href="/privacy-policy" className="text-gray-300 hover:text-white transition-colors">Privacy Policy</a>
