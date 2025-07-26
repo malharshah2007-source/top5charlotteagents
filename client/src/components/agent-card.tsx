@@ -239,13 +239,58 @@ export function AgentCard({ agent }: AgentCardProps) {
       <Card className="bg-gradient-to-r from-navy-50 to-yellow-50 border-none shadow-xl">
         <CardContent className="p-8 md:p-12">
           <div className="flex flex-col lg:flex-row items-center gap-8">
-            <div className="lg:w-1/3">
+            <div className="lg:w-1/3 flex flex-col items-center">
               <img 
                 src={agent.image}
                 alt={`${agent.name} - Top Real Estate Agent in Charlotte NC`}
-                className="w-64 h-80 rounded-xl object-cover object-top shadow-lg mx-auto"
+                className="w-64 h-80 rounded-xl object-cover object-top shadow-lg mx-auto mb-4"
                 loading="lazy"
               />
+              
+              {/* Action Buttons under photo */}
+              <div className="flex flex-col gap-3 w-64">
+                <Button 
+                  asChild
+                  className="bg-navy-900 text-white hover:bg-navy-800 w-full"
+                >
+                  <a href={`tel:${agent.phone}`}>
+                    <Phone className="w-4 h-4 mr-2" />
+                    Call {agent.name.split(' ')[0]}
+                  </a>
+                </Button>
+                <Button 
+                  variant="outline"
+                  asChild
+                  className="border-navy-900 text-navy-900 hover:bg-navy-900 hover:text-white w-full"
+                >
+                  {agent.id === 'josh-stone' ? (
+                    <a href="https://mattstoneteam.com/josh-stone/" target="_blank" rel="noopener noreferrer">
+                      View {agent.name.split(' ')[0]}'s Profile
+                    </a>
+                  ) : agent.id === 'hasty-millen' ? (
+                    <a href="https://mattstoneteam.com/hasty-millen/" target="_blank" rel="noopener noreferrer">
+                      View {agent.name.split(' ')[0]}'s Profile
+                    </a>
+                  ) : agent.id === 'mackenzie-siek' ? (
+                    <a href="https://www.mackenziesiek.com/" target="_blank" rel="noopener noreferrer">
+                      View {agent.name.split(' ')[0]}'s Profile
+                    </a>
+                  ) : agent.id === 'matthew-coles' ? (
+                    <a href="https://mattstoneteam.com/matthew-coles/" target="_blank" rel="noopener noreferrer">
+                      View {agent.name.split(' ')[0]}'s Profile
+                    </a>
+                  ) : agent.id === 'michelle-kleven' ? (
+                    <a href="https://mattstoneteam.com/michelle-kleven/" target="_blank" rel="noopener noreferrer">
+                      View {agent.name.split(' ')[0]}'s Profile
+                    </a>
+                  ) : (
+                    <a href={`mailto:${agent.email}`}>
+                      <Mail className="w-4 h-4 mr-2" />
+                      Email {agent.name.split(' ')[0]}
+                    </a>
+                  )}
+                </Button>
+              </div>
             </div>
             <div className="lg:w-2/3">
               <div className="flex items-center mb-4">
@@ -276,49 +321,6 @@ export function AgentCard({ agent }: AgentCardProps) {
                     {specialty}
                   </Badge>
                 ))}
-              </div>
-              <div className="flex flex-col sm:flex-row gap-4">
-                <Button 
-                  asChild
-                  className="bg-navy-900 text-white hover:bg-navy-800"
-                >
-                  <a href={`tel:${agent.phone}`}>
-                    <Phone className="w-4 h-4 mr-2" />
-                    Call {agent.name.split(' ')[0]}: {agent.phone}
-                  </a>
-                </Button>
-                <Button 
-                  variant="outline"
-                  asChild
-                  className="border-navy-900 text-navy-900 hover:bg-navy-900 hover:text-white"
-                >
-                  {agent.id === 'josh-stone' ? (
-                    <a href="https://mattstoneteam.com/josh-stone/" target="_blank" rel="noopener noreferrer">
-                      View {agent.name.split(' ')[0]}'s Profile
-                    </a>
-                  ) : agent.id === 'hasty-millen' ? (
-                    <a href="https://mattstoneteam.com/hasty-millen/" target="_blank" rel="noopener noreferrer">
-                      View {agent.name.split(' ')[0]}'s Profile
-                    </a>
-                  ) : agent.id === 'mackenzie-siek' ? (
-                    <a href="https://www.mackenziesiek.com/" target="_blank" rel="noopener noreferrer">
-                      View {agent.name.split(' ')[0]}'s Profile
-                    </a>
-                  ) : agent.id === 'matthew-coles' ? (
-                    <a href="https://mattstoneteam.com/matthew-coles/" target="_blank" rel="noopener noreferrer">
-                      View {agent.name.split(' ')[0]}'s Profile
-                    </a>
-                  ) : agent.id === 'michelle-kleven' ? (
-                    <a href="https://mattstoneteam.com/michelle-kleven/" target="_blank" rel="noopener noreferrer">
-                      View {agent.name.split(' ')[0]}'s Profile
-                    </a>
-                  ) : (
-                    <a href={`mailto:${agent.email}`}>
-                      <Mail className="w-4 h-4 mr-2" />
-                      Email {agent.name.split(' ')[0]}
-                    </a>
-                  )}
-                </Button>
               </div>
               
               {/* Client Testimonial */}
