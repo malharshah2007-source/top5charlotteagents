@@ -114,7 +114,7 @@ const agents: Agent[] = [
     image: michelleKlevenImage,
     description: "Originally from West Virginia, I've proudly called Charlotte home since 2008—and I've built my real estate business on three core values: kindness, communication, and trust.\n\nWith a degree in Public Relations from West Virginia University's School of Journalism and a minor in Applied Communications, I bring a natural ability to connect, inform, and advocate for my clients. My love of networking, my deep knowledge of the Charlotte real estate market, and my talent for negotiation all come together to deliver a top-tier experience for every buyer and seller I represent.\n\nI specialize in South Charlotte, particularly the neighborhoods surrounding SouthPark, including Barclay Downs, Montclair, Foxcroft, Beverly Woods, Mountainbrook, Mammoth Oaks, Sharon Woods, and Fairmeadows. Whether helping a first-time buyer find the perfect starter home or guiding a family through a high-stakes move-up purchase, I take pride in being both a fierce negotiator and a friendly, approachable partner throughout the process.\n\nOutside of work, you'll find me skiing, staying active outdoors, or spending time with my amazing husband Chuck and our rescue pup, Ruby. I bring the same energy and optimism to real estate that I brought to the soccer fields of West Virginia growing up—driven, team-oriented, and focused on the goal.\n\nIf you're looking for an agent who knows South Charlotte inside and out—and who will always put your needs first—I'm ready to help you make your move with confidence.",
     stats: {
-      volume: "31",
+      volume: "79",
       transactions: "$330K-$1.5M",
       experience: "$703K"
     },
