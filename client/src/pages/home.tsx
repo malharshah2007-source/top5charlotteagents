@@ -24,6 +24,7 @@ import { Breadcrumbs } from "@/components/breadcrumbs";
 import charlotteHomeImage from "@assets/Dilworth Charlotte Home_1753521333641.jpg";
 import hastyMillenImage from "@assets/Hasty Millen Charlotte Real Estate Agent_1753525128748.jpg";
 import mackenzieSiekImage from "@assets/Mackenzie Siek Top Charlotte Realtor_1753530534184.png";
+import matthewColesImage from "@assets/Matthew Coles Mooresville NC Real Estate_1753531385336.png";
 
 const agents: Agent[] = [
   {
@@ -81,7 +82,7 @@ const agents: Agent[] = [
     rank: 4,
     phone: "(704) 741-3281",
     email: "matthew@stonerealty.com",
-    image: "https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=400",
+    image: matthewColesImage,
     description: "For Matthew Coles, real estate is about more than closing deals—it's about guiding people through life's transitions with clarity, calm, and trust. A U.S. military veteran with a background in tech and operations, Matthew brings discipline, strategic thinking, and modern efficiency to every step of the process—creating a smarter, smoother experience for his clients.\n\nBased in Mooresville, Matthew specializes in the Lake Norman real estate market, including highly sought-after communities like The Point, The Peninsula, Sailview, Morrison Plantation, Jetton Cove, and waterfront properties along Brawley School Road. He also serves nearby cities including Cornelius, Davidson, Huntersville, and Troutman, with in-depth knowledge of neighborhoods like Antiquity, Bailey Springs, MacAulay, and Monteith Park.\n\nWhether he's helping a buyer relocate to the Lake Norman area or advising a seller on strategic timing, pricing, and presentation, Matthew is known for deep listening, clear communication, and a steady, client-first approach. His reputation is built on trust, consistency, and delivering results without the stress.\n\nThe buying or selling process may be complex—but with the right agent, it doesn't have to feel that way. With Matthew, clients gain not only a skilled negotiator and knowledgeable advisor, but also a calm and grounded partner throughout their real estate journey.",
     stats: {
       volume: "$100M+",
