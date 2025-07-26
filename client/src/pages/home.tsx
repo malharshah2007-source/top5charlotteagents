@@ -505,7 +505,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-      
       {/* Contact Section */}
       <section id="contact" className="py-16 bg-navy-900 text-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -594,7 +593,7 @@ export default function Home() {
           </div>
           
           <div className="border-t border-gray-700 mt-8 pt-8 text-center text-gray-300">
-            <p>&copy; 2025 Best Real Estate Agents Charlotte. All rights reserved. | Powered by Stone Realty Group</p>
+            <p>© 2025 bestrealestateagentsincharlotte.com. All rights reserved.</p>
           </div>
         </div>
       </footer>
