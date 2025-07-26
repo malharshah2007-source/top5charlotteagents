@@ -235,9 +235,9 @@ function AnimatedCounter({ value, label }: { value: string; label: string }) {
 
 export function AgentCard({ agent }: AgentCardProps) {
   return (
-    <div id={agent.id} className="mb-12">
+    <div id={agent.id} className="mb-8">
       <Card className="bg-gradient-to-r from-navy-50 to-yellow-50 border-none shadow-xl">
-        <CardContent className="p-6 md:p-8">
+        <CardContent className="p-4 md:p-6">
           <div className="flex flex-col lg:flex-row items-center gap-8">
             <div className="lg:w-1/3 flex flex-col items-center">
               <img 
