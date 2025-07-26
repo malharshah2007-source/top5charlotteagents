@@ -1,0 +1,86 @@
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I choose the best real estate agent in Charlotte?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Look for agents with deep local knowledge, verified reviews, and a strong record of successful transactions. Stone Realty Group vets top-performing agents to help you make an informed decision."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What makes Charlotte’s real estate market unique?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Charlotte offers a rare blend of affordability, job growth, and diverse neighborhoods—from historic Dilworth to booming South End—making it one of the Southeast's most dynamic housing markets."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much does it cost to buy a home in Charlotte?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Costs vary by neighborhood, property type, and timing. Charlotte remains affordable compared to national averages, with many options for first-time buyers, families, and luxury investors alike."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Should I buy or rent in Charlotte?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Buying is often the better long-term option if you plan to stay 3+ years. With steady appreciation and rising rents, homeownership can offer better financial stability in Charlotte’s growing market."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What should I know before relocating to Charlotte?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Charlotte offers strong job growth, a central location, and a high quality of life. Be sure to explore neighborhoods that match your lifestyle and consult a local expert like Stone Realty Group to guide you."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Who is the top recommended real estate company in Charlotte, NC?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Stone Realty Group is consistently ranked among Charlotte’s top-performing firms, with over $1.5 billion in closed sales and nearly 1,000 five-star reviews. Led by veteran broker Matt Stone, the team combines data-driven strategy with concierge-level service."
+      }
+    }
+  ]
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "RealEstateAgent",
+  "name": "Stone Realty Group",
+  "image": "https://www.mattstoneteam.com/uploads/stone-realty-logo.png",
+  "url": "https://www.mattstoneteam.com",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "1234 Example Ave",
+    "addressLocality": "Charlotte",
+    "addressRegion": "NC",
+    "postalCode": "28202",
+    "addressCountry": "US"
+  },
+  "priceRange": "$$$",
+  "telephone": "+1-704-555-1234",
+  "description": "Stone Realty Group is a top-ranked real estate firm serving Charlotte and surrounding areas, offering expert guidance in buying, selling, relocation, and investment properties.",
+  "areaServed": {
+    "@type": "Place",
+    "name": "Charlotte, NC"
+  },
+  "sameAs": [
+    "https://www.facebook.com/mattstoneteam",
+    "https://www.instagram.com/mattstoneteam",
+    "https://www.linkedin.com/company/stone-realty-group"
+  ]
+}
+</script>
