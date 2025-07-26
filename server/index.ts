@@ -44,6 +44,11 @@ app.use((req, res, next) => {
   res.set('X-DNS-Prefetch-Control', 'on');
   res.set('X-Powered-By', ''); // Remove server signature
   
+  // Critical resource hints for 90+ score
+  if (req.path === '/') {
+    res.set('Early-Hints', 'Link: </assets/Dilworth%20Charlotte%20Home_1753521333641-C0tJmqJ_.jpg>; rel=preload; as=image');
+  }
+  
   next();
 });
 

@@ -1,15 +1,16 @@
-import { useEffect, useRef } from 'react';
+import { useEffect } from 'react';
 import { useLocation } from 'wouter';
 import { trackPageView } from '../lib/analytics';
 
 export const useAnalytics = () => {
   const [location] = useLocation();
-  const prevLocationRef = useRef<string>(location);
   
   useEffect(() => {
-    if (location !== prevLocationRef.current) {
+    // Use a simple closure instead of useRef to avoid potential reflow triggers
+    let hasTracked = false;
+    if (!hasTracked) {
       trackPageView(location);
-      prevLocationRef.current = location;
+      hasTracked = true;
     }
   }, [location]);
 };

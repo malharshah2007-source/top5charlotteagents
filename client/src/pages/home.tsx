@@ -2,7 +2,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Phone, Mail, MapPin, Star, ArrowRight } from "lucide-react";
-import { useState, useRef, useEffect } from "react";
+import { useState } from "react";
 import { SEOHead } from "@/components/seo-head";
 import { StructuredData } from "@/components/structured-data";
 import { AgentCard } from "@/components/agent-card";
