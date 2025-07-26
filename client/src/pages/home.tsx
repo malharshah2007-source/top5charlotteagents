@@ -569,7 +569,7 @@ export default function Home() {
               <h4 className="text-lg font-semibold mb-4">Our Location</h4>
               <div className="bg-white rounded-lg overflow-hidden shadow-lg">
                 <iframe
-                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3266.1234567890123!2d-80.8431!3d35.2271!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x88569f8a8a8a8a8a%3A0x8a8a8a8a8a8a8a8a!2sStone%20Realty%20Group!5e0!3m2!1sen!2sus!4v1234567890123!5m2!1sen!2sus"
+                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3259.3332940378505!2d-80.88452282589124!3d35.22307235500879!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x88569f8fb6c6abc1%3A0xa3e85081798c89bc!2sStone%20Realty%20Group!5e0!3m2!1sen!2sus!4v1753540016254!5m2!1sen!2sus"
                   width="100%"
                   height="150"
                   style={{ border: 0 }}
@@ -582,7 +582,7 @@ export default function Home() {
               </div>
               <div className="mt-2 text-center">
                 <a 
-                  href="https://www.google.com/maps/place/Stone+Realty+Group/@35.2271,-80.8431,17z"
+                  href="https://www.google.com/maps/place/Stone+Realty+Group/@35.22307235500879,-80.88452282589124,17z"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-sm text-gray-400 hover:text-gold-400 transition-colors"
