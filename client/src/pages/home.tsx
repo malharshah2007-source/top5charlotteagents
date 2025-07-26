@@ -531,9 +531,9 @@ export default function Home() {
                 Your trusted source for finding the top real estate agents in Charlotte, NC. Connect with Stone Realty Group's elite agents today.
               </p>
               <div className="flex space-x-4">
-                <a href="#" className="text-gray-300 hover:text-white transition-colors">Facebook</a>
-                <a href="#" className="text-gray-300 hover:text-white transition-colors">Instagram</a>
-                <a href="#" className="text-gray-300 hover:text-white transition-colors">LinkedIn</a>
+                <a href="/privacy-policy" className="text-gray-300 hover:text-white transition-colors">Privacy Policy</a>
+                <a href="/sitemap" className="text-gray-300 hover:text-white transition-colors">Sitemap</a>
+                <a href="/about" className="text-gray-300 hover:text-white transition-colors">About Us</a>
               </div>
             </div>
             
