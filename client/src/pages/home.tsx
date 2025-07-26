@@ -106,7 +106,7 @@ const agents: Agent[] = [
       transactions: "$330K-$1.5M",
       experience: "$703K"
     },
-    specialties: ["South Charlotte", "SouthPark Area", "First-Time Buyers", "Move-Up Purchases"]
+    specialties: ["South Charlotte", "Corporate Relocation", "Luxury", "Listing/Seller Specialist"]
   }
 ];
 
