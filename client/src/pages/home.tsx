@@ -22,6 +22,7 @@ import { FAQSection } from "@/components/faq-section";
 import { NeighborhoodGuide } from "@/components/neighborhood-guide";
 import { MarketInsights } from "@/components/market-insights";
 import { Breadcrumbs } from "@/components/breadcrumbs";
+import { FooterAccessibility } from "@/components/footer-accessibility";
 import charlotteHomeImage from "@assets/Dilworth Charlotte Home_1753521333641.jpg";
 import hastyMillenImage from "@assets/Hasty Millen Stone Realty Group_1753535450713.png";
 import mackenzieSiekImage from "@assets/Mackenzie Siek Top Charlotte Realtor_1753530534184.png";
@@ -523,10 +524,11 @@ export default function Home() {
               <p className="text-gray-300 mb-4">
                 Connect with Charlotte's most trusted agents. Local experts. Proven results.
               </p>
-              <div className="flex space-x-4">
+              <div className="flex space-x-4 items-center">
                 <a href="/privacy-policy" className="text-gray-300 hover:text-white transition-colors">Privacy Policy</a>
                 <a href="/sitemap" className="text-gray-300 hover:text-white transition-colors">Sitemap</a>
                 <a href="/about" className="text-gray-300 hover:text-white transition-colors">About Us</a>
+                <FooterAccessibility />
               </div>
             </div>
             

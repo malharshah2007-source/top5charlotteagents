@@ -43,21 +43,9 @@ export function AccessibilityTools() {
 
   return (
     <>
-      {/* Accessibility Button */}
-      <div className="fixed left-4 top-1/2 transform -translate-y-1/2 z-40">
-        <Button
-          onClick={() => setIsOpen(!isOpen)}
-          className="bg-navy-900 text-white hover:bg-navy-800 p-3 rounded-full shadow-lg"
-          aria-label="Open accessibility tools"
-          title="Accessibility Tools"
-        >
-          <Accessibility className="w-5 h-5" />
-        </Button>
-      </div>
-
       {/* Accessibility Panel */}
       {isOpen && (
-        <div className="fixed left-4 top-1/2 transform -translate-y-1/2 translate-x-16 z-50">
+        <div className="fixed bottom-20 left-4 z-50">
           <Card className="w-64 border-2 border-navy-900 shadow-2xl">
             <CardContent className="p-4">
               <div className="flex items-center justify-between mb-4">

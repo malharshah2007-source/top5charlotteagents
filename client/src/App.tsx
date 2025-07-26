@@ -17,7 +17,6 @@ import UptownCharlotteMarketUpdate from "@/pages/market-updates/uptown-charlotte
 import BelmontMarketUpdate from "@/pages/market-updates/belmont";
 import DavidsonMarketUpdate from "@/pages/market-updates/davidson";
 import { CookieConsent } from "@/components/cookie-consent";
-import { AccessibilityTools } from "@/components/accessibility-tools";
 
 function Router() {
   return (
@@ -52,7 +51,6 @@ function App() {
         
         {/* Global Components */}
         <CookieConsent />
-        <AccessibilityTools />
       </TooltipProvider>
     </QueryClientProvider>
   );
