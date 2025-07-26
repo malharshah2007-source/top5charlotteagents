@@ -26,6 +26,7 @@ import hastyMillenImage from "@assets/Hasty Millen Charlotte Real Estate Agent_1
 import mackenzieSiekImage from "@assets/Mackenzie Siek Top Charlotte Realtor_1753530534184.png";
 import matthewColesImage from "@assets/Matthew Coles Mooresville NC Real Estate_1753531385336.png";
 import michelleKlevenImage from "@assets/Michelle Kleven Charlotte Real Estate_1753531800870.png";
+import joshStoneImage from "@assets/Josh Stone Stone Realty Group_1753532580750.png";
 
 const agents: Agent[] = [
   {
@@ -35,7 +36,7 @@ const agents: Agent[] = [
     rank: 1,
     phone: "(704) 741-2141",
     email: "josh@stonerealty.com",
-    image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=400",
+    image: joshStoneImage,
     description: "Josh Stone is Charlotte's premier real estate agent and the driving force behind Stone Realty Group's exceptional success. With over 15 years of experience in the Charlotte market, Josh has closed over $200 million in transactions and consistently ranks among the top 1% of agents in North Carolina. His deep knowledge of neighborhoods from Myers Park to Ballantyne, combined with his innovative marketing strategies and client-first approach, makes him the go-to agent for luxury buyers and sellers across the Queen City.",
     stats: {
       volume: "$200M+",
