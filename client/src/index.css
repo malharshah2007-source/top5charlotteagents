@@ -66,6 +66,17 @@
   }
 }
 
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 @layer utilities {
   .text-navy-50 { color: hsl(210, 100%, 97%); }
   .text-navy-500 { color: hsl(221, 83%, 53%); }

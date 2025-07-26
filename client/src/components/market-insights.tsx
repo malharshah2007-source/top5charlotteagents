@@ -54,17 +54,24 @@ export function MarketInsights() {
 
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
           {marketStats.map((stat, index) => (
-            <Card key={index} className="bg-white/10 border-white/20">
+            <Card 
+              key={index} 
+              className="bg-white/10 border-white/20 hover:bg-white/15 hover:border-gold-400/50 transition-all duration-300 group hover:shadow-xl hover:shadow-gold-500/10 hover:scale-105 transform cursor-pointer"
+              style={{
+                animationDelay: `${index * 100}ms`,
+                animation: 'fadeInUp 0.6s ease-out forwards'
+              }}
+            >
               <CardContent className="p-6 text-center">
-                <stat.icon className="w-8 h-8 text-gold-400 mx-auto mb-4" />
-                <h3 className="text-2xl font-bold text-white mb-2">{stat.value}</h3>
-                <p className="text-blue-100 text-sm mb-2">{stat.label}</p>
+                <stat.icon className="w-8 h-8 text-gold-400 mx-auto mb-4 group-hover:text-gold-300 group-hover:scale-110 transition-all duration-300" />
+                <h3 className="text-2xl font-bold text-white mb-2 group-hover:text-gold-100 transition-colors duration-300">{stat.value}</h3>
+                <p className="text-blue-100 text-sm mb-2 group-hover:text-blue-50 transition-colors duration-300">{stat.label}</p>
                 <Badge 
                   className={`${
                     stat.trend === 'up' 
-                      ? 'bg-green-500/20 text-green-300' 
-                      : 'bg-red-500/20 text-red-300'
-                  }`}
+                      ? 'bg-green-500/20 text-green-300 group-hover:bg-green-500/30' 
+                      : 'bg-red-500/20 text-red-300 group-hover:bg-red-500/30'
+                  } transition-colors duration-300`}
                 >
                   {stat.change}
                 </Badge>
@@ -75,32 +82,32 @@ export function MarketInsights() {
 
         {/* Additional Market Data in Compact Format */}
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
-          <Card className="bg-white/5 border-white/10">
+          <Card className="bg-white/5 border-white/10 hover:bg-white/10 hover:border-white/30 transition-all duration-300 group cursor-pointer">
             <CardContent className="p-4 text-center">
-              <p className="text-sm text-blue-200 mb-1">Median List Price</p>
-              <h4 className="text-lg font-bold text-white">$430,000</h4>
-              <p className="text-xs text-blue-300">June 30, 2025</p>
+              <p className="text-sm text-blue-200 mb-1 group-hover:text-blue-100 transition-colors duration-300">Median List Price</p>
+              <h4 className="text-lg font-bold text-white group-hover:text-gold-200 transition-colors duration-300">$430,000</h4>
+              <p className="text-xs text-blue-300 group-hover:text-blue-200 transition-colors duration-300">June 30, 2025</p>
             </CardContent>
           </Card>
-          <Card className="bg-white/5 border-white/10">
+          <Card className="bg-white/5 border-white/10 hover:bg-white/10 hover:border-white/30 transition-all duration-300 group cursor-pointer">
             <CardContent className="p-4 text-center">
-              <p className="text-sm text-blue-200 mb-1">Sale to List Ratio</p>
-              <h4 className="text-lg font-bold text-white">0.998</h4>
-              <p className="text-xs text-blue-300">May 31, 2025</p>
+              <p className="text-sm text-blue-200 mb-1 group-hover:text-blue-100 transition-colors duration-300">Sale to List Ratio</p>
+              <h4 className="text-lg font-bold text-white group-hover:text-gold-200 transition-colors duration-300">0.998</h4>
+              <p className="text-xs text-blue-300 group-hover:text-blue-200 transition-colors duration-300">May 31, 2025</p>
             </CardContent>
           </Card>
-          <Card className="bg-white/5 border-white/10">
+          <Card className="bg-white/5 border-white/10 hover:bg-white/10 hover:border-white/30 transition-all duration-300 group cursor-pointer">
             <CardContent className="p-4 text-center">
-              <p className="text-sm text-blue-200 mb-1">Over List Price</p>
-              <h4 className="text-lg font-bold text-white">31.3%</h4>
-              <p className="text-xs text-blue-300">May 31, 2025</p>
+              <p className="text-sm text-blue-200 mb-1 group-hover:text-blue-100 transition-colors duration-300">Over List Price</p>
+              <h4 className="text-lg font-bold text-white group-hover:text-gold-200 transition-colors duration-300">31.3%</h4>
+              <p className="text-xs text-blue-300 group-hover:text-blue-200 transition-colors duration-300">May 31, 2025</p>
             </CardContent>
           </Card>
-          <Card className="bg-white/5 border-white/10">
+          <Card className="bg-white/5 border-white/10 hover:bg-white/10 hover:border-white/30 transition-all duration-300 group cursor-pointer">
             <CardContent className="p-4 text-center">
-              <p className="text-sm text-blue-200 mb-1">Under List Price</p>
-              <h4 className="text-lg font-bold text-white">48.7%</h4>
-              <p className="text-xs text-blue-300">May 31, 2025</p>
+              <p className="text-sm text-blue-200 mb-1 group-hover:text-blue-100 transition-colors duration-300">Under List Price</p>
+              <h4 className="text-lg font-bold text-white group-hover:text-gold-200 transition-colors duration-300">48.7%</h4>
+              <p className="text-xs text-blue-300 group-hover:text-blue-200 transition-colors duration-300">May 31, 2025</p>
             </CardContent>
           </Card>
         </div>
