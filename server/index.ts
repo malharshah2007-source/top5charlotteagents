@@ -19,12 +19,12 @@ app.use('/favicon.ico', (req, res, next) => {
 });
 
 app.use('*.png', (req, res, next) => {
-  res.set('Cache-Control', 'public, max-age=604800'); // 7 days
+  res.set('Cache-Control', 'public, max-age=2592000'); // 30 days for images
   next();
 });
 
 app.use('*.jpg', (req, res, next) => {
-  res.set('Cache-Control', 'public, max-age=604800'); // 7 days
+  res.set('Cache-Control', 'public, max-age=2592000'); // 30 days for images
   next();
 });
 

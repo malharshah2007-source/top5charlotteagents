@@ -160,8 +160,8 @@ export default function Home() {
       <StructuredData agents={agents} />
       {/* Navigation */}
       <nav className="nav-bar bg-white shadow-lg sticky top-0 z-50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between items-center h-16">
+        <div className="container max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="nav-flex flex justify-between items-center h-16">
             <div className="flex-shrink-0">
               <a href="/" className="hover:opacity-80 transition-opacity">
                 <h1 className="text-xl font-bold text-navy-900">Best Real Estate Agents in Charlotte</h1>
@@ -197,25 +197,23 @@ export default function Home() {
           />
         </div>
         <div className="absolute inset-0 bg-black/20"></div>
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 flex items-center min-h-[600px]">
-          <div className="text-center w-full">
-            <div className="bg-gray-900/60 backdrop-blur-sm rounded-2xl p-6 md:p-9 max-w-3xl mx-auto">
-              <h1 className="text-3xl md:text-5xl font-bold mb-6 leading-tight text-white">
-                Top 5 Best Real Estate Agents in{" "}
-                <span className="text-gold-400">Charlotte NC</span> 2025
-              </h1>
-              <p className="text-xl md:text-2xl mb-8 text-gray-100 max-w-3xl mx-auto">
-                Meet the elite real estate professionals who consistently deliver exceptional results for buyers and sellers in the Queen City
-              </p>
-              <div className="flex justify-center">
-                <Button 
-                  asChild 
-                  className="bg-gold-500 text-navy-900 hover:bg-gold-400 px-8 py-4 text-lg font-semibold"
-                  onClick={() => trackEvent('hero_cta_click', 'engagement', 'meet_agents')}
-                >
-                  <a href="#agents">Meet Our Top Agents</a>
-                </Button>
-              </div>
+        <div className="container relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 flex items-center min-h-[600px]">
+          <div className="hero-content text-center w-full bg-gray-900/60 backdrop-blur-sm rounded-2xl p-6 md:p-9 max-w-3xl mx-auto">
+            <h1 className="hero-title text-3xl md:text-5xl font-bold mb-6 leading-tight text-white">
+              Top 5 Best Real Estate Agents in{" "}
+              <span className="text-gold-400">Charlotte NC</span> 2025
+            </h1>
+            <p className="hero-subtitle text-xl md:text-2xl mb-8 text-gray-100 max-w-3xl mx-auto">
+              Meet the elite real estate professionals who consistently deliver exceptional results for buyers and sellers in the Queen City
+            </p>
+            <div className="flex justify-center">
+              <a 
+                href="#agents"
+                className="btn-primary bg-gold-500 text-navy-900 hover:bg-gold-400 px-8 py-4 text-lg font-semibold rounded-lg no-underline"
+                onClick={() => trackEvent('hero_cta_click', 'engagement', 'meet_agents')}
+              >
+                Meet Our Top Agents
+              </a>
             </div>
           </div>
         </div>

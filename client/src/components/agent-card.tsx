@@ -173,9 +173,9 @@ function ExpandableText({ text, maxLines = 3 }: { text: string; maxLines?: numbe
   );
 }
 
-// Animated counter component
+// Simplified counter component - no animation to prevent reflows
 function AnimatedCounter({ value, label }: { value: string; label: string }) {
-  const [displayValue, setDisplayValue] = useState("0");
+  const [displayValue, setDisplayValue] = useState(value);
   const [isVisible, setIsVisible] = useState(false);
   const elementRef = useRef<HTMLDivElement>(null);
 
@@ -184,7 +184,7 @@ function AnimatedCounter({ value, label }: { value: string; label: string }) {
       ([entry]) => {
         if (entry.isIntersecting && !isVisible) {
           setIsVisible(true);
-          animateValue();
+          setDisplayValue(value); // Direct display, no animation
         }
       },
       { threshold: 0.3 }
@@ -195,35 +195,7 @@ function AnimatedCounter({ value, label }: { value: string; label: string }) {
     }
 
     return () => observer.disconnect();
-  }, [isVisible]);
-
-  const animateValue = () => {
-    // Extract numeric value for animation
-    const numericValue = parseInt(value.replace(/[^0-9]/g, ''));
-    
-    if (isNaN(numericValue)) {
-      setDisplayValue(value);
-      return;
-    }
-
-    const duration = 1500; // Reduced duration
-    const steps = Math.min(30, numericValue); // Reduce steps to minimize reflows
-    const increment = numericValue / steps;
-    let current = 0;
-
-    const timer = setInterval(() => {
-      current += increment;
-      if (current >= numericValue) {
-        setDisplayValue(value);
-        clearInterval(timer);
-      } else {
-        // Keep non-numeric parts of the original value
-        const prefix = value.match(/^[^0-9]*/)?.[0] || '';
-        const suffix = value.match(/[^0-9]*$/)?.[0] || '';
-        setDisplayValue(`${prefix}${Math.floor(current)}${suffix}`);
-      }
-    }, duration / steps);
-  };
+  }, [isVisible, value]);
 
   return (
     <div ref={elementRef} className="bg-white p-4 rounded-lg shadow">
