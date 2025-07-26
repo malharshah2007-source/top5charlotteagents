@@ -134,11 +134,7 @@ export default function PrivacyPolicy() {
                 <p className="mb-4">
                   If you have any questions about this privacy policy or our data practices, please contact us:
                 </p>
-                <div className="bg-gray-50 p-4 rounded-lg">
-                  <p>Charlotte, NC</p>
-                  <p>Email: info@stonerealty.com</p>
-                  <p>Phone: (704) 741-2141</p>
-                </div>
+                
               </div>
             </CardContent>
           </Card>
