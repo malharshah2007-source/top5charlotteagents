@@ -23,7 +23,7 @@ import { NeighborhoodGuide } from "@/components/neighborhood-guide";
 import { MarketInsights } from "@/components/market-insights";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import charlotteHomeImage from "@assets/Dilworth Charlotte Home_1753521333641.jpg";
-import hastyMillenImage from "@assets/Hasty Millen Charlotte Real Estate Agent_1753525128748.jpg";
+import hastyMillenImage from "@assets/Hasty Millen Stone Realty Group_1753535450713.png";
 import mackenzieSiekImage from "@assets/Mackenzie Siek Top Charlotte Realtor_1753530534184.png";
 import matthewColesImage from "@assets/Matthew Coles Mooresville NC Real Estate_1753531385336.png";
 import michelleKlevenImage from "@assets/Michelle Kleven Charlotte Real Estate_1753531800870.png";
