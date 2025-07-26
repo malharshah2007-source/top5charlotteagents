@@ -207,7 +207,7 @@ export default function Sitemap() {
               <img 
                 src={rankingLogo}
                 alt="Real Estate Agent Rankings"
-                className="h-8 opacity-70 hover:opacity-100 transition-opacity"
+                className="h-16 w-auto max-w-[200px] opacity-70 hover:opacity-100 transition-opacity"
               />
             </div>
             <p className="text-gray-300">
