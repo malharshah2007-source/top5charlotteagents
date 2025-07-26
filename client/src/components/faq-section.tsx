@@ -43,7 +43,7 @@ export function FAQSection() {
   };
 
   return (
-    <section className="py-12 bg-white">
+    <section className="py-8 bg-white">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-12">
           <Badge className="bg-gold-100 text-gold-800 mb-4">Frequently Asked Questions</Badge>
