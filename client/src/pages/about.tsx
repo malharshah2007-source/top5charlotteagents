@@ -27,7 +27,6 @@ export default function About() {
           </div>
         </div>
       </nav>
-
       {/* Hero Section */}
       <section className="bg-navy-900 text-white py-16">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -48,7 +47,6 @@ export default function About() {
           </div>
         </div>
       </section>
-
       {/* About Content */}
       <section className="py-16 bg-white">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -155,9 +153,7 @@ export default function About() {
 
                 <h2 className="text-3xl font-bold text-navy-900 mb-6">No Pay-to-Play. No Bias. Just Results.</h2>
                 <div className="bg-red-50 border border-red-200 rounded-lg p-6 mb-8">
-                  <p className="text-lg leading-relaxed mb-4">
-                    Unlike many "best agent" websites or lists you'll find on Google, agents cannot pay to be listed or ranked higher on this site. Placement is determined strictly by quantitative performance data, validated through third-party platforms and MLS records.
-                  </p>
+                  <p className="text-lg leading-relaxed mb-4">Unlike many "best agent" websites or lists you'll find on Google, agents cannot pay to be listed or ranked higher on this site. Placement is determined by quantitative performance data, validated through third-party platforms and MLS records.</p>
                   <p className="text-lg leading-relaxed">
                     This ensures you're seeing who's actually closing deals, winning offers, outperforming market averages, and delivering for clients in real-time—not just agents with flashy branding or big marketing budgets.
                   </p>
@@ -198,7 +194,6 @@ export default function About() {
           </Card>
         </div>
       </section>
-
       {/* Footer */}
       <footer className="bg-gray-900 text-white py-12">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
