@@ -541,26 +541,7 @@ export default function Home() {
             </Card>
           </div>
 
-          <div className="grid md:grid-cols-3 gap-8">
-            <Card>
-              <CardContent className="p-6">
-                <h3 className="text-xl font-bold text-navy-900 mb-4">Economic Growth</h3>
-                <p className="text-gray-700">Home to major corporations like Bank of America, Wells Fargo, and Amazon's East Coast operations hub.</p>
-              </CardContent>
-            </Card>
-            <Card>
-              <CardContent className="p-6">
-                <h3 className="text-xl font-bold text-navy-900 mb-4">Top-Rated Schools</h3>
-                <p className="text-gray-700">Excellent public and private schools, plus proximity to prestigious universities like Duke and UNC.</p>
-              </CardContent>
-            </Card>
-            <Card>
-              <CardContent className="p-6">
-                <h3 className="text-xl font-bold text-navy-900 mb-4">Cultural Scene</h3>
-                <p className="text-gray-700">World-class dining, entertainment, sports teams, and arts scene in the heart of the New South.</p>
-              </CardContent>
-            </Card>
-          </div>
+
         </div>
       </section>
       {/* Contact Section */}
