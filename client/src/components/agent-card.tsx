@@ -200,7 +200,6 @@ export function AgentCard({ agent }: AgentCardProps) {
                 >
                   {agent.id === 'hasty-millen' ? (
                     <a href="https://mattstoneteam.com/hasty-millen/" target="_blank" rel="noopener noreferrer">
-                      <ExternalLink className="w-4 h-4 mr-2" />
                       View {agent.name.split(' ')[0]}'s Profile
                     </a>
                   ) : (
