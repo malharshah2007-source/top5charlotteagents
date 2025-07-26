@@ -173,33 +173,11 @@ function ExpandableText({ text, maxLines = 3 }: { text: string; maxLines?: numbe
   );
 }
 
-// Simplified counter component - no animation to prevent reflows
+// Static counter component - completely removes all animations and observers
 function AnimatedCounter({ value, label }: { value: string; label: string }) {
-  const [displayValue, setDisplayValue] = useState(value);
-  const [isVisible, setIsVisible] = useState(false);
-  const elementRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting && !isVisible) {
-          setIsVisible(true);
-          setDisplayValue(value); // Direct display, no animation
-        }
-      },
-      { threshold: 0.3 }
-    );
-
-    if (elementRef.current) {
-      observer.observe(elementRef.current);
-    }
-
-    return () => observer.disconnect();
-  }, [isVisible, value]);
-
   return (
-    <div ref={elementRef} className="bg-white p-4 rounded-lg shadow">
-      <div className="text-2xl font-bold text-navy-900">{displayValue}</div>
+    <div className="bg-white p-4 rounded-lg shadow">
+      <div className="text-2xl font-bold text-navy-900">{value}</div>
       <div className="text-sm text-gray-600">{label}</div>
     </div>
   );

@@ -25,6 +25,7 @@ app.use('*.png', (req, res, next) => {
 
 app.use('*.jpg', (req, res, next) => {
   res.set('Cache-Control', 'public, max-age=2592000'); // 30 days for images
+  res.set('Vary', 'Accept');
   next();
 });
 
