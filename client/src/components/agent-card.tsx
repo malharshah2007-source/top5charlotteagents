@@ -43,11 +43,11 @@ function getStatsLabel(agent: Agent, statType: 'volume' | 'transactions' | 'expe
     }
   }
   
-  // Default labels for other agents
+  // Default labels for all agents (including Josh Stone)
   switch (statType) {
-    case 'volume': return 'Sales Volume';
-    case 'transactions': return 'Homes Sold';
-    case 'experience': return 'Years Experience';
+    case 'volume': return 'Recent Sales';
+    case 'transactions': return 'Price Range';
+    case 'experience': return 'Average Price';
     default: return '';
   }
 }
