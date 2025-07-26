@@ -342,7 +342,7 @@ export default function Home() {
                     href="/market-updates/charlotte" 
                     className="text-navy-700 hover:text-navy-900 font-medium flex-1"
                   >
-                    City of Charlotte - 🔹 Charlotte Real Estate: Balanced, Strong & Still Growing
+                    Charlotte Real Estate: Balanced, Strong & Still Growing
                   </a>
                 </li>
                 <li className="flex items-center">
@@ -353,7 +353,7 @@ export default function Home() {
                     href="/market-updates/fort-mill" 
                     className="text-navy-700 hover:text-navy-900 font-medium flex-1"
                   >
-                    Fort Mill - 🔹 Fort Mill Market Heats Up with Double-Digit Gains
+                    Fort Mill Market Heats Up with Double-Digit Gains
                   </a>
                 </li>
                 <li className="flex items-center">
@@ -364,7 +364,7 @@ export default function Home() {
                     href="/market-updates/mooresville" 
                     className="text-navy-700 hover:text-navy-900 font-medium flex-1"
                   >
-                    Mooresville - 🔹 Mooresville's Momentum: Sales Surge, Prices Climb
+                    Mooresville's Momentum: Sales Surge, Prices Climb
                   </a>
                 </li>
                 <li className="flex items-center">
@@ -375,7 +375,7 @@ export default function Home() {
                     href="/market-updates/uptown-charlotte" 
                     className="text-navy-700 hover:text-navy-900 font-medium flex-1"
                   >
-                    Uptown Charlotte - 🔹 Uptown Charlotte: More Listings, More Opportunity
+                    Uptown Charlotte: More Listings, More Opportunity
                   </a>
                 </li>
                 <li className="flex items-center">
@@ -386,7 +386,7 @@ export default function Home() {
                     href="/market-updates/belmont" 
                     className="text-navy-700 hover:text-navy-900 font-medium flex-1"
                   >
-                    Belmont - 🔹 Belmont's Boom: Inventory Up, Demand Stays Hot
+                    Belmont's Boom: Inventory Up, Demand Stays Hot
                   </a>
                 </li>
                 <li className="flex items-center">
@@ -397,7 +397,7 @@ export default function Home() {
                     href="/market-updates/davidson" 
                     className="text-navy-700 hover:text-navy-900 font-medium flex-1"
                   >
-                    Davidson - 🔹 Davidson's Market Delivers: High Demand, Higher Equity
+                    Davidson's Market Delivers: High Demand, Higher Equity
                   </a>
                 </li>
               </ol>
