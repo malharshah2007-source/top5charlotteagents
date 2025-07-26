@@ -248,12 +248,12 @@ export default function About() {
                   xmlns="http://www.w3.org/2000/svg"
                   className="h-11 w-auto"
                 >
-                  <rect x="0" y="0" width="140" height="44" rx="6" fill="#c41e3a"/>
-                  <text x="70" y="14" textAnchor="middle" className="fill-white text-xs font-bold">US News</text>
-                  <text x="70" y="26" textAnchor="middle" className="fill-white text-xs font-medium">& World Report</text>
-                  <text x="70" y="36" textAnchor="middle" className="fill-red-200 text-xs">Featured</text>
-                  <circle cx="20" cy="22" r="8" fill="#ffffff"/>
-                  <text x="20" y="26" textAnchor="middle" className="fill-red-600 text-xs font-bold">US</text>
+                  <rect x="0" y="0" width="140" height="44" rx="6" fill="transparent" stroke="#374151" strokeWidth="1"/>
+                  <text x="70" y="14" textAnchor="middle" className="fill-gray-700 text-xs font-bold">US News</text>
+                  <text x="70" y="26" textAnchor="middle" className="fill-gray-600 text-xs font-medium">& World Report</text>
+                  <text x="70" y="36" textAnchor="middle" className="fill-gray-500 text-xs">Featured</text>
+                  <circle cx="20" cy="22" r="8" fill="#c41e3a"/>
+                  <text x="20" y="26" textAnchor="middle" className="fill-white text-xs font-bold">US</text>
                 </svg>
               </a>
             </div>
