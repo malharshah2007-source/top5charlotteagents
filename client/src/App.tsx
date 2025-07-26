@@ -6,11 +6,13 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { useEffect } from "react";
 import NotFound from "@/pages/not-found";
 import Home from "@/pages/home";
+import WhitePapers from "@/pages/white-papers";
 
 function Router() {
   return (
     <Switch>
       <Route path="/" component={Home} />
+      <Route path="/white-papers" component={WhitePapers} />
       <Route component={NotFound} />
     </Switch>
   );
