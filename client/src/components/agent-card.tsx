@@ -1,7 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Phone, Mail, Star, ChevronDown, ChevronUp } from "lucide-react";
+import { Phone, Mail, Star, ChevronDown, ChevronUp, ExternalLink } from "lucide-react";
 import type { Agent } from "@shared/schema";
 import { useState, useEffect, useRef } from "react";
 
@@ -198,10 +198,17 @@ export function AgentCard({ agent }: AgentCardProps) {
                   asChild
                   className="border-navy-900 text-navy-900 hover:bg-navy-900 hover:text-white"
                 >
-                  <a href={`mailto:${agent.email}`}>
-                    <Mail className="w-4 h-4 mr-2" />
-                    Email {agent.name.split(' ')[0]}
-                  </a>
+                  {agent.id === 'hasty-millen' ? (
+                    <a href="https://mattstoneteam.com/hasty-millen/" target="_blank" rel="noopener noreferrer">
+                      <ExternalLink className="w-4 h-4 mr-2" />
+                      View {agent.name.split(' ')[0]}'s Profile
+                    </a>
+                  ) : (
+                    <a href={`mailto:${agent.email}`}>
+                      <Mail className="w-4 h-4 mr-2" />
+                      Email {agent.name.split(' ')[0]}
+                    </a>
+                  )}
                 </Button>
               </div>
             </div>
