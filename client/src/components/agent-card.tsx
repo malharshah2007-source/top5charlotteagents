@@ -1,7 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Phone, Mail, Star } from "lucide-react";
+import { Phone, Mail, Star, ChevronDown, ChevronUp } from "lucide-react";
 import type { Agent } from "@shared/schema";
 import { useState, useEffect, useRef } from "react";
 
@@ -27,6 +27,56 @@ function getStatsLabel(agent: Agent, statType: 'volume' | 'transactions' | 'expe
 
 interface AgentCardProps {
   agent: Agent;
+}
+
+// Expandable text component
+function ExpandableText({ text, maxLines = 3 }: { text: string; maxLines?: number }) {
+  const [isExpanded, setIsExpanded] = useState(false);
+  const [showButton, setShowButton] = useState(false);
+  const textRef = useRef<HTMLParagraphElement>(null);
+
+  useEffect(() => {
+    if (textRef.current) {
+      const lineHeight = parseInt(window.getComputedStyle(textRef.current).lineHeight);
+      const maxHeight = lineHeight * maxLines;
+      setShowButton(textRef.current.scrollHeight > maxHeight);
+    }
+  }, [text, maxLines]);
+
+  return (
+    <div className="mb-6">
+      <p 
+        ref={textRef}
+        className={`text-gray-700 text-lg leading-relaxed transition-all duration-300 ${
+          !isExpanded ? `line-clamp-${maxLines}` : ''
+        }`}
+        style={!isExpanded ? { 
+          display: '-webkit-box',
+          WebkitLineClamp: maxLines,
+          WebkitBoxOrient: 'vertical',
+          overflow: 'hidden'
+        } : {}}
+      >
+        {text}
+      </p>
+      {showButton && (
+        <button
+          onClick={() => setIsExpanded(!isExpanded)}
+          className="mt-2 text-navy-900 hover:text-navy-700 font-medium flex items-center gap-1 text-sm transition-colors"
+        >
+          {isExpanded ? (
+            <>
+              Show less <ChevronUp className="w-4 h-4" />
+            </>
+          ) : (
+            <>
+              Read more <ChevronDown className="w-4 h-4" />
+            </>
+          )}
+        </button>
+      )}
+    </div>
+  );
 }
 
 // Animated counter component
@@ -111,9 +161,7 @@ export function AgentCard({ agent }: AgentCardProps) {
                 <h2 className="text-3xl md:text-4xl font-bold text-navy-900">{agent.name}</h2>
               </div>
               <h3 className="text-xl text-navy-700 mb-4 font-semibold">{agent.title}</h3>
-              <p className="text-gray-700 text-lg leading-relaxed mb-6">
-                {agent.description}
-              </p>
+              <ExpandableText text={agent.description} maxLines={3} />
               <div className="grid md:grid-cols-3 gap-4 mb-6">
                 <AnimatedCounter 
                   value={agent.stats.volume} 
