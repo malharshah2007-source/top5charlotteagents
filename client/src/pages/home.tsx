@@ -201,9 +201,8 @@ export default function Home() {
                   <a href="#agents">Meet Our Top Agents</a>
                 </Button>
                 <Button 
-                  variant="outline" 
                   asChild
-                  className="border-2 border-white text-white hover:bg-white hover:text-navy-900 px-8 py-4 text-lg font-semibold"
+                  className="bg-gold-500 text-navy-900 hover:bg-gold-400 px-8 py-4 text-lg font-semibold"
                   onClick={() => trackEvent('hero_call_click', 'contact', 'hero')}
                 >
                   <a href="tel:+17045551234">Call (704) 555-1234</a>
