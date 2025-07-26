@@ -151,9 +151,7 @@ export default function PrivacyPolicy() {
                 className="h-11 w-auto max-w-[400px] opacity-70 hover:opacity-100 transition-opacity"
               />
             </div>
-            <p className="text-gray-300">
-              &copy; 2025 Best Real Estate Agents Charlotte. All rights reserved. | Powered by Stone Realty Group
-            </p>
+            <p className="text-gray-300">© 2025 Best Real Estate Agents Charlotte. All rights reserved.</p>
           </div>
         </div>
       </footer>
