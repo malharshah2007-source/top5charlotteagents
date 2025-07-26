@@ -32,18 +32,18 @@ const agents: Agent[] = [
   {
     id: "josh-stone",
     name: "Josh Stone",
-    title: "Team Leader & Top Producer at Stone Realty Group",
+    title: "Results-Driven Realtor with a Passion for People",
     rank: 1,
     phone: "(704) 741-2141",
     email: "josh@stonerealty.com",
     image: joshStoneImage,
-    description: "Josh Stone is Charlotte's premier real estate agent and the driving force behind Stone Realty Group's exceptional success. With over 15 years of experience in the Charlotte market, Josh has closed over $200 million in transactions and consistently ranks among the top 1% of agents in North Carolina. His deep knowledge of neighborhoods from Myers Park to Ballantyne, combined with his innovative marketing strategies and client-first approach, makes him the go-to agent for luxury buyers and sellers across the Queen City.",
+    description: "As a proud resident of Belmont, North Carolina, I've found the perfect balance of small-town charm and big-city access—and I love helping others do the same. Whether you're buying your dream home near the lake or selling in one of Charlotte's dynamic surrounding communities, I bring a results-driven, people-first approach to every transaction.\n\nI specialize in Belmont and the Lake Wylie region, including sought-after neighborhoods like McLean, Eagle Park, South Point Ridge, Stowe Pointe, Reflection Pointe, and Timberlake. My clients also rely on me for deep market knowledge in nearby areas like Mount Holly, Cramerton, Lake Wylie, and South Gastonia, where lifestyle, schools, and investment potential all play a critical role in decision-making.\n\nWith a strong background in negotiation, local expertise, and an intuitive understanding of client needs, I'm known for being responsive, strategic, and highly personable. I don't just help clients buy or sell—I help them move forward with confidence, clarity, and results they can feel great about.\n\nOutside of real estate, I'm a passionate endurance athlete and father to two amazing daughters. A 22-time marathon finisher, including the Boston Marathon, I bring the same level of grit, discipline, and commitment to real estate that I do to the racecourse. My goal is simple: to deliver exceptional outcomes while making the process feel seamless and rewarding.\n\nIf you're looking for a seasoned agent who knows Belmont and Lake Wylie like a local—because I am one—and who will advocate fiercely for your goals, I'd be honored to guide your next move.",
     stats: {
       volume: "54",
       transactions: "$195K-$1.5M",
       experience: "$560K"
     },
-    specialties: ["Luxury Homes", "Market Analysis", "Negotiation", "Investment Properties"]
+    specialties: ["Belmont", "Lake Wylie", "Endurance Athlete", "Family-Focused"]
   },
   {
     id: "mackenzie-siek",
