@@ -102,9 +102,9 @@ const agents: Agent[] = [
     image: michelleKlevenImage,
     description: "Michelle Kleven is Charlotte's premier relocation specialist, helping families and professionals make smooth transitions to the Queen City. With her comprehensive knowledge of schools, neighborhoods, commute patterns, and lifestyle amenities, Michelle takes the stress out of moving to a new city. Her personalized approach includes neighborhood tours, school district guidance, and connections to local services, making her the perfect choice for anyone relocating to Charlotte from anywhere in the world.",
     stats: {
-      volume: "300+",
-      transactions: "$90M+",
-      experience: "10+"
+      volume: "31",
+      transactions: "$330K-$1.5M",
+      experience: "$703K"
     },
     specialties: ["Relocation Services", "School Districts", "Corporate Moves", "Neighborhood Guide"]
   }
