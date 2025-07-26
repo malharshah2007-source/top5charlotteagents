@@ -518,49 +518,25 @@ export default function Home() {
       {/* Footer */}
       <footer className="bg-gray-900 text-white py-12">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid md:grid-cols-3 gap-8">
-            <div>
-              <h3 className="text-2xl font-bold mb-4">Top Real Estate Agents in Charlotte, NC</h3>
-              <p className="text-gray-300 mb-4">
-                Connect with Charlotte's most trusted agents. Local experts. Proven results.
-              </p>
-              <div className="flex space-x-4 items-center">
-                <a href="/privacy-policy" className="text-gray-300 hover:text-white transition-colors">Privacy Policy</a>
-                <a href="/sitemap" className="text-gray-300 hover:text-white transition-colors">Sitemap</a>
-                <a href="/about" className="text-gray-300 hover:text-white transition-colors">About Us</a>
-                <FooterAccessibility />
-              </div>
-            </div>
+          <div className="text-center">
+            <h3 className="text-2xl font-bold mb-4">Top Real Estate Agents in Charlotte, NC</h3>
+            <p className="text-gray-300 mb-6">
+              Connect with Charlotte's most trusted agents. Local experts. Proven results.
+            </p>
             
-            <div>
-              <h4 className="text-lg font-semibold mb-4">Our Location</h4>
-              <div className="bg-white rounded-lg overflow-hidden shadow-lg">
-                <iframe
-                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3259.3332940378505!2d-80.88452282589124!3d35.22307235500879!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x88569f8fb6c6abc1%3A0xa3e85081798c89bc!2sStone%20Realty%20Group!5e0!3m2!1sen!2sus!4v1753540016254!5m2!1sen!2sus"
-                  width="100%"
-                  height="150"
-                  style={{ border: 0 }}
-                  allowFullScreen
-                  loading="lazy"
-                  referrerPolicy="no-referrer-when-downgrade"
-                  title="Stone Realty Group Location - Charlotte, NC"
-                  className="w-full"
-                ></iframe>
-              </div>
-              <div className="mt-2 text-center">
-                <a 
-                  href="https://www.google.com/maps/place/Stone+Realty+Group/@35.22307235500879,-80.88452282589124,17z"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-sm text-gray-400 hover:text-gold-400 transition-colors"
-                >
-                  View larger map
-                </a>
-              </div>
+            {/* Single Row Navigation */}
+            <div className="flex flex-wrap justify-center items-center space-x-6 mb-8">
+              <a href="/privacy-policy" className="text-gray-300 hover:text-white transition-colors">Privacy Policy</a>
+              <span className="text-gray-600">|</span>
+              <a href="/sitemap" className="text-gray-300 hover:text-white transition-colors">Sitemap</a>
+              <span className="text-gray-600">|</span>
+              <a href="/about" className="text-gray-300 hover:text-white transition-colors">About Us</a>
+              <span className="text-gray-600">|</span>
+              <FooterAccessibility />
             </div>
 
-            <div>
-              <h4 className="text-lg font-semibold mb-4">Verified Reviews</h4>
+            {/* Google Reviews */}
+            <div className="mb-6">
               <a 
                 href="https://www.google.com/maps/place/Stone+Realty+Group/@35.22307235500879,-80.88452282589124,17z"
                 target="_blank"
@@ -584,14 +560,15 @@ export default function Home() {
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
                 </svg>
               </a>
-              <p className="text-xs text-gray-400 mt-2">Click to view all reviews on Google</p>
-              <div className="mt-7 flex justify-start">
-                <img 
-                  src={rankingLogo}
-                  alt="Real Estate Agent Rankings"
-                  className="h-11 w-auto max-w-[80%] opacity-70 hover:opacity-100 transition-opacity"
-                />
-              </div>
+            </div>
+
+            {/* Logo */}
+            <div className="mb-6 flex justify-center">
+              <img 
+                src={rankingLogo}
+                alt="Real Estate Agent Rankings"
+                className="h-11 w-auto max-w-[300px] opacity-70 hover:opacity-100 transition-opacity"
+              />
             </div>
           </div>
           

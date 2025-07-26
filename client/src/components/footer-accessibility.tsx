@@ -47,11 +47,10 @@ export function FooterAccessibility() {
       <Button
         onClick={() => setIsOpen(!isOpen)}
         variant="ghost"
-        className="text-gray-300 hover:text-white transition-colors p-2"
+        className="text-gray-300 hover:text-white transition-colors p-0"
         aria-label="Open accessibility tools"
         title="Accessibility Tools"
       >
-        <Accessibility className="w-5 h-5 mr-2" />
         Accessibility
       </Button>
 
