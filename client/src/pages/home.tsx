@@ -30,6 +30,8 @@ import joshStoneImage from "@assets/Josh Stone Stone Realty Group_1753532580750.
 
 import Charlotte_NC_Skyline_Stone_Realty_Group from "@assets/Charlotte NC Skyline Stone Realty Group.jpg";
 
+import _4941_S_Hill_View_Dr from "@assets/4941 S Hill View Dr.jpg";
+
 const agents: Agent[] = [
   {
     id: "josh-stone",
@@ -225,7 +227,7 @@ export default function Home() {
           
           <div className="grid md:grid-cols-3 gap-6 mb-12">
             <img 
-              src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=400" 
+              src={_4941_S_Hill_View_Dr} 
               alt="Charlotte uptown skyline at sunset" 
               className="rounded-xl shadow-lg w-full h-48 object-cover"
               loading="lazy"
