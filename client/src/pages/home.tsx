@@ -89,7 +89,7 @@ const agents: Agent[] = [
       transactions: "$68K-$1M",
       experience: "$470K"
     },
-    specialties: ["Lake Norman", "Waterfront Properties", "Military Relocations", "Tech Operations"]
+    specialties: ["Lake Norman Area", "Waterfront Properties", "Military Relocation", "Mooresville"]
   },
   {
     id: "michelle-kleven",
