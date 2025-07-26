@@ -235,9 +235,6 @@ export default function Home() {
       <section className="py-16 bg-gray-50">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold text-navy-900 mb-6">
-              Why These Agents Lead Charlotte's Real Estate Market
-            </h2>
             <p className="text-lg text-gray-700 leading-relaxed">
               Searching for the <strong>top real estate agents in Charlotte, North Carolina</strong>? Whether you're buying your forever home, selling for top dollar, or relocating to the Queen City, having the right agent on your side is critical.
             </p>
