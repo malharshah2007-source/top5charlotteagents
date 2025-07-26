@@ -100,4 +100,13 @@
   .hover\:bg-gold-400:hover { background-color: hsl(45, 100%, 71%); }
   .hover\:bg-navy-800:hover { background-color: hsl(221, 83%, 38%); }
   .hover\:text-navy-900:hover { color: hsl(222, 84%, 22%); }
+  
+  /* Hide scrollbar for horizontal image gallery */
+  .scrollbar-hide {
+    -ms-overflow-style: none;  /* IE and Edge */
+    scrollbar-width: none;  /* Firefox */
+  }
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;  /* Chrome, Safari, and Opera */
+  }
 }

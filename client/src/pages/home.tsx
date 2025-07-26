@@ -273,7 +273,8 @@ export default function Home() {
             </p>
           </div>
           
-          <div className="grid md:grid-cols-3 gap-6 mb-12">
+          {/* Desktop: 3-column grid */}
+          <div className="hidden md:grid md:grid-cols-3 gap-6 mb-12">
             <img 
               src={_4941_S_Hill_View_Dr} 
               alt="Charlotte uptown skyline at sunset" 
@@ -292,6 +293,36 @@ export default function Home() {
               className="rounded-xl shadow-lg w-full h-48 object-cover"
               loading="lazy"
             />
+          </div>
+
+          {/* Mobile: Horizontal scrollable gallery */}
+          <div className="md:hidden mb-12">
+            <div className="flex overflow-x-auto space-x-4 pb-4 scrollbar-hide">
+              <div className="flex-shrink-0 w-80">
+                <img 
+                  src={_4941_S_Hill_View_Dr} 
+                  alt="Charlotte uptown skyline at sunset" 
+                  className="rounded-xl shadow-lg w-full h-48 object-cover"
+                  loading="lazy"
+                />
+              </div>
+              <div className="flex-shrink-0 w-80">
+                <img 
+                  src={Charlotte_NC_Skyline_Stone_Realty_Group} 
+                  alt="Charlotte downtown business district" 
+                  className="rounded-xl shadow-lg w-full h-48 object-cover"
+                  loading="lazy"
+                />
+              </div>
+              <div className="flex-shrink-0 w-80">
+                <img 
+                  src={Davidson_NC_Home_by_Stone_Realty_Group} 
+                  alt="Charlotte residential neighborhoods" 
+                  className="rounded-xl shadow-lg w-full h-48 object-cover"
+                  loading="lazy"
+                />
+              </div>
+            </div>
           </div>
         </div>
       </section>
