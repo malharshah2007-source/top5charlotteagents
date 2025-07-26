@@ -114,7 +114,7 @@ export function ContactForm() {
     <div className="bg-white p-6 rounded-lg">
       <h3 className="text-2xl font-bold text-navy-900 mb-6">Get in Touch</h3>
       <Form {...form}>
-        <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+        <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-3">
           {/* Honeypot field for spam protection - hidden from users */}
           <input 
             type="text" 
@@ -187,7 +187,7 @@ export function ContactForm() {
                 <FormControl>
                   <Textarea 
                     placeholder="Tell us about your real estate goals..."
-                    rows={4}
+                    rows={2}
                     {...field}
                     value={field.value || ""}
                   />
@@ -226,7 +226,7 @@ export function ContactForm() {
 
           <Button 
             type="submit" 
-            className="w-full bg-gold-500 text-navy-900 hover:bg-gold-400 font-semibold py-3 text-lg"
+            className="w-full bg-gold-500 text-navy-900 hover:bg-gold-400 font-semibold py-2 text-base"
             disabled={submitMutation.isPending}
           >
             {submitMutation.isPending ? "Sending..." : "Send Message"}
