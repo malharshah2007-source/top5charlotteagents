@@ -92,6 +92,8 @@ export function FAQSection() {
             <a href="#contact">Ask Our Experts</a>
           </Button>
         </div>
+        {/* Separator Line */}
+        <div className="border-t border-navy-900/20 mt-12"></div>
       </div>
     </section>
   );
