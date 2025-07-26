@@ -206,8 +206,8 @@ function AnimatedCounter({ value, label }: { value: string; label: string }) {
       return;
     }
 
-    const duration = 2000; // 2 seconds
-    const steps = 60;
+    const duration = 1500; // Reduced duration
+    const steps = Math.min(30, numericValue); // Reduce steps to minimize reflows
     const increment = numericValue / steps;
     let current = 0;
 

@@ -159,7 +159,7 @@ export default function Home() {
       />
       <StructuredData agents={agents} />
       {/* Navigation */}
-      <nav className="bg-white shadow-lg sticky top-0 z-50">
+      <nav className="nav-bar bg-white shadow-lg sticky top-0 z-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center h-16">
             <div className="flex-shrink-0">
@@ -184,7 +184,7 @@ export default function Home() {
       </nav>
 
       {/* Hero Section */}
-      <section id="main-content" className="relative bg-gradient-to-br from-navy-900 via-navy-800 to-navy-700 text-white min-h-[600px]">
+      <section id="main-content" className="hero-section relative bg-gradient-to-br from-navy-900 via-navy-800 to-navy-700 text-white min-h-[600px]">
         <div className="absolute inset-0 opacity-80">
           <img 
             src={charlotteHomeImage} 

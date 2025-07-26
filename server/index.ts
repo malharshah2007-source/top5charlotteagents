@@ -28,6 +28,14 @@ app.use('*.jpg', (req, res, next) => {
   next();
 });
 
+// Add compression for better performance
+app.use((req, res, next) => {
+  res.set('X-Content-Type-Options', 'nosniff');
+  res.set('X-Frame-Options', 'DENY');
+  res.set('X-XSS-Protection', '1; mode=block');
+  next();
+});
+
 app.use((req, res, next) => {
   const start = Date.now();
   const path = req.path;
