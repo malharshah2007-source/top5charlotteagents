@@ -184,31 +184,31 @@ export default function Home() {
         <div className="absolute inset-0 bg-black/20"></div>
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 flex items-center min-h-[600px]">
           <div className="text-center w-full">
-            <div className="bg-gray-900/75 backdrop-blur-sm rounded-2xl p-8 md:p-12 max-w-4xl mx-auto">
+            <div className="bg-gray-900/75 backdrop-blur-sm rounded-2xl p-8 md:p-12 max-w-4xl mx-auto mb-8">
               <h1 className="text-3xl md:text-5xl font-bold mb-6 leading-tight text-white">
                 Top 5 Best Real Estate Agents in{" "}
                 <span className="text-gold-400">Charlotte NC</span> (2025)
               </h1>
-              <p className="text-xl md:text-2xl mb-8 text-gray-100 max-w-3xl mx-auto">
+              <p className="text-xl md:text-2xl mb-0 text-gray-100 max-w-3xl mx-auto">
                 Meet the elite real estate professionals who consistently deliver exceptional results for buyers and sellers in the Queen City
               </p>
-              <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
-                <Button 
-                  asChild 
-                  className="bg-gold-500 text-navy-900 hover:bg-gold-400 px-8 py-4 text-lg font-semibold"
-                  onClick={() => trackEvent('hero_cta_click', 'engagement', 'meet_agents')}
-                >
-                  <a href="#agents">Meet Our Top Agents</a>
-                </Button>
-                <Button 
-                  variant="outline" 
-                  asChild
-                  className="border-2 border-white text-white hover:bg-white hover:text-navy-900 px-8 py-4 text-lg font-semibold"
-                  onClick={() => trackEvent('hero_call_click', 'contact', 'hero')}
-                >
-                  <a href="tel:+17045551234">Call (704) 555-1234</a>
-                </Button>
-              </div>
+            </div>
+            <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
+              <Button 
+                asChild 
+                className="bg-gold-500 text-navy-900 hover:bg-gold-400 px-8 py-4 text-lg font-semibold shadow-lg"
+                onClick={() => trackEvent('hero_cta_click', 'engagement', 'meet_agents')}
+              >
+                <a href="#agents">Meet Our Top Agents</a>
+              </Button>
+              <Button 
+                variant="outline" 
+                asChild
+                className="border-2 border-white text-white hover:bg-white hover:text-navy-900 px-8 py-4 text-lg font-semibold shadow-lg backdrop-blur-sm"
+                onClick={() => trackEvent('hero_call_click', 'contact', 'hero')}
+              >
+                <a href="tel:+17045551234">Call (704) 555-1234</a>
+              </Button>
             </div>
           </div>
         </div>
