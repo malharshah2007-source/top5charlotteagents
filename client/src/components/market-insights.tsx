@@ -4,31 +4,31 @@ import { TrendingUp, Home, DollarSign, Clock, Users, MapPin } from "lucide-react
 
 const marketStats = [
   {
-    icon: TrendingUp,
-    label: "Median Home Price",
-    value: "$375,000",
-    change: "+8.2% YoY",
+    icon: DollarSign,
+    label: "Median Sale Price",
+    value: "$417,500",
+    change: "May 31, 2025",
     trend: "up"
   },
   {
     icon: Clock,
-    label: "Days on Market",
-    value: "28 days",
-    change: "-5 days vs 2023",
-    trend: "down"
-  },
-  {
-    icon: Home,
-    label: "Homes Sold",
-    value: "2,847",
-    change: "+12% vs last month",
+    label: "Days to Pending",
+    value: "16 days",
+    change: "June 30, 2025",
     trend: "up"
   },
   {
-    icon: DollarSign,
-    label: "Price per Sq Ft",
-    value: "$165",
-    change: "+6.8% YoY",
+    icon: Home,
+    label: "For Sale Inventory",
+    value: "4,060",
+    change: "June 30, 2025",
+    trend: "up"
+  },
+  {
+    icon: TrendingUp,
+    label: "New Listings",
+    value: "1,322",
+    change: "June 30, 2025",
     trend: "up"
   }
 ];
@@ -73,57 +73,42 @@ export function MarketInsights() {
           ))}
         </div>
 
-        <div className="grid lg:grid-cols-2 gap-8">
-          <Card className="bg-white/10 border-white/20">
-            <CardContent className="p-6">
-              <h3 className="text-xl font-bold text-white mb-6 flex items-center">
-                <MapPin className="w-5 h-5 text-gold-400 mr-2" />
-                Top Performing Areas
-              </h3>
-              <div className="space-y-4">
-                {topAreas.map((area, index) => (
-                  <div key={index} className="flex items-center justify-between">
-                    <div>
-                      <p className="font-semibold text-white">{area.name}</p>
-                      <p className="text-blue-100 text-sm">Avg: {area.avgPrice}</p>
-                    </div>
-                    <Badge className="bg-green-500/20 text-green-300">
-                      {area.growth}
-                    </Badge>
-                  </div>
-                ))}
-              </div>
+        {/* Additional Market Data in Compact Format */}
+        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+          <Card className="bg-white/5 border-white/10">
+            <CardContent className="p-4 text-center">
+              <p className="text-sm text-blue-200 mb-1">Median List Price</p>
+              <h4 className="text-lg font-bold text-white">$430,000</h4>
+              <p className="text-xs text-blue-300">June 30, 2025</p>
             </CardContent>
           </Card>
+          <Card className="bg-white/5 border-white/10">
+            <CardContent className="p-4 text-center">
+              <p className="text-sm text-blue-200 mb-1">Sale to List Ratio</p>
+              <h4 className="text-lg font-bold text-white">0.998</h4>
+              <p className="text-xs text-blue-300">May 31, 2025</p>
+            </CardContent>
+          </Card>
+          <Card className="bg-white/5 border-white/10">
+            <CardContent className="p-4 text-center">
+              <p className="text-sm text-blue-200 mb-1">Over List Price</p>
+              <h4 className="text-lg font-bold text-white">31.3%</h4>
+              <p className="text-xs text-blue-300">May 31, 2025</p>
+            </CardContent>
+          </Card>
+          <Card className="bg-white/5 border-white/10">
+            <CardContent className="p-4 text-center">
+              <p className="text-sm text-blue-200 mb-1">Under List Price</p>
+              <h4 className="text-lg font-bold text-white">48.7%</h4>
+              <p className="text-xs text-blue-300">May 31, 2025</p>
+            </CardContent>
+          </Card>
+        </div>
 
-          <Card className="bg-white/10 border-white/20">
-            <CardContent className="p-6">
-              <h3 className="text-xl font-bold text-white mb-6 flex items-center">
-                <Users className="w-5 h-5 text-gold-400 mr-2" />
-                Market Analysis
-              </h3>
-              <div className="space-y-4 text-blue-100">
-                <div className="flex items-start space-x-3">
-                  <div className="w-2 h-2 bg-gold-400 rounded-full mt-2 flex-shrink-0"></div>
-                  <p className="text-sm">
-                    <strong className="text-white">Seller's Market:</strong> High demand continues with limited inventory driving competitive offers.
-                  </p>
-                </div>
-                <div className="flex items-start space-x-3">
-                  <div className="w-2 h-2 bg-gold-400 rounded-full mt-2 flex-shrink-0"></div>
-                  <p className="text-sm">
-                    <strong className="text-white">Interest Rates:</strong> Current rates remain favorable for qualified buyers in 2025.
-                  </p>
-                </div>
-                <div className="flex items-start space-x-3">
-                  <div className="w-2 h-2 bg-gold-400 rounded-full mt-2 flex-shrink-0"></div>
-                  <p className="text-sm">
-                    <strong className="text-white">New Construction:</strong> Increased supply coming online in South Charlotte and Lake Norman areas.
-                  </p>
-                </div>
-              </div>
-            </CardContent>
-          </Card>
+        <div className="text-center mb-8">
+          <p className="text-xs text-blue-300 italic">
+            1-year Market Forecast | Metric availability is based on market coverage and data
+          </p>
         </div>
 
         <div className="text-center mt-12">
