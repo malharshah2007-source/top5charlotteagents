@@ -213,7 +213,7 @@ export default function About() {
               />
             </div>
             <p className="text-gray-300">
-              &copy; 2025 Best Real Estate Agents Charlotte. All rights reserved. | Powered by Stone Realty Group
+              &copy; 2025 Best Real Estate Agents Charlotte. All rights reserved.
             </p>
           </div>
         </div>

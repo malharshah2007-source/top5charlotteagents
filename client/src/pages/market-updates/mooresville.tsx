@@ -209,7 +209,7 @@ export default function MooresvilleMarketUpdate() {
           </div>
           
           <div className="border-t border-gray-700 mt-8 pt-8 text-center text-gray-300">
-            <p>&copy; 2025 Best Real Estate Agents Charlotte. All rights reserved. | Powered by Stone Realty Group</p>
+            <p>&copy; 2025 Best Real Estate Agents Charlotte. All rights reserved.</p>
           </div>
         </div>
       </footer>
