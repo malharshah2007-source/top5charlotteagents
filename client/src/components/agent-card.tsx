@@ -228,6 +228,10 @@ export function AgentCard({ agent }: AgentCardProps) {
                     <a href="https://mattstoneteam.com/matthew-coles/" target="_blank" rel="noopener noreferrer">
                       View {agent.name.split(' ')[0]}'s Profile
                     </a>
+                  ) : agent.id === 'michelle-kleven' ? (
+                    <a href="https://mattstoneteam.com/michelle-kleven/" target="_blank" rel="noopener noreferrer">
+                      View {agent.name.split(' ')[0]}'s Profile
+                    </a>
                   ) : (
                     <a href={`mailto:${agent.email}`}>
                       <Mail className="w-4 h-4 mr-2" />
