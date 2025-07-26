@@ -592,7 +592,7 @@ export default function Home() {
                 </svg>
               </a>
               <p className="text-xs text-gray-400 mt-2">Click to view all reviews on Google</p>
-              <div className="mt-3 flex justify-start">
+              <div className="mt-5 flex justify-start">
                 <img 
                   src={rankingLogo}
                   alt="Real Estate Agent Rankings"
