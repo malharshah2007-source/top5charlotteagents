@@ -436,9 +436,7 @@ export default function Home() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
             <h2 className="text-3xl md:text-4xl font-bold mb-6">Ready to Work with Charlotte's Best?</h2>
-            <p className="text-xl text-blue-100 max-w-2xl mx-auto">
-              Contact Stone Realty Group today to connect with one of Charlotte's top-rated real estate agents. Your dream home is just a call away.
-            </p>
+            
           </div>
           
           <div className="grid lg:grid-cols-2 gap-12">
@@ -486,12 +484,7 @@ export default function Home() {
                 </div>
               </div>
               
-              <img 
-                src="https://images.unsplash.com/photo-1560472354-b33ff0c44a43?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=300" 
-                alt="Professional real estate office reception area" 
-                className="rounded-xl shadow-lg w-full h-48 object-cover"
-                loading="lazy"
-              />
+              
             </div>
           </div>
         </div>
