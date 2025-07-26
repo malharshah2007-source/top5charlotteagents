@@ -328,7 +328,7 @@ export function AgentCard({ agent }: AgentCardProps) {
                 <Button 
                   variant="outline"
                   asChild
-                  className="border-navy-900 text-navy-900 hover:bg-navy-900 hover:text-white w-full"
+                  className="border-navy-900 text-navy-900 hover:bg-navy-900 hover:text-white w-full touch-target"
                 >
                   {agent.id === 'josh-stone' ? (
                     <a href="https://mattstoneteam.com/josh-stone/" target="_blank" rel="noopener noreferrer">
@@ -359,7 +359,7 @@ export function AgentCard({ agent }: AgentCardProps) {
                 </Button>
                 <Button 
                   asChild
-                  className="bg-navy-900 text-white hover:bg-navy-800 w-full"
+                  className="bg-navy-900 text-white hover:bg-navy-800 w-full touch-target"
                 >
                   <a href={`tel:${agent.phone}`}>
                     <Phone className="w-4 h-4 mr-2" />

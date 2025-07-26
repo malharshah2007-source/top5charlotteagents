@@ -59,10 +59,12 @@
 @layer base {
   * {
     @apply border-border;
+    box-sizing: border-box;
   }
 
   body {
     @apply font-sans antialiased bg-background text-foreground;
+    overflow-x: hidden;
   }
 }
 
@@ -110,6 +112,28 @@
     display: none;  /* Chrome, Safari, and Opera */
   }
 
+  /* Mobile Touch Target Optimization */
+  .touch-target {
+    min-height: 44px;
+    min-width: 44px;
+    touch-action: manipulation;
+  }
+  
+  /* Mobile-First Responsive Typography */
+  @media (max-width: 768px) {
+    .mobile-text-lg { font-size: 1.125rem; }
+    .mobile-text-xl { font-size: 1.25rem; }
+    .mobile-text-2xl { font-size: 1.5rem; }
+    .mobile-text-3xl { font-size: 1.875rem; }
+    .mobile-px-4 { padding-left: 1rem; padding-right: 1rem; }
+    .mobile-py-6 { padding-top: 1.5rem; padding-bottom: 1.5rem; }
+    .mobile-py-8 { padding-top: 2rem; padding-bottom: 2rem; }
+    .mobile-space-y-4 > * + * { margin-top: 1rem; }
+    .mobile-flex-col { flex-direction: column; }
+    .mobile-w-full { width: 100%; }
+    .mobile-max-w-none { max-width: none; }
+  }
+  
   /* Accessibility Features */
   .high-contrast {
     --background: 255 255 255;
