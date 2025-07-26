@@ -28,7 +28,6 @@ export default function PrivacyPolicy() {
           </div>
         </div>
       </nav>
-
       {/* Hero Section */}
       <section className="bg-navy-900 text-white py-16">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -49,7 +48,6 @@ export default function PrivacyPolicy() {
           </div>
         </div>
       </section>
-
       {/* Privacy Policy Content */}
       <section className="py-16 bg-white">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -131,16 +129,13 @@ export default function PrivacyPolicy() {
                 </p>
 
                 <h2 className="text-2xl font-bold text-navy-900 mb-4">9. Contact Us</h2>
-                <p className="mb-4">
-                  If you have any questions about this privacy policy or our data practices, please contact us:
-                </p>
+                <p className="mb-4">If you have any questions about this privacy policy or our data practices, please contact us using the form on the website.</p>
                 
               </div>
             </CardContent>
           </Card>
         </div>
       </section>
-
       {/* Footer */}
       <footer className="bg-gray-900 text-white py-12">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
