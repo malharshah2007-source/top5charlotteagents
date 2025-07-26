@@ -172,8 +172,8 @@ export default function Home() {
       <Breadcrumbs items={[{ label: "Top 5 Real Estate Agents" }]} />
 
       {/* Hero Section */}
-      <section className="relative bg-gradient-to-br from-navy-900 via-navy-800 to-navy-700 text-white">
-        <div className="absolute inset-0 opacity-30">
+      <section className="relative bg-gradient-to-br from-navy-900 via-navy-800 to-navy-700 text-white min-h-[600px]">
+        <div className="absolute inset-0 opacity-80">
           <img 
             src={charlotteHomeImage} 
             alt="Beautiful Charlotte home in Dilworth neighborhood" 
@@ -181,31 +181,34 @@ export default function Home() {
             loading="eager"
           />
         </div>
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24">
-          <div className="text-center">
-            <h1 className="text-4xl md:text-6xl font-bold mb-6 leading-tight">
-              Top 5 Best Real Estate Agents in{" "}
-              <span className="text-gold-400">Charlotte NC</span> (2025)
-            </h1>
-            <p className="text-xl md:text-2xl mb-8 text-blue-100 max-w-3xl mx-auto">
-              Meet the elite real estate professionals who consistently deliver exceptional results for buyers and sellers in the Queen City
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
-              <Button 
-                asChild 
-                className="bg-gold-500 text-navy-900 hover:bg-gold-400 px-8 py-4 text-lg"
-                onClick={() => trackEvent('hero_cta_click', 'engagement', 'meet_agents')}
-              >
-                <a href="#agents">Meet Our Top Agents</a>
-              </Button>
-              <Button 
-                variant="outline" 
-                asChild
-                className="border-2 border-white text-white hover:bg-white hover:text-navy-900 px-8 py-4 text-lg"
-                onClick={() => trackEvent('hero_call_click', 'contact', 'hero')}
-              >
-                <a href="tel:+17045551234">Call (704) 555-1234</a>
-              </Button>
+        <div className="absolute inset-0 bg-black/20"></div>
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 flex items-center min-h-[600px]">
+          <div className="text-center w-full">
+            <div className="bg-gray-900/75 backdrop-blur-sm rounded-2xl p-8 md:p-12 max-w-4xl mx-auto">
+              <h1 className="text-4xl md:text-6xl font-bold mb-6 leading-tight text-white">
+                Top 5 Best Real Estate Agents in{" "}
+                <span className="text-gold-400">Charlotte NC</span> (2025)
+              </h1>
+              <p className="text-xl md:text-2xl mb-8 text-gray-100 max-w-3xl mx-auto">
+                Meet the elite real estate professionals who consistently deliver exceptional results for buyers and sellers in the Queen City
+              </p>
+              <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                <Button 
+                  asChild 
+                  className="bg-gold-500 text-navy-900 hover:bg-gold-400 px-8 py-4 text-lg font-semibold"
+                  onClick={() => trackEvent('hero_cta_click', 'engagement', 'meet_agents')}
+                >
+                  <a href="#agents">Meet Our Top Agents</a>
+                </Button>
+                <Button 
+                  variant="outline" 
+                  asChild
+                  className="border-2 border-white text-white hover:bg-white hover:text-navy-900 px-8 py-4 text-lg font-semibold"
+                  onClick={() => trackEvent('hero_call_click', 'contact', 'hero')}
+                >
+                  <a href="tel:+17045551234">Call (704) 555-1234</a>
+                </Button>
+              </div>
             </div>
           </div>
         </div>
