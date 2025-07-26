@@ -572,11 +572,16 @@ export default function Home() {
               </a>
             </div>
 
-            {/* Logo */}
-            <div className="mb-6 flex justify-center">
+            {/* Logos */}
+            <div className="mb-6 flex justify-center items-center space-x-8">
               <img 
                 src={rankingLogo}
                 alt="Real Estate Agent Rankings"
+                className="h-11 w-auto max-w-[300px] opacity-70 hover:opacity-100 transition-opacity"
+              />
+              <img 
+                src="/stone-realty-group-logo.png"
+                alt="Stone Realty Group"
                 className="h-11 w-auto max-w-[300px] opacity-70 hover:opacity-100 transition-opacity"
               />
             </div>
