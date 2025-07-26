@@ -288,7 +288,7 @@ export default function Home() {
                   {agent.id === "josh-stone" && (
                     <>
                       <p className="text-gray-700 italic text-lg mb-4">
-                        "Josh made our dream of owning a home in Myers Park a reality. His market knowledge and negotiation skills are unmatched. We couldn't have asked for a better agent!"
+                        "Josh's expertise as team leader really showed. His luxury home marketing strategies and deep Charlotte market knowledge helped us sell our home quickly and above asking price!"
                       </p>
                       <div className="text-navy-900 font-semibold">- Sarah & Michael Thompson, Myers Park</div>
                     </>
@@ -312,17 +312,17 @@ export default function Home() {
                   {agent.id === "matthew-coles" && (
                     <>
                       <p className="text-gray-700 italic text-lg mb-4">
-                        "Matthew's investment expertise helped us build our rental property portfolio. His analysis and market insights generated exceptional returns in Charlotte's growing market."
+                        "Matthew's passion for people and deep knowledge of the Belmont and Lake Wylie area made our home search seamless. His marathon runner discipline really showed in his dedication to our family!"
                       </p>
-                      <div className="text-navy-900 font-semibold">- Robert & Lisa Chen, Investment Portfolio</div>
+                      <div className="text-navy-900 font-semibold">- Robert & Lisa Chen, Belmont</div>
                     </>
                   )}
                   {agent.id === "michelle-kleven" && (
                     <>
                       <p className="text-gray-700 italic text-lg mb-4">
-                        "Michelle made our corporate relocation seamless. Her knowledge of schools, neighborhoods, and local services helped our family settle into Charlotte with ease."
+                        "Michelle's West Virginia roots and Charlotte expertise made our corporate relocation smooth. Her knowledge of South Charlotte neighborhoods like SouthPark helped us find our perfect home!"
                       </p>
-                      <div className="text-navy-900 font-semibold">- Tom & Karen Williams, Corporate Relocation</div>
+                      <div className="text-navy-900 font-semibold">- Tom & Karen Williams, SouthPark</div>
                     </>
                   )}
                 </CardContent>
