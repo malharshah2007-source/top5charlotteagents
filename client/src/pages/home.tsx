@@ -32,7 +32,7 @@ const agents: Agent[] = [
   {
     id: "josh-stone",
     name: "Josh Stone",
-    title: "Results-Driven Realtor with a Passion for People",
+    title: "High-Performance Realtor with a People-First Approach",
     rank: 1,
     phone: "(704) 741-2141",
     email: "josh@stonerealty.com",
@@ -48,7 +48,7 @@ const agents: Agent[] = [
   {
     id: "mackenzie-siek",
     name: "Mackenzie Siek",
-    title: "In-Town Expert with an eye for Interior Design",
+    title: "In-Town Condo Specialist with a Designer's Eye",
     rank: 2,
     phone: "(704) 610-0959",
     email: "mackenzie@stonerealty.com",
@@ -64,7 +64,7 @@ const agents: Agent[] = [
   {
     id: "hasty-millen",
     name: "Hasty Millen",
-    title: "Buyer Specialist & Relocation Expert",
+    title: "South Charlotte Expert and Skilled Buyer Advocate",
     rank: 3,
     phone: "(704) 389-9956",
     email: "hasty@stonerealty.com",
@@ -80,7 +80,7 @@ const agents: Agent[] = [
   {
     id: "matthew-coles",
     name: "Matthew Coles",
-    title: "Lake Norman Specialist & Military Veteran",
+    title: "Lake Norman Specialist with a Calm, Strategic Edge",
     rank: 4,
     phone: "(704) 741-3281",
     email: "matthew@stonerealty.com",
@@ -96,7 +96,7 @@ const agents: Agent[] = [
   {
     id: "michelle-kleven",
     name: "Michelle Kleven",
-    title: "Relocation Expert & South Charlotte Specialist",
+    title: "Relocation Pro Making Every Move Seamless",
     rank: 5,
     phone: "(704) 285-1976",
     email: "michelle@stonerealty.com",
