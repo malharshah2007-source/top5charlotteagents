@@ -573,7 +573,7 @@ export default function Home() {
             </div>
 
             {/* Logos */}
-            <div className="mb-8 flex justify-center items-center space-x-8">
+            <div className="mb-8 flex justify-center items-center space-x-8 flex-wrap">
               <img 
                 src="/stone-realty-group-logo.png"
                 alt="Stone Realty Group"
@@ -584,6 +584,28 @@ export default function Home() {
                 alt="Real Estate Agent Rankings"
                 className="h-11 w-auto max-w-[300px] opacity-70 hover:opacity-100 transition-opacity"
               />
+              <a 
+                href="https://www.fastexpert.com/real-estate-company/stonearealtyagroup-charlotte-nc-66700/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="opacity-70 hover:opacity-100 transition-opacity"
+                aria-label="View Stone Realty Group profile on FastExpert"
+              >
+                <svg 
+                  width="120" 
+                  height="44" 
+                  viewBox="0 0 120 44" 
+                  fill="none" 
+                  xmlns="http://www.w3.org/2000/svg"
+                  className="h-11 w-auto"
+                >
+                  <rect x="0" y="0" width="120" height="44" rx="6" fill="#1a365d"/>
+                  <text x="60" y="16" textAnchor="middle" className="fill-white text-xs font-semibold">FastExpert</text>
+                  <text x="60" y="30" textAnchor="middle" className="fill-gray-300 text-xs">Verified</text>
+                  <circle cx="20" cy="22" r="8" fill="#10b981"/>
+                  <path d="M16 22l2 2 4-4" stroke="white" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round"/>
+                </svg>
+              </a>
             </div>
 
             {/* Navigation Links */}

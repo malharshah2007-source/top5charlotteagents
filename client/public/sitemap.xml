@@ -16,6 +16,13 @@
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
+  <!-- External Credibility Links -->
+  <url>
+    <loc>https://www.fastexpert.com/real-estate-company/stonearealtyagroup-charlotte-nc-66700/</loc>
+    <lastmod>2025-01-26</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+  </url>
   
   <url>
     <loc>https://bestrealestateagentsincharlotte.com/about</loc>
