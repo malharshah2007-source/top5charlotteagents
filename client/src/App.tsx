@@ -10,6 +10,12 @@ import WhitePapers from "@/pages/white-papers";
 import PrivacyPolicy from "@/pages/privacy-policy";
 import Sitemap from "@/pages/sitemap";
 import About from "@/pages/about";
+import CharlotteMarketUpdate from "@/pages/market-updates/charlotte";
+import FortMillMarketUpdate from "@/pages/market-updates/fort-mill";
+import MooresvilleMarketUpdate from "@/pages/market-updates/mooresville";
+import UptownCharlotteMarketUpdate from "@/pages/market-updates/uptown-charlotte";
+import BelmontMarketUpdate from "@/pages/market-updates/belmont";
+import DavidsonMarketUpdate from "@/pages/market-updates/davidson";
 
 function Router() {
   return (
@@ -19,6 +25,12 @@ function Router() {
       <Route path="/privacy-policy" component={PrivacyPolicy} />
       <Route path="/sitemap" component={Sitemap} />
       <Route path="/about" component={About} />
+      <Route path="/market-updates/charlotte" component={CharlotteMarketUpdate} />
+      <Route path="/market-updates/fort-mill" component={FortMillMarketUpdate} />
+      <Route path="/market-updates/mooresville" component={MooresvilleMarketUpdate} />
+      <Route path="/market-updates/uptown-charlotte" component={UptownCharlotteMarketUpdate} />
+      <Route path="/market-updates/belmont" component={BelmontMarketUpdate} />
+      <Route path="/market-updates/davidson" component={DavidsonMarketUpdate} />
       <Route component={NotFound} />
     </Switch>
   );

@@ -295,27 +295,82 @@ export default function Home() {
           </div>
         </div>
       </section>
-      {/* Table of Contents */}
+      {/* Market Updates Section */}
       <section className="py-12 bg-white border-t-4 border-gold-500">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h3 className="text-2xl font-bold text-navy-900 mb-8 text-center">Table of Contents</h3>
+          <h3 className="text-2xl font-bold text-navy-900 mb-8 text-center">Local Market Updates</h3>
+          <p className="text-center text-gray-600 mb-8">
+            In-depth analysis for the areas and cities we most often serve
+          </p>
           <Card className="bg-gray-50">
             <CardContent className="p-8">
               <ol className="space-y-3 text-lg">
-                {agents.map((agent, index) => (
-                  <li key={agent.id} className="flex items-center">
-                    <Badge className="bg-navy-900 text-white rounded-full w-8 h-8 flex items-center justify-center text-sm font-bold mr-4">
-                      {index + 1}
-                    </Badge>
-                    <a 
-                      href={`#${agent.id}`} 
-                      className="text-navy-700 hover:text-navy-900 font-medium flex-1"
-                      onClick={() => trackEvent('toc_click', 'navigation', agent.name)}
-                    >
-                      {agent.name} - {agent.title.split(' & ')[0]}
-                    </a>
-                  </li>
-                ))}
+                <li className="flex items-center">
+                  <Badge className="bg-navy-900 text-white rounded-full w-8 h-8 flex items-center justify-center text-sm font-bold mr-4">
+                    1
+                  </Badge>
+                  <a 
+                    href="/market-updates/charlotte" 
+                    className="text-navy-700 hover:text-navy-900 font-medium flex-1"
+                  >
+                    City of Charlotte - Vibrant market with 11.4% increase in home sales and steady pricing
+                  </a>
+                </li>
+                <li className="flex items-center">
+                  <Badge className="bg-navy-900 text-white rounded-full w-8 h-8 flex items-center justify-center text-sm font-bold mr-4">
+                    2
+                  </Badge>
+                  <a 
+                    href="/market-updates/fort-mill" 
+                    className="text-navy-700 hover:text-navy-900 font-medium flex-1"
+                  >
+                    Fort Mill - Sizzling market with 33.6% surge in sales and 16.6% price appreciation
+                  </a>
+                </li>
+                <li className="flex items-center">
+                  <Badge className="bg-navy-900 text-white rounded-full w-8 h-8 flex items-center justify-center text-sm font-bold mr-4">
+                    3
+                  </Badge>
+                  <a 
+                    href="/market-updates/mooresville" 
+                    className="text-navy-700 hover:text-navy-900 font-medium flex-1"
+                  >
+                    Mooresville - Lake Norman market with 17.1% increase in closed sales and steady growth
+                  </a>
+                </li>
+                <li className="flex items-center">
+                  <Badge className="bg-navy-900 text-white rounded-full w-8 h-8 flex items-center justify-center text-sm font-bold mr-4">
+                    4
+                  </Badge>
+                  <a 
+                    href="/market-updates/uptown-charlotte" 
+                    className="text-navy-700 hover:text-navy-900 font-medium flex-1"
+                  >
+                    Uptown Charlotte - Urban condo market with 34.6% surge in new listings and strong demand
+                  </a>
+                </li>
+                <li className="flex items-center">
+                  <Badge className="bg-navy-900 text-white rounded-full w-8 h-8 flex items-center justify-center text-sm font-bold mr-4">
+                    5
+                  </Badge>
+                  <a 
+                    href="/market-updates/belmont" 
+                    className="text-navy-700 hover:text-navy-900 font-medium flex-1"
+                  >
+                    Belmont - Thriving community market with growing inventory and robust buyer demand
+                  </a>
+                </li>
+                <li className="flex items-center">
+                  <Badge className="bg-navy-900 text-white rounded-full w-8 h-8 flex items-center justify-center text-sm font-bold mr-4">
+                    6
+                  </Badge>
+                  <a 
+                    href="/market-updates/davidson" 
+                    className="text-navy-700 hover:text-navy-900 font-medium flex-1"
+                  >
+                    Davidson - Premium market with 21% jump in closed sales and strong price appreciation
+                  </a>
+                </li>
               </ol>
             </CardContent>
           </Card>
