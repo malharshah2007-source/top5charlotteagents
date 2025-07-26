@@ -99,7 +99,7 @@ export function AgentCard({ agent }: AgentCardProps) {
               <img 
                 src={agent.image}
                 alt={`${agent.name} - Top Real Estate Agent in Charlotte NC`}
-                className="w-64 h-64 rounded-xl object-cover shadow-lg mx-auto"
+                className="w-64 h-80 rounded-xl object-cover object-top shadow-lg mx-auto"
                 loading="lazy"
               />
             </div>
