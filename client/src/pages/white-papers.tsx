@@ -65,7 +65,7 @@ export default function WhitePapers() {
                   <Badge variant="secondary" className="bg-navy-100 text-navy-900">Market Analysis</Badge>
                   <div className="flex items-center text-gray-500 text-sm">
                     <Calendar className="w-4 h-4 mr-1" />
-                    January 2025
+                    July 2025
                   </div>
                   <div className="flex items-center text-gray-500 text-sm">
                     <User className="w-4 h-4 mr-1" />
@@ -101,7 +101,7 @@ export default function WhitePapers() {
                   <Badge variant="secondary" className="bg-navy-100 text-navy-900">Housing Market</Badge>
                   <div className="flex items-center text-gray-500 text-sm">
                     <Calendar className="w-4 h-4 mr-1" />
-                    January 2025
+                    July 2025
                   </div>
                   <div className="flex items-center text-gray-500 text-sm">
                     <User className="w-4 h-4 mr-1" />
@@ -137,7 +137,7 @@ export default function WhitePapers() {
                   <Badge variant="secondary" className="bg-navy-100 text-navy-900">Demographics</Badge>
                   <div className="flex items-center text-gray-500 text-sm">
                     <Calendar className="w-4 h-4 mr-1" />
-                    January 2025
+                    July 2025
                   </div>
                   <div className="flex items-center text-gray-500 text-sm">
                     <User className="w-4 h-4 mr-1" />
@@ -176,7 +176,7 @@ export default function WhitePapers() {
                   <Badge variant="secondary" className="bg-navy-100 text-navy-900">Economic Analysis</Badge>
                   <div className="flex items-center text-gray-500 text-sm">
                     <Calendar className="w-4 h-4 mr-1" />
-                    January 2025
+                    July 2025
                   </div>
                   <div className="flex items-center text-gray-500 text-sm">
                     <User className="w-4 h-4 mr-1" />
@@ -221,7 +221,7 @@ export default function WhitePapers() {
             Get personalized insights from Charlotte's top real estate professionals
           </p>
           <Button asChild className="bg-gold-500 text-navy-900 hover:bg-gold-400 px-8 py-3 text-lg">
-            <a href="/#contact">Get in Touch</a>
+            <a href="/#contact" onClick={(e) => { e.preventDefault(); window.location.href = '/#contact'; }}>Get in Touch</a>
           </Button>
         </div>
       </section>
