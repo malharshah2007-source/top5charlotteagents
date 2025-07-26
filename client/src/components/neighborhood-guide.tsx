@@ -75,16 +75,19 @@ export function NeighborhoodGuide() {
 
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
           {neighborhoods.map((neighborhood, index) => (
-            <Card key={index} className="hover:shadow-lg transition-shadow">
+            <Card 
+              key={index} 
+              className="hover:shadow-xl hover:scale-105 transition-all duration-300 ease-in-out transform cursor-pointer group"
+            >
               <CardContent className="p-6">
                 <div className="flex items-start justify-between mb-4">
-                  <h3 className="text-xl font-bold text-navy-900">{neighborhood.name}</h3>
+                  <h3 className="text-xl font-bold text-navy-900 group-hover:text-gold-600 transition-colors duration-300">{neighborhood.name}</h3>
                   <Badge 
                     className={`${
                       parseFloat(neighborhood.priceChange.replace('%', '')) >= 10 
-                        ? 'bg-green-100 text-green-800' 
-                        : 'bg-blue-100 text-blue-800'
-                    }`}
+                        ? 'bg-green-100 text-green-800 group-hover:bg-green-200' 
+                        : 'bg-blue-100 text-blue-800 group-hover:bg-blue-200'
+                    } transition-colors duration-300`}
                   >
                     {neighborhood.priceChange}
                   </Badge>
@@ -96,27 +99,27 @@ export function NeighborhoodGuide() {
 
                 <div className="space-y-3">
                   <div className="flex items-center text-sm">
-                    <TrendingUp className="w-4 h-4 text-gold-600 mr-2 flex-shrink-0" />
+                    <TrendingUp className="w-4 h-4 text-gold-600 mr-2 flex-shrink-0 group-hover:scale-110 transition-transform duration-300" />
                     <span className="text-gray-600">Median Price: </span>
-                    <span className="font-semibold text-navy-900 ml-1">{neighborhood.medianPrice}</span>
+                    <span className="font-semibold text-navy-900 ml-1 group-hover:text-gold-600 transition-colors duration-300">{neighborhood.medianPrice}</span>
                   </div>
                   
                   <div className="flex items-center text-sm">
-                    <Users className="w-4 h-4 text-gold-600 mr-2 flex-shrink-0" />
-                    <span className="text-gray-600">{neighborhood.demographics}</span>
+                    <Users className="w-4 h-4 text-gold-600 mr-2 flex-shrink-0 group-hover:scale-110 transition-transform duration-300" />
+                    <span className="text-gray-600 group-hover:text-gray-700 transition-colors duration-300">{neighborhood.demographics}</span>
                   </div>
                   
                   <div className="flex items-center text-sm">
-                    <GraduationCap className="w-4 h-4 text-gold-600 mr-2 flex-shrink-0" />
-                    <span className="text-gray-600">{neighborhood.schools}</span>
+                    <GraduationCap className="w-4 h-4 text-gold-600 mr-2 flex-shrink-0 group-hover:scale-110 transition-transform duration-300" />
+                    <span className="text-gray-600 group-hover:text-gray-700 transition-colors duration-300">{neighborhood.schools}</span>
                   </div>
                 </div>
 
-                <div className="mt-4 pt-4 border-t border-gray-100">
-                  <p className="text-xs text-gray-500 font-medium mb-2">Key Features:</p>
+                <div className="mt-4 pt-4 border-t border-gray-100 group-hover:border-gold-200 transition-colors duration-300">
+                  <p className="text-xs text-gray-500 font-medium mb-2 group-hover:text-gray-600 transition-colors duration-300">Key Features:</p>
                   <div className="flex flex-wrap gap-1">
                     {neighborhood.highlights.map((highlight, idx) => (
-                      <Badge key={idx} variant="outline" className="text-xs">
+                      <Badge key={idx} variant="outline" className="text-xs group-hover:border-gold-400 group-hover:text-gold-700 transition-colors duration-300">
                         {highlight}
                       </Badge>
                     ))}
