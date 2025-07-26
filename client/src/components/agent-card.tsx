@@ -250,15 +250,6 @@ export function AgentCard({ agent }: AgentCardProps) {
               {/* Action Buttons under photo */}
               <div className="flex flex-col gap-3 w-64">
                 <Button 
-                  asChild
-                  className="bg-navy-900 text-white hover:bg-navy-800 w-full"
-                >
-                  <a href={`tel:${agent.phone}`}>
-                    <Phone className="w-4 h-4 mr-2" />
-                    Call {agent.name.split(' ')[0]}
-                  </a>
-                </Button>
-                <Button 
                   variant="outline"
                   asChild
                   className="border-navy-900 text-navy-900 hover:bg-navy-900 hover:text-white w-full"
@@ -289,6 +280,15 @@ export function AgentCard({ agent }: AgentCardProps) {
                       Email {agent.name.split(' ')[0]}
                     </a>
                   )}
+                </Button>
+                <Button 
+                  asChild
+                  className="bg-navy-900 text-white hover:bg-navy-800 w-full"
+                >
+                  <a href={`tel:${agent.phone}`}>
+                    <Phone className="w-4 h-4 mr-2" />
+                    Call {agent.name.split(' ')[0]}
+                  </a>
                 </Button>
               </div>
             </div>
