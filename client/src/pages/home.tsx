@@ -45,7 +45,7 @@ const agents: Agent[] = [
   {
     id: "mackenzie-siek",
     name: "Mackenzie Siek",
-    title: "Luxury Specialist & Interior Design Expert",
+    title: "In-Town Expert with an eye for Interior Design",
     rank: 2,
     phone: "(704) 610-0959",
     email: "mackenzie@stonerealty.com",
