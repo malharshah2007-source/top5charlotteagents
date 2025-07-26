@@ -21,7 +21,7 @@ const trackEvent = (action: string, category?: string, label?: string) => {
 import { FAQSection } from "@/components/faq-section";
 import { NeighborhoodGuide } from "@/components/neighborhood-guide";
 import { MarketInsights } from "@/components/market-insights";
-import { Breadcrumbs } from "@/components/breadcrumbs";
+
 import { FooterAccessibility } from "@/components/footer-accessibility";
 import charlotteHomeImage from "@assets/Dilworth Charlotte Home_1753521333641.jpg";
 import hastyMillenImage from "@assets/Hasty Millen Stone Realty Group_1753535450713.png";
@@ -182,8 +182,7 @@ export default function Home() {
           </div>
         </div>
       </nav>
-      {/* Breadcrumbs */}
-      <Breadcrumbs items={[{ label: "Top 5 Real Estate Agents" }]} />
+
       {/* Hero Section */}
       <section id="main-content" className="relative bg-gradient-to-br from-navy-900 via-navy-800 to-navy-700 text-white min-h-[600px]">
         <div className="absolute inset-0 opacity-80">
