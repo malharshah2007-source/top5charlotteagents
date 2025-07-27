@@ -38,11 +38,9 @@ export function AutoScrollingReviews() {
 
   // Auto-scroll functionality
   useEffect(() => {
-    console.log('Auto-scroll effect triggered:', isAutoScrolling); // Debug log
     if (!isAutoScrolling) return;
 
     const interval = setInterval(() => {
-      console.log('Auto-scrolling to next review'); // Debug log
       setCurrentReview((prev) => (prev + 1) % clientReviews.length);
     }, 5000); // Change every 5 seconds
 
@@ -50,7 +48,6 @@ export function AutoScrollingReviews() {
   }, [isAutoScrolling]);
 
   const goToNext = () => {
-    console.log('Manual next button clicked'); // Debug log
     setIsAutoScrolling(false);
     setCurrentReview((prev) => (prev + 1) % clientReviews.length);
     // Resume auto-scrolling after 10 seconds of inactivity
@@ -58,7 +55,6 @@ export function AutoScrollingReviews() {
   };
 
   const goToPrevious = () => {
-    console.log('Manual previous button clicked'); // Debug log
     setIsAutoScrolling(false);
     setCurrentReview((prev) => (prev - 1 + clientReviews.length) % clientReviews.length);
     // Resume auto-scrolling after 10 seconds of inactivity
@@ -80,8 +76,6 @@ export function AutoScrollingReviews() {
     const distance = touchStart - touchEnd;
     const isLeftSwipe = distance > 50;
     const isRightSwipe = distance < -50;
-
-    console.log('Touch end:', { touchStart, touchEnd, distance, isLeftSwipe, isRightSwipe }); // Debug log
 
     if (isLeftSwipe) {
       goToNext();
@@ -158,25 +152,45 @@ export function AutoScrollingReviews() {
           </div>
 
           {/* Mobile Navigation Arrows - Below content with better visibility */}
-          <div className="flex md:hidden justify-center mt-6 space-x-6">
+          <div className="flex md:hidden justify-center items-center mt-6 space-x-8">
             <button
-              onClick={goToPrevious}
-              onTouchEnd={goToPrevious}
-              className="p-4 rounded-full bg-navy-900 text-white shadow-lg hover:shadow-xl transition-all duration-300 hover:bg-navy-800 active:scale-95 touch-manipulation"
+              type="button"
+              onClick={(e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                goToPrevious();
+              }}
+              className="flex items-center justify-center w-14 h-14 rounded-full bg-navy-900 text-white shadow-lg active:bg-navy-800 active:scale-95 touch-manipulation select-none"
               aria-label="Previous review"
-              style={{ WebkitTapHighlightColor: 'transparent' }}
+              style={{ 
+                WebkitTapHighlightColor: 'transparent',
+                WebkitUserSelect: 'none',
+                userSelect: 'none'
+              }}
             >
-              <ChevronLeft className="w-6 h-6" />
+              <ChevronLeft className="w-7 h-7" />
             </button>
             
+            <div className="text-sm text-gray-600 font-medium">
+              {currentReview + 1} / {clientReviews.length}
+            </div>
+            
             <button
-              onClick={goToNext}
-              onTouchEnd={goToNext}
-              className="p-4 rounded-full bg-navy-900 text-white shadow-lg hover:shadow-xl transition-all duration-300 hover:bg-navy-800 active:scale-95 touch-manipulation"
+              type="button"
+              onClick={(e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                goToNext();
+              }}
+              className="flex items-center justify-center w-14 h-14 rounded-full bg-navy-900 text-white shadow-lg active:bg-navy-800 active:scale-95 touch-manipulation select-none"
               aria-label="Next review"
-              style={{ WebkitTapHighlightColor: 'transparent' }}
+              style={{ 
+                WebkitTapHighlightColor: 'transparent',
+                WebkitUserSelect: 'none',
+                userSelect: 'none'
+              }}
             >
-              <ChevronRight className="w-6 h-6" />
+              <ChevronRight className="w-7 h-7" />
             </button>
           </div>
 

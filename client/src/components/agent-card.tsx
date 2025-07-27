@@ -201,64 +201,45 @@ function AnimatedCounter({ value, label }: { value: string; label: string }) {
       }, duration / steps);
     };
 
-    if (isMobile) {
-      // For mobile: use a simple timeout to trigger animation
-      const timer = setTimeout(() => {
-        if (counterRef.current) {
-          const rect = counterRef.current.getBoundingClientRect();
-          const isVisible = rect.top < window.innerHeight && rect.bottom > 0;
-          if (isVisible) {
-            startAnimation();
-          }
+    // Simplified approach: Use requestAnimationFrame to check visibility
+    let animationFrame: number;
+    
+    const checkVisibility = () => {
+      if (counterRef.current && !hasAnimated) {
+        const rect = counterRef.current.getBoundingClientRect();
+        const windowHeight = window.innerHeight;
+        const isVisible = rect.top < windowHeight * 0.9 && rect.bottom > windowHeight * 0.1;
+        
+        if (isVisible) {
+          startAnimation();
+        } else {
+          animationFrame = requestAnimationFrame(checkVisibility);
         }
-      }, 1000); // Small delay to ensure element is rendered
-
-      // Also listen to scroll events for mobile
-      const handleScroll = () => {
-        if (counterRef.current && !hasAnimated) {
-          const rect = counterRef.current.getBoundingClientRect();
-          const isVisible = rect.top < window.innerHeight * 0.8 && rect.bottom > 0;
-          if (isVisible) {
-            startAnimation();
-          }
-        }
-      };
-
-      window.addEventListener('scroll', handleScroll, { passive: true });
-      return () => {
-        clearTimeout(timer);
-        window.removeEventListener('scroll', handleScroll);
-      };
-    } else {
-      // For desktop: use IntersectionObserver
-      if (typeof IntersectionObserver === 'undefined') {
-        startAnimation();
-        return;
       }
+    };
 
-      const observer = new IntersectionObserver(
-        ([entry]) => {
-          if (entry.isIntersecting && !hasAnimated) {
-            startAnimation();
-          }
-        },
-        {
-          threshold: 0.2,
-          rootMargin: '0px 0px -50px 0px'
-        }
-      );
+    // Start checking visibility after a short delay
+    const timer = setTimeout(() => {
+      checkVisibility();
+    }, 500);
 
-      if (counterRef.current) {
-        observer.observe(counterRef.current);
+    // Also check on scroll for immediate response
+    const handleScroll = () => {
+      if (!hasAnimated) {
+        checkVisibility();
       }
+    };
 
-      return () => {
-        if (counterRef.current) {
-          observer.unobserve(counterRef.current);
-        }
-      };
-    }
-  }, [value, hasAnimated, isMobile]);
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    
+    return () => {
+      clearTimeout(timer);
+      if (animationFrame) {
+        cancelAnimationFrame(animationFrame);
+      }
+      window.removeEventListener('scroll', handleScroll);
+    };
+  }, [value, hasAnimated]);
 
   return (
     <div ref={counterRef} className="bg-white p-3 md:p-4 rounded-lg shadow transform transition-transform duration-300 hover:scale-105 touch-manipulation">
