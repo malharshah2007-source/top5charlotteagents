@@ -184,7 +184,6 @@ export default function Home() {
           </div>
         </div>
       </nav>
-
       {/* Hero Section */}
       <section id="main-content" className="hero-section relative bg-gradient-to-br from-navy-900 via-navy-800 to-navy-700 text-white min-h-[600px]" role="banner" aria-label="Top real estate agents in Charlotte NC">
         <div className="absolute inset-0 opacity-80">
@@ -522,7 +521,6 @@ export default function Home() {
       </section>
       {/* Auto-Scrolling Client Reviews Section */}
       <AutoScrollingReviews />
-      
       {/* Contact Section */}
       <section id="contact" className="py-16 bg-navy-900 text-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -656,7 +654,7 @@ export default function Home() {
           </div>
           
           <div className="border-t border-gray-700 mt-8 pt-8 text-center text-gray-300">
-            <p>&copy; 2025 Best Real Estate Agents Charlotte. All rights reserved.</p>
+            <p>© 2025 Best Real Estate Agents Charlotte. All rights reserved. Powered by Stone Realty Group.</p>
           </div>
         </div>
       </footer>
