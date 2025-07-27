@@ -307,7 +307,7 @@ export default function Home() {
         </div>
       </section>
       {/* Market Updates Section */}
-      <section className="py-12 bg-white border-t-4 border-gold-500">
+      <section className="py-6 bg-white border-t-4 border-gold-500">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <h3 className="text-2xl font-bold text-navy-900 mb-8 text-center">Local Market Updates</h3>
           <p className="text-center text-gray-600 mb-8">In-depth analysis for the areas we most often serve</p>
