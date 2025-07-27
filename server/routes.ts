@@ -8,7 +8,7 @@ import path from "path";
 import fs from "fs";
 
 export async function registerRoutes(app: Express): Promise<Server> {
-  // Serve sitemap.xml directly
+  // Serve sitemap.xml directly (with no-cache initially to clear CDN)
   app.get("/sitemap.xml", (req, res) => {
     try {
       const sitemapPath = path.join(process.cwd(), "client", "public", "sitemap.xml");
@@ -16,7 +16,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
       if (fs.existsSync(sitemapPath)) {
         res.set({
           'Content-Type': 'application/xml',
-          'Cache-Control': 'public, max-age=3600' // Cache for 1 hour
+          'Cache-Control': 'no-cache, no-store, must-revalidate', // Force fresh load
+          'Pragma': 'no-cache',
+          'Expires': '0'
         });
         res.sendFile(sitemapPath);
       } else {
@@ -26,6 +28,11 @@ export async function registerRoutes(app: Express): Promise<Server> {
       console.error('Error serving sitemap:', error);
       res.status(500).send('Internal server error');
     }
+  });
+
+  // Redirect old /sitemap route to /sitemap.xml
+  app.get("/sitemap", (req, res) => {
+    res.redirect(301, '/sitemap.xml');
   });
 
   // Contact form submission endpoint
