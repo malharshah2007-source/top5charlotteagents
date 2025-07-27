@@ -49,6 +49,9 @@ export function AutoScrollingReviews() {
   }, [isAutoScrolling]);
 
   const goToNext = () => {
+    if (typeof window !== 'undefined' && window.innerWidth < 768) {
+      console.log('Mobile: goToNext called, transitioning:', isTransitioning);
+    }
     if (isTransitioning) return;
     setIsTransitioning(true);
     setIsAutoScrolling(false);
@@ -85,13 +88,17 @@ export function AutoScrollingReviews() {
     if (touchStart === null || touchEnd === null || isTransitioning) return;
     
     const distance = touchStart - touchEnd;
-    const minSwipeDistance = 30; // Reduced for easier mobile swiping
+    const minSwipeDistance = 30;
+    
+    console.log('Mobile swipe:', { touchStart, touchEnd, distance, minSwipeDistance });
     
     if (Math.abs(distance) > minSwipeDistance) {
       if (distance > 0) {
-        goToNext(); // Swipe left = next
+        console.log('Swiping to next');
+        goToNext();
       } else {
-        goToPrevious(); // Swipe right = previous
+        console.log('Swiping to previous');
+        goToPrevious();
       }
     }
     
@@ -166,12 +173,21 @@ export function AutoScrollingReviews() {
           <div className="flex md:hidden justify-center items-center mt-6 space-x-8">
             <button
               type="button"
-              onTouchStart={(e) => e.currentTarget.style.transform = 'scale(0.95)'}
+              onTouchStart={(e) => {
+                console.log('Mobile: Previous button touched');
+                e.currentTarget.style.transform = 'scale(0.95)';
+              }}
               onTouchEnd={(e) => {
+                console.log('Mobile: Previous button touch ended');
                 e.currentTarget.style.transform = 'scale(1)';
+                e.preventDefault();
                 goToPrevious();
               }}
-              onClick={goToPrevious}
+              onClick={(e) => {
+                console.log('Mobile: Previous button clicked');
+                e.preventDefault();
+                goToPrevious();
+              }}
               disabled={isTransitioning}
               className="flex items-center justify-center w-16 h-16 rounded-full bg-navy-900 text-white shadow-lg disabled:opacity-50 touch-manipulation select-none transition-all duration-150"
               aria-label="Previous review"

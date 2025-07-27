@@ -168,12 +168,24 @@ function AnimatedCounter({ value, label }: { value: string; label: string }) {
     return num.toLocaleString();
   };
 
-  // Check if element is in viewport using simple, reliable method
+  // Check if element is in viewport - mobile debugging version
   useEffect(() => {
     const checkIfVisible = () => {
       if (counterRef.current && !shouldAnimate) {
         const rect = counterRef.current.getBoundingClientRect();
-        const isVisible = rect.top >= 0 && rect.top <= window.innerHeight * 0.75;
+        const windowHeight = window.innerHeight;
+        const isVisible = rect.top >= 0 && rect.top <= windowHeight * 0.75;
+        
+        // Debug logging for mobile
+        if (typeof window !== 'undefined' && window.innerWidth < 768) {
+          console.log('Mobile counter check:', {
+            top: rect.top,
+            windowHeight,
+            threshold: windowHeight * 0.75,
+            isVisible,
+            value
+          });
+        }
         
         if (isVisible) {
           setShouldAnimate(true);
@@ -181,46 +193,45 @@ function AnimatedCounter({ value, label }: { value: string; label: string }) {
       }
     };
 
-    // Check immediately
+    // Check immediately and multiple times
     checkIfVisible();
+    setTimeout(checkIfVisible, 100);
+    setTimeout(checkIfVisible, 500);
     
-    // Check on scroll with throttling
-    let ticking = false;
+    // Simple scroll handler without throttling for mobile
     const handleScroll = () => {
-      if (!ticking && !shouldAnimate) {
-        requestAnimationFrame(() => {
-          checkIfVisible();
-          ticking = false;
-        });
-        ticking = true;
+      if (!shouldAnimate) {
+        checkIfVisible();
       }
     };
 
     window.addEventListener('scroll', handleScroll, { passive: true });
     window.addEventListener('touchmove', handleScroll, { passive: true });
+    window.addEventListener('resize', handleScroll, { passive: true });
     
     return () => {
       window.removeEventListener('scroll', handleScroll);
       window.removeEventListener('touchmove', handleScroll);
+      window.removeEventListener('resize', handleScroll);
     };
-  }, [shouldAnimate]);
+  }, [shouldAnimate, value]);
 
   // Animate when shouldAnimate becomes true
   useEffect(() => {
     if (!shouldAnimate || hasAnimated) return;
     
+    console.log('Starting animation for:', value);
     setHasAnimated(true);
     setDisplayValue("0"); // Reset to 0 before animation
     
     const targetNumber = extractNumber(value);
-    const duration = 1500; // Shorter duration for mobile
+    const duration = 1500;
     const startTime = Date.now();
     
     const animate = () => {
       const elapsed = Date.now() - startTime;
       const progress = Math.min(elapsed / duration, 1);
       
-      // Use easing function for smoother animation
       const easeOutQuart = 1 - Math.pow(1 - progress, 4);
       const currentNumber = Math.floor(targetNumber * easeOutQuart);
       
@@ -228,15 +239,27 @@ function AnimatedCounter({ value, label }: { value: string; label: string }) {
         setDisplayValue(formatNumber(currentNumber, value));
         requestAnimationFrame(animate);
       } else {
-        setDisplayValue(value); // Ensure final value is exact
+        setDisplayValue(value);
+        console.log('Animation completed for:', value);
       }
     };
     
-    // Small delay to ensure smooth start
     setTimeout(() => {
       requestAnimationFrame(animate);
     }, 100);
   }, [shouldAnimate, hasAnimated, value]);
+
+  // Emergency fallback - trigger animation after 3 seconds if nothing else worked
+  useEffect(() => {
+    const fallbackTimer = setTimeout(() => {
+      if (!hasAnimated && typeof window !== 'undefined' && window.innerWidth < 768) {
+        console.log('Fallback animation triggered for mobile:', value);
+        setShouldAnimate(true);
+      }
+    }, 3000);
+
+    return () => clearTimeout(fallbackTimer);
+  }, [hasAnimated, value]);
 
   return (
     <div ref={counterRef} className="bg-white p-3 md:p-4 rounded-lg shadow transform transition-transform duration-300 hover:scale-105 touch-manipulation">
