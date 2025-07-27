@@ -63,11 +63,11 @@ export function SimpleCounter({ value, label }: SimpleCounterProps) {
   };
 
   return (
-    <div ref={elementRef} className="bg-white p-3 md:p-4 rounded-lg shadow">
-      <div className="text-xl md:text-2xl font-bold text-navy-900">
+    <div ref={elementRef} className="bg-white p-4 rounded-lg shadow">
+      <div className="text-lg md:text-xl lg:text-2xl font-bold text-navy-900 text-center">
         {getDisplayValue()}
       </div>
-      <div className="text-xs md:text-sm text-gray-600">{label}</div>
+      <div className="text-sm md:text-sm text-gray-600 text-center mt-1">{label}</div>
     </div>
   );
 }

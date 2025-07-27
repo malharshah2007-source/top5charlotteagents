@@ -211,7 +211,7 @@ export function AgentCard({ agent }: AgentCardProps) {
               </div>
               <h3 className="text-xl text-navy-700 mb-4 font-semibold">{agent.title}</h3>
               <ExpandableText text={agent.description} maxLines={3} />
-              <div className="grid md:grid-cols-3 gap-4 mb-6">
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
                 <SimpleCounter 
                   value={agent.stats.volume} 
                   label={getStatsLabel(agent, 'volume')} 
