@@ -21,7 +21,7 @@ const trackEvent = (action: string, category?: string, label?: string) => {
 import { FAQSection } from "@/components/faq-section";
 import { NeighborhoodGuide } from "@/components/neighborhood-guide";
 import { MarketInsights } from "@/components/market-insights";
-import { AutoScrollingReviews } from "@/components/auto-scrolling-reviews";
+import { SimpleTestimonials } from "@/components/simple-testimonials";
 
 import { FooterAccessibility } from "@/components/footer-accessibility";
 import { StandardFooter } from "@/components/standard-footer";
@@ -521,7 +521,7 @@ export default function Home() {
         </div>
       </section>
       {/* Auto-Scrolling Client Reviews Section */}
-      <AutoScrollingReviews />
+      <SimpleTestimonials />
       {/* Contact Section */}
       <section id="contact" className="py-16 bg-navy-900 text-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

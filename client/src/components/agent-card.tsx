@@ -3,7 +3,8 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Phone, Mail, Star, ChevronDown, ChevronUp, ExternalLink } from "lucide-react";
 import type { Agent } from "@shared/schema";
-import { useState, useEffect, useRef } from "react";
+import { useState } from "react";
+import { SimpleCounter } from './simple-counter';
 
 // Static review component - no DOM measurements
 function ExpandableReview({ text, author }: { text: string; author: string }) {
@@ -137,74 +138,7 @@ function ExpandableText({ text, maxLines = 3 }: { text: string; maxLines?: numbe
   );
 }
 
-// Simple animated counter that works on all devices
-function AnimatedCounter({ value, label }: { value: string; label: string }) {
-  const [displayValue, setDisplayValue] = useState("0");
-  const [isVisible, setIsVisible] = useState(false);
-  const counterRef = useRef<HTMLDivElement>(null);
-  const intervalRef = useRef<NodeJS.Timeout | null>(null);
 
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting && !isVisible) {
-            setIsVisible(true);
-            startCountingAnimation();
-          }
-        });
-      },
-      { threshold: 0.5 }
-    );
-
-    if (counterRef.current) {
-      observer.observe(counterRef.current);
-    }
-
-    return () => observer.disconnect();
-  }, []);
-
-  const startCountingAnimation = () => {
-    if (intervalRef.current) return;
-
-    const targetValue = parseInt(value.replace(/[^\d]/g, ''));
-    const duration = 2000;
-    const steps = 50;
-    const increment = targetValue / steps;
-    let current = 0;
-
-    intervalRef.current = setInterval(() => {
-      current += increment;
-      if (current >= targetValue) {
-        setDisplayValue(value);
-        if (intervalRef.current) {
-          clearInterval(intervalRef.current);
-          intervalRef.current = null;
-        }
-      } else {
-        const currentInt = Math.floor(current);
-        if (value.includes('$') && value.includes('M')) {
-          setDisplayValue(`$${currentInt}M`);
-        } else if (value.includes('+')) {
-          setDisplayValue(`${currentInt.toLocaleString()}+`);
-        } else if (value.includes('Year')) {
-          setDisplayValue(`${currentInt} ${currentInt === 1 ? 'Year' : 'Years'}`);
-        } else {
-          setDisplayValue(currentInt.toString());
-        }
-      }
-    }, duration / steps);
-  };
-
-  return (
-    <div ref={counterRef} className="bg-white p-3 md:p-4 rounded-lg shadow transform transition-transform duration-300 hover:scale-105">
-      <div className="text-xl md:text-2xl font-bold text-navy-900 transition-all duration-300">
-        {displayValue}
-      </div>
-      <div className="text-xs md:text-sm text-gray-600">{label}</div>
-    </div>
-  );
-}
 
 export function AgentCard({ agent }: AgentCardProps) {
   return (
@@ -278,15 +212,15 @@ export function AgentCard({ agent }: AgentCardProps) {
               <h3 className="text-xl text-navy-700 mb-4 font-semibold">{agent.title}</h3>
               <ExpandableText text={agent.description} maxLines={3} />
               <div className="grid md:grid-cols-3 gap-4 mb-6">
-                <AnimatedCounter 
+                <SimpleCounter 
                   value={agent.stats.volume} 
                   label={getStatsLabel(agent, 'volume')} 
                 />
-                <AnimatedCounter 
+                <SimpleCounter 
                   value={agent.stats.transactions} 
                   label={getStatsLabel(agent, 'transactions')} 
                 />
-                <AnimatedCounter 
+                <SimpleCounter 
                   value={agent.stats.experience} 
                   label={getStatsLabel(agent, 'experience')} 
                 />
