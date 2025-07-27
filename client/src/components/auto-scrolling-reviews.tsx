@@ -32,21 +32,25 @@ const clientReviews = [
 
 export function AutoScrollingReviews() {
   const [currentReview, setCurrentReview] = useState(0);
-  const [isAutoScrolling, setIsAutoScrolling] = useState(true);
 
-  // Simple auto-scroll
+  // Auto-scroll every 5 seconds
   useEffect(() => {
-    if (!isAutoScrolling) return;
     const interval = setInterval(() => {
       setCurrentReview((prev) => (prev + 1) % clientReviews.length);
     }, 5000);
     return () => clearInterval(interval);
-  }, [isAutoScrolling]);
+  }, []);
+
+  const nextReview = () => {
+    setCurrentReview((prev) => (prev + 1) % clientReviews.length);
+  };
+
+  const prevReview = () => {
+    setCurrentReview((prev) => (prev - 1 + clientReviews.length) % clientReviews.length);
+  };
 
   const goToReview = (index: number) => {
     setCurrentReview(index);
-    setIsAutoScrolling(false);
-    setTimeout(() => setIsAutoScrolling(true), 8000);
   };
 
   const review = clientReviews[currentReview];
@@ -89,20 +93,37 @@ export function AutoScrollingReviews() {
             </div>
           </div>
 
-          {/* Dots Indicator */}
-          <div className="flex justify-center mt-6 space-x-2">
+          {/* Navigation */}
+          <div className="flex justify-center items-center mt-6 space-x-4">
+            <button
+              onClick={prevReview}
+              className="w-12 h-12 flex items-center justify-center bg-navy-900 text-white rounded-full hover:bg-navy-800 transition-colors touch-manipulation"
+              aria-label="Previous review"
+            >
+              <ChevronLeft className="w-6 h-6" />
+            </button>
+            
+            <span className="text-sm text-gray-600 font-medium px-4">
+              {currentReview + 1} / {clientReviews.length}
+            </span>
+            
+            <button
+              onClick={nextReview}
+              className="w-12 h-12 flex items-center justify-center bg-navy-900 text-white rounded-full hover:bg-navy-800 transition-colors touch-manipulation"
+              aria-label="Next review"
+            >
+              <ChevronRight className="w-6 h-6" />
+            </button>
+          </div>
+
+          {/* Dot Navigation */}
+          <div className="flex justify-center mt-4 space-x-2">
             {clientReviews.map((_, index) => (
               <button
                 key={index}
-                onClick={() => {
-                  setCurrentReview(index);
-                  setIsAutoScrolling(false);
-                  setTimeout(() => setIsAutoScrolling(true), 10000);
-                }}
-                className={`w-3 h-3 md:w-3 md:h-3 rounded-full transition-all duration-300 touch-manipulation ${
-                  index === currentReview
-                    ? 'bg-gold-500 scale-110'
-                    : 'bg-gray-300 hover:bg-gray-400'
+                onClick={() => goToReview(index)}
+                className={`w-3 h-3 rounded-full transition-colors touch-manipulation ${
+                  index === currentReview ? 'bg-gold-500' : 'bg-gray-300 hover:bg-gray-400'
                 }`}
                 aria-label={`Go to review ${index + 1}`}
               />
