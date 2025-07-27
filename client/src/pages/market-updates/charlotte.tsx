@@ -2,6 +2,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { ArrowLeft, TrendingUp, Home, Clock } from "lucide-react";
 import rankingLogo from "@assets/real_estate_agent_rankings_white (1)_1753544056768.png";
+import { StandardFooter } from "@/components/standard-footer";
 
 export default function CharlotteMarketUpdate() {
   return (
@@ -130,89 +131,7 @@ export default function CharlotteMarketUpdate() {
       </section>
 
       {/* Footer */}
-      <footer className="bg-gray-900 text-white py-12">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid md:grid-cols-3 gap-8">
-            <div>
-              <h3 className="text-2xl font-bold mb-4">Top Real Estate Agents in Charlotte, NC</h3>
-              <p className="text-gray-300 mb-4">
-                Connect with Charlotte's most trusted agents. Local experts. Proven results.
-              </p>
-              <div className="flex space-x-4">
-                <a href="/privacy-policy" className="text-gray-300 hover:text-white transition-colors">Privacy Policy</a>
-                <a href="/sitemap.xml" className="text-gray-300 hover:text-white transition-colors">Sitemap</a>
-                <a href="/about" className="text-gray-300 hover:text-white transition-colors">About Us</a>
-              </div>
-            </div>
-            
-            <div>
-              <h4 className="text-lg font-semibold mb-4">Our Location</h4>
-              <div className="bg-white rounded-lg overflow-hidden shadow-lg">
-                <iframe
-                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3259.3332940378505!2d-80.88452282589124!3d35.22307235500879!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x88569f8fb6c6abc1%3A0xa3e85081798c89bc!2sStone%20Realty%20Group!5e0!3m2!1sen!2sus!4v1753540016254!5m2!1sen!2sus"
-                  width="100%"
-                  height="150"
-                  style={{ border: 0 }}
-                  allowFullScreen
-                  loading="lazy"
-                  referrerPolicy="no-referrer-when-downgrade"
-                  title="Stone Realty Group Location - Charlotte, NC"
-                  className="w-full"
-                ></iframe>
-              </div>
-              <div className="mt-2 text-center">
-                <a 
-                  href="https://www.google.com/maps/place/Stone+Realty+Group/@35.22307235500879,-80.88452282589124,17z"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-sm text-gray-400 hover:text-gold-400 transition-colors"
-                >
-                  View larger map
-                </a>
-              </div>
-            </div>
-
-            <div>
-              <h4 className="text-lg font-semibold mb-4">Verified Reviews</h4>
-              <a 
-                href="https://www.google.com/maps/place/Stone+Realty+Group/@35.22307235500879,-80.88452282589124,17z"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center space-x-3 text-gray-300 hover:text-gold-400 transition-colors duration-300 group"
-              >
-                <div className="flex items-center space-x-2">
-                  <div className="flex text-gold-400">
-                    {[...Array(5)].map((_, i) => (
-                      <svg key={i} className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
-                        <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
-                      </svg>
-                    ))}
-                  </div>
-                  <div className="text-left">
-                    <div className="font-semibold text-white group-hover:text-gold-400 transition-colors">570+ Google Reviews</div>
-                    <div className="text-sm text-gray-400">Stone Realty Group</div>
-                  </div>
-                </div>
-                <svg className="w-4 h-4 text-gray-400 group-hover:text-gold-400 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-                </svg>
-              </a>
-              <p className="text-xs text-gray-400 mt-2">Click to view all reviews on Google</p>
-              <div className="mt-7 flex justify-start">
-                <img 
-                  src={rankingLogo}
-                  alt="Real Estate Agent Rankings"
-                  className="h-11 w-auto max-w-[80%] opacity-70 hover:opacity-100 transition-opacity"
-                />
-              </div>
-            </div>
-          </div>
-          
-          <div className="border-t border-gray-700 mt-8 pt-8 text-center text-gray-300">
-            <p>&copy; 2025 Best Real Estate Agents Charlotte. All rights reserved.</p>
-          </div>
-        </div>
-      </footer>
+      <StandardFooter />
     </>
   );
 }

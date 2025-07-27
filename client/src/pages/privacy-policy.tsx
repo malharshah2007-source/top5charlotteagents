@@ -1,6 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { ArrowLeft } from "lucide-react";
+import { StandardFooter } from "@/components/standard-footer";
 import rankingLogo from "@assets/real_estate_agent_rankings_white (1)_1753544056768.png";
 
 export default function PrivacyPolicy() {
@@ -139,22 +140,7 @@ export default function PrivacyPolicy() {
         </div>
       </section>
       {/* Footer */}
-      <footer className="bg-gray-900 text-white py-12">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center">
-            <h3 className="text-2xl font-bold mb-4">Best Real Estate Agents Charlotte</h3>
-            
-            <div className="mb-4 flex justify-center">
-              <img 
-                src={rankingLogo}
-                alt="Real Estate Agent Rankings"
-                className="h-11 w-auto max-w-[400px] opacity-70 hover:opacity-100 transition-opacity"
-              />
-            </div>
-            <p className="text-gray-300">© 2025 Best Real Estate Agents Charlotte. All rights reserved.</p>
-          </div>
-        </div>
-      </footer>
+      <StandardFooter />
     </>
   );
 }

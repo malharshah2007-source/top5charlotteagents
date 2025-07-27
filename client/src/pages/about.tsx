@@ -2,6 +2,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { ArrowLeft } from "lucide-react";
 import rankingLogo from "@assets/real_estate_agent_rankings_white (1)_1753544056768.png";
+import { StandardFooter } from "@/components/standard-footer";
 
 export default function About() {
   return (
@@ -198,79 +199,7 @@ export default function About() {
         </div>
       </section>
       {/* Footer */}
-      <footer className="bg-gray-900 text-white py-12">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center">
-            <h3 className="text-2xl font-bold mb-4">Top Real Estate Agents in Charlotte, NC</h3>
-            <p className="text-gray-300 mb-4">
-              Connect with Charlotte's most trusted agents. Local experts. Proven results.
-            </p>
-            <div className="mb-4 flex justify-center items-center space-x-6 flex-wrap gap-y-4">
-              <a 
-                href="https://mattstoneteam.com/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="opacity-70 hover:opacity-100 transition-opacity"
-                aria-label="Visit Stone Realty Group official website"
-              >
-                <img 
-                  src={rankingLogo}
-                  alt="Real Estate Agent Rankings"
-                  className="h-11 w-auto max-w-[400px]"
-                />
-              </a>
-              <a 
-                href="https://www.fastexpert.com/real-estate-company/stonearealtyagroup-charlotte-nc-66700/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="opacity-70 hover:opacity-100 transition-opacity"
-                aria-label="View Stone Realty Group profile on FastExpert"
-              >
-                <svg 
-                  width="120" 
-                  height="44" 
-                  viewBox="0 0 120 44" 
-                  fill="none" 
-                  xmlns="http://www.w3.org/2000/svg"
-                  className="h-11 w-auto"
-                >
-                  <rect x="0" y="0" width="120" height="44" rx="6" fill="#1a365d"/>
-                  <text x="60" y="16" textAnchor="middle" className="fill-white text-xs font-semibold">FastExpert</text>
-                  <text x="60" y="30" textAnchor="middle" className="fill-gray-300 text-xs">Verified</text>
-                  <circle cx="20" cy="22" r="8" fill="#10b981"/>
-                  <path d="M16 22l2 2 4-4" stroke="white" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round"/>
-                </svg>
-              </a>
-              <a 
-                href="https://realestate.usnews.com/agents/profile/matt-stone-3919413"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="opacity-70 hover:opacity-100 transition-opacity"
-                aria-label="View Matt Stone profile on US News & World Report"
-              >
-                <svg 
-                  width="140" 
-                  height="44" 
-                  viewBox="0 0 140 44" 
-                  fill="none" 
-                  xmlns="http://www.w3.org/2000/svg"
-                  className="h-11 w-auto"
-                >
-                  <rect x="0" y="0" width="140" height="44" rx="6" fill="#c41e3a"/>
-                  <text x="70" y="14" textAnchor="middle" className="fill-white text-xs font-bold">US News</text>
-                  <text x="70" y="26" textAnchor="middle" className="fill-white text-xs font-medium">& World Report</text>
-                  <text x="70" y="36" textAnchor="middle" className="fill-red-200 text-xs">Featured</text>
-                  <circle cx="20" cy="22" r="8" fill="#ffffff"/>
-                  <text x="20" y="26" textAnchor="middle" className="fill-red-600 text-xs font-bold">US</text>
-                </svg>
-              </a>
-            </div>
-            <p className="text-gray-300">
-              &copy; 2025 Best Real Estate Agents Charlotte. All rights reserved.
-            </p>
-          </div>
-        </div>
-      </footer>
+      <StandardFooter />
     </>
   );
 }

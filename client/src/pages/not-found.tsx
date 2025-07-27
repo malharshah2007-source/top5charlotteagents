@@ -1,5 +1,6 @@
 import { Card, CardContent } from "@/components/ui/card";
 import { AlertCircle } from "lucide-react";
+import { StandardFooter } from "@/components/standard-footer";
 
 export default function NotFound() {
   return (
@@ -16,6 +17,7 @@ export default function NotFound() {
           </p>
         </CardContent>
       </Card>
+      <StandardFooter />
     </div>
   );
 }
