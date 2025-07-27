@@ -44,7 +44,7 @@ export function SimpleTestimonials() {
   const prev = () => setCurrent((prev) => (prev - 1 + reviews.length) % reviews.length);
 
   return (
-    <section className="py-6 md:py-8 bg-gray-50">
+    <section className="py-2 md:py-4 bg-gray-50">
       <div className="max-w-4xl mx-auto px-4">
         <div className="text-center mb-8">
           <h2 className="text-2xl md:text-3xl font-bold text-navy-900 mb-4">
