@@ -10,25 +10,28 @@ export function SimpleCounter({ value, label }: SimpleCounterProps) {
   const [hasAnimated, setHasAnimated] = useState(false);
   const elementRef = useRef<HTMLDivElement>(null);
 
-  // Check if value should be animated (only for pure numbers)
-  const shouldAnimate = /^\d+$/.test(value);
-  const targetNumber = shouldAnimate ? parseInt(value) : 0;
-
+  // Check if this is a pure number that should be animated
+  const isNumericOnly = /^\d+$/.test(value);
+  
   useEffect(() => {
-    // Always show the correct value immediately
-    if (!shouldAnimate) {
+    // For price ranges, single prices, or any non-numeric values, show immediately
+    if (!isNumericOnly) {
       setDisplayValue(value);
       return;
     }
 
+    // For numeric values, set up animation on scroll
     const element = elementRef.current;
-    if (!element) return;
+    if (!element) {
+      setDisplayValue(value);
+      return;
+    }
 
     const observer = new IntersectionObserver(
       (entries) => {
-        if (entries[0].isIntersecting && !hasAnimated && shouldAnimate) {
+        if (entries[0].isIntersecting && !hasAnimated) {
           setHasAnimated(true);
-          animateCount();
+          animateNumber();
         }
       },
       { threshold: 0.3 }
@@ -36,29 +39,33 @@ export function SimpleCounter({ value, label }: SimpleCounterProps) {
 
     observer.observe(element);
     return () => observer.disconnect();
-  }, [hasAnimated, shouldAnimate, value]);
+  }, [value, hasAnimated, isNumericOnly]);
 
-  const animateCount = () => {
+  const animateNumber = () => {
+    const targetNum = parseInt(value);
+    const duration = 1500; // 1.5 seconds
+    const steps = 30;
+    const increment = targetNum / steps;
     let current = 0;
-    const increment = Math.ceil(targetNumber / 30);
-    
+    let step = 0;
+
     const timer = setInterval(() => {
-      current += increment;
-      if (current >= targetNumber) {
-        setDisplayValue(targetNumber.toString());
+      step++;
+      current = Math.min(Math.round(increment * step), targetNum);
+      setDisplayValue(current.toString());
+      
+      if (current >= targetNum) {
         clearInterval(timer);
-      } else {
-        setDisplayValue(current.toString());
       }
-    }, 50);
+    }, duration / steps);
   };
 
   return (
     <div ref={elementRef} className="bg-white p-4 rounded-lg shadow">
-      <div className="text-lg md:text-xl lg:text-2xl font-bold text-navy-900 text-center">
+      <div className="text-base sm:text-lg md:text-xl font-bold text-navy-900 text-center break-words">
         {displayValue}
       </div>
-      <div className="text-sm md:text-sm text-gray-600 text-center mt-1">{label}</div>
+      <div className="text-xs sm:text-sm text-gray-600 text-center mt-1">{label}</div>
     </div>
   );
 }
