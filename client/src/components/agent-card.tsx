@@ -137,132 +137,67 @@ function ExpandableText({ text, maxLines = 3 }: { text: string; maxLines?: numbe
   );
 }
 
-// Animated counter component with scroll-triggered count-up animation
+// Simple animated counter that works on all devices
 function AnimatedCounter({ value, label }: { value: string; label: string }) {
-  const [displayValue, setDisplayValue] = useState(value); // Start with final value for mobile
-  const [hasAnimated, setHasAnimated] = useState(false);
+  const [displayValue, setDisplayValue] = useState("0");
+  const [isVisible, setIsVisible] = useState(false);
   const counterRef = useRef<HTMLDivElement>(null);
-  const [shouldAnimate, setShouldAnimate] = useState(false);
+  const intervalRef = useRef<NodeJS.Timeout | null>(null);
 
-  // Extract numeric value from the string (handles formats like "$150M", "250+", "15 Years")
-  const extractNumber = (str: string): number => {
-    const matches = str.match(/[\d,]+/);
-    if (!matches) return 0;
-    return parseInt(matches[0].replace(/,/g, ''), 10);
-  };
-
-  // Format the number back to match the original format
-  const formatNumber = (num: number, originalValue: string): string => {
-    if (originalValue.includes('$') && originalValue.includes('M')) {
-      return `$${num}M`;
-    }
-    if (originalValue.includes('$') && originalValue.includes('K')) {
-      return `$${num}K`;
-    }
-    if (originalValue.includes('+')) {
-      return `${num.toLocaleString()}+`;
-    }
-    if (originalValue.includes('Years') || originalValue.includes('Year')) {
-      return num === 1 ? `${num} Year` : `${num} Years`;
-    }
-    return num.toLocaleString();
-  };
-
-  // Check if element is in viewport - mobile debugging version
   useEffect(() => {
-    const checkIfVisible = () => {
-      if (counterRef.current && !shouldAnimate) {
-        const rect = counterRef.current.getBoundingClientRect();
-        const windowHeight = window.innerHeight;
-        const isVisible = rect.top >= 0 && rect.top <= windowHeight * 0.75;
-        
-        // Debug logging for mobile
-        if (typeof window !== 'undefined' && window.innerWidth < 768) {
-          console.log('Mobile counter check:', {
-            top: rect.top,
-            windowHeight,
-            threshold: windowHeight * 0.75,
-            isVisible,
-            value
-          });
-        }
-        
-        if (isVisible) {
-          setShouldAnimate(true);
-        }
-      }
-    };
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting && !isVisible) {
+            setIsVisible(true);
+            startCountingAnimation();
+          }
+        });
+      },
+      { threshold: 0.5 }
+    );
 
-    // Check immediately and multiple times
-    checkIfVisible();
-    setTimeout(checkIfVisible, 100);
-    setTimeout(checkIfVisible, 500);
-    
-    // Simple scroll handler without throttling for mobile
-    const handleScroll = () => {
-      if (!shouldAnimate) {
-        checkIfVisible();
-      }
-    };
+    if (counterRef.current) {
+      observer.observe(counterRef.current);
+    }
 
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    window.addEventListener('touchmove', handleScroll, { passive: true });
-    window.addEventListener('resize', handleScroll, { passive: true });
-    
-    return () => {
-      window.removeEventListener('scroll', handleScroll);
-      window.removeEventListener('touchmove', handleScroll);
-      window.removeEventListener('resize', handleScroll);
-    };
-  }, [shouldAnimate, value]);
+    return () => observer.disconnect();
+  }, []);
 
-  // Animate when shouldAnimate becomes true
-  useEffect(() => {
-    if (!shouldAnimate || hasAnimated) return;
-    
-    console.log('Starting animation for:', value);
-    setHasAnimated(true);
-    setDisplayValue("0"); // Reset to 0 before animation
-    
-    const targetNumber = extractNumber(value);
-    const duration = 1500;
-    const startTime = Date.now();
-    
-    const animate = () => {
-      const elapsed = Date.now() - startTime;
-      const progress = Math.min(elapsed / duration, 1);
-      
-      const easeOutQuart = 1 - Math.pow(1 - progress, 4);
-      const currentNumber = Math.floor(targetNumber * easeOutQuart);
-      
-      if (progress < 1) {
-        setDisplayValue(formatNumber(currentNumber, value));
-        requestAnimationFrame(animate);
-      } else {
+  const startCountingAnimation = () => {
+    if (intervalRef.current) return;
+
+    const targetValue = parseInt(value.replace(/[^\d]/g, ''));
+    const duration = 2000;
+    const steps = 50;
+    const increment = targetValue / steps;
+    let current = 0;
+
+    intervalRef.current = setInterval(() => {
+      current += increment;
+      if (current >= targetValue) {
         setDisplayValue(value);
-        console.log('Animation completed for:', value);
+        if (intervalRef.current) {
+          clearInterval(intervalRef.current);
+          intervalRef.current = null;
+        }
+      } else {
+        const currentInt = Math.floor(current);
+        if (value.includes('$') && value.includes('M')) {
+          setDisplayValue(`$${currentInt}M`);
+        } else if (value.includes('+')) {
+          setDisplayValue(`${currentInt.toLocaleString()}+`);
+        } else if (value.includes('Year')) {
+          setDisplayValue(`${currentInt} ${currentInt === 1 ? 'Year' : 'Years'}`);
+        } else {
+          setDisplayValue(currentInt.toString());
+        }
       }
-    };
-    
-    setTimeout(() => {
-      requestAnimationFrame(animate);
-    }, 100);
-  }, [shouldAnimate, hasAnimated, value]);
-
-  // Emergency fallback - trigger animation after 3 seconds if nothing else worked
-  useEffect(() => {
-    const fallbackTimer = setTimeout(() => {
-      if (!hasAnimated && typeof window !== 'undefined' && window.innerWidth < 768) {
-        console.log('Fallback animation triggered for mobile:', value);
-        setShouldAnimate(true);
-      }
-    }, 3000);
-
-    return () => clearTimeout(fallbackTimer);
-  }, [hasAnimated, value]);
+    }, duration / steps);
+  };
 
   return (
-    <div ref={counterRef} className="bg-white p-3 md:p-4 rounded-lg shadow transform transition-transform duration-300 hover:scale-105 touch-manipulation">
+    <div ref={counterRef} className="bg-white p-3 md:p-4 rounded-lg shadow transform transition-transform duration-300 hover:scale-105">
       <div className="text-xl md:text-2xl font-bold text-navy-900 transition-all duration-300">
         {displayValue}
       </div>

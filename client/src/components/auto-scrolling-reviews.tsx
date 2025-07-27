@@ -33,78 +33,20 @@ const clientReviews = [
 export function AutoScrollingReviews() {
   const [currentReview, setCurrentReview] = useState(0);
   const [isAutoScrolling, setIsAutoScrolling] = useState(true);
-  const [touchStart, setTouchStart] = useState<number | null>(null);
-  const [touchEnd, setTouchEnd] = useState<number | null>(null);
-  const [isTransitioning, setIsTransitioning] = useState(false);
 
-  // Auto-scroll functionality
+  // Simple auto-scroll
   useEffect(() => {
     if (!isAutoScrolling) return;
-
     const interval = setInterval(() => {
       setCurrentReview((prev) => (prev + 1) % clientReviews.length);
-    }, 5000); // Change every 5 seconds
-
+    }, 5000);
     return () => clearInterval(interval);
   }, [isAutoScrolling]);
 
-  const goToNext = () => {
-    if (typeof window !== 'undefined' && window.innerWidth < 768) {
-      console.log('Mobile: goToNext called, transitioning:', isTransitioning);
-    }
-    if (isTransitioning) return;
-    setIsTransitioning(true);
+  const goToReview = (index: number) => {
+    setCurrentReview(index);
     setIsAutoScrolling(false);
-    setCurrentReview((prev) => (prev + 1) % clientReviews.length);
-    setTimeout(() => {
-      setIsTransitioning(false);
-      setIsAutoScrolling(true);
-    }, 500);
-  };
-
-  const goToPrevious = () => {
-    if (isTransitioning) return;
-    setIsTransitioning(true);
-    setIsAutoScrolling(false);
-    setCurrentReview((prev) => (prev - 1 + clientReviews.length) % clientReviews.length);
-    setTimeout(() => {
-      setIsTransitioning(false);
-      setIsAutoScrolling(true);
-    }, 500);
-  };
-
-  // Handle touch gestures for mobile swiping with better mobile support
-  const handleTouchStart = (e: React.TouchEvent) => {
-    setTouchStart(e.targetTouches[0].clientX);
-    setTouchEnd(null);
-  };
-
-  const handleTouchMove = (e: React.TouchEvent) => {
-    if (touchStart === null) return;
-    setTouchEnd(e.targetTouches[0].clientX);
-  };
-
-  const handleTouchEnd = () => {
-    if (touchStart === null || touchEnd === null || isTransitioning) return;
-    
-    const distance = touchStart - touchEnd;
-    const minSwipeDistance = 30;
-    
-    console.log('Mobile swipe:', { touchStart, touchEnd, distance, minSwipeDistance });
-    
-    if (Math.abs(distance) > minSwipeDistance) {
-      if (distance > 0) {
-        console.log('Swiping to next');
-        goToNext();
-      } else {
-        console.log('Swiping to previous');
-        goToPrevious();
-      }
-    }
-    
-    // Reset touch positions
-    setTouchStart(null);
-    setTouchEnd(null);
+    setTimeout(() => setIsAutoScrolling(true), 8000);
   };
 
   const review = clientReviews[currentReview];
@@ -120,30 +62,8 @@ export function AutoScrollingReviews() {
         </div>
 
         <div className="relative">
-          {/* Navigation Arrows - Desktop Only */}
-          <button
-            onClick={goToPrevious}
-            className="hidden md:block absolute left-0 top-1/2 -translate-y-1/2 -translate-x-4 z-10 p-2 rounded-full bg-white shadow-lg hover:shadow-xl transition-all duration-300 text-navy-900 hover:text-gold-600 opacity-60 hover:opacity-100"
-            aria-label="Previous review"
-          >
-            <ChevronLeft className="w-6 h-6" />
-          </button>
-          
-          <button
-            onClick={goToNext}
-            className="hidden md:block absolute right-0 top-1/2 -translate-y-1/2 translate-x-4 z-10 p-2 rounded-full bg-white shadow-lg hover:shadow-xl transition-all duration-300 text-navy-900 hover:text-gold-600 opacity-60 hover:opacity-100"
-            aria-label="Next review"
-          >
-            <ChevronRight className="w-6 h-6" />
-          </button>
-
-          {/* Review Card - Mobile friendly spacing with swipe support */}
-          <div 
-            className="bg-white rounded-xl shadow-lg p-4 md:p-8 mx-2 md:mx-8 transition-all duration-500 hover:shadow-xl touch-pan-y select-none"
-            onTouchStart={handleTouchStart}
-            onTouchMove={handleTouchMove}
-            onTouchEnd={handleTouchEnd}
-          >
+          {/* Review Card */}
+          <div className="bg-white rounded-xl shadow-lg p-4 md:p-8 mx-2 md:mx-8 transition-all duration-500 hover:shadow-xl">
             {/* Star Rating */}
             <div className="flex justify-center mb-6">
               <div className="flex text-gold-500">
@@ -167,69 +87,6 @@ export function AutoScrollingReviews() {
                 Client of {review.agent}
               </div>
             </div>
-          </div>
-
-          {/* Mobile Navigation Arrows - Below content with better visibility */}
-          <div className="flex md:hidden justify-center items-center mt-6 space-x-8">
-            <button
-              type="button"
-              onTouchStart={(e) => {
-                console.log('Mobile: Previous button touched');
-                e.currentTarget.style.transform = 'scale(0.95)';
-              }}
-              onTouchEnd={(e) => {
-                console.log('Mobile: Previous button touch ended');
-                e.currentTarget.style.transform = 'scale(1)';
-                e.preventDefault();
-                goToPrevious();
-              }}
-              onClick={(e) => {
-                console.log('Mobile: Previous button clicked');
-                e.preventDefault();
-                goToPrevious();
-              }}
-              disabled={isTransitioning}
-              className="flex items-center justify-center w-16 h-16 rounded-full bg-navy-900 text-white shadow-lg disabled:opacity-50 touch-manipulation select-none transition-all duration-150"
-              aria-label="Previous review"
-              style={{ 
-                WebkitTapHighlightColor: 'transparent',
-                WebkitUserSelect: 'none',
-                userSelect: 'none',
-                WebkitTouchCallout: 'none'
-              }}
-            >
-              <ChevronLeft className="w-8 h-8" />
-            </button>
-            
-            <div className="text-sm text-gray-600 font-medium min-w-[3rem] text-center">
-              {currentReview + 1} / {clientReviews.length}
-            </div>
-            
-            <button
-              type="button"
-              onTouchStart={(e) => e.currentTarget.style.transform = 'scale(0.95)'}
-              onTouchEnd={(e) => {
-                e.currentTarget.style.transform = 'scale(1)';
-                goToNext();
-              }}
-              onClick={goToNext}
-              disabled={isTransitioning}
-              className="flex items-center justify-center w-16 h-16 rounded-full bg-navy-900 text-white shadow-lg disabled:opacity-50 touch-manipulation select-none transition-all duration-150"
-              aria-label="Next review"
-              style={{ 
-                WebkitTapHighlightColor: 'transparent',
-                WebkitUserSelect: 'none',
-                userSelect: 'none',
-                WebkitTouchCallout: 'none'
-              }}
-            >
-              <ChevronRight className="w-8 h-8" />
-            </button>
-          </div>
-
-          {/* Mobile Swipe Indicator */}
-          <div className="md:hidden text-center mt-3">
-            <p className="text-xs text-gray-500">← Swipe or tap buttons to navigate →</p>
           </div>
 
           {/* Dots Indicator */}
