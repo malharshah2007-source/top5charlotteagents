@@ -6,8 +6,8 @@ interface SimpleCounterProps {
 }
 
 export function SimpleCounter({ value, label }: SimpleCounterProps) {
-  const [count, setCount] = useState(0);
-  const [isAnimating, setIsAnimating] = useState(false);
+  const [displayValue, setDisplayValue] = useState(value);
+  const [hasAnimated, setHasAnimated] = useState(false);
   const elementRef = useRef<HTMLDivElement>(null);
 
   // Check if value should be animated (only for pure numbers)
@@ -15,13 +15,19 @@ export function SimpleCounter({ value, label }: SimpleCounterProps) {
   const targetNumber = shouldAnimate ? parseInt(value) : 0;
 
   useEffect(() => {
+    // Always show the correct value immediately
+    if (!shouldAnimate) {
+      setDisplayValue(value);
+      return;
+    }
+
     const element = elementRef.current;
     if (!element) return;
 
     const observer = new IntersectionObserver(
       (entries) => {
-        if (entries[0].isIntersecting && !isAnimating && shouldAnimate) {
-          setIsAnimating(true);
+        if (entries[0].isIntersecting && !hasAnimated && shouldAnimate) {
+          setHasAnimated(true);
           animateCount();
         }
       },
@@ -30,7 +36,7 @@ export function SimpleCounter({ value, label }: SimpleCounterProps) {
 
     observer.observe(element);
     return () => observer.disconnect();
-  }, [isAnimating, shouldAnimate]);
+  }, [hasAnimated, shouldAnimate, value]);
 
   const animateCount = () => {
     let current = 0;
@@ -39,33 +45,18 @@ export function SimpleCounter({ value, label }: SimpleCounterProps) {
     const timer = setInterval(() => {
       current += increment;
       if (current >= targetNumber) {
-        setCount(targetNumber);
+        setDisplayValue(targetNumber.toString());
         clearInterval(timer);
       } else {
-        setCount(current);
+        setDisplayValue(current.toString());
       }
     }, 50);
-  };
-
-  const getDisplayValue = () => {
-    // For price ranges like "$195K-$1.5M" or single prices like "$560K", show as-is
-    if (value.includes('$')) {
-      return value;
-    }
-    
-    // For pure numbers, show animated count if animating, otherwise the original value
-    if (shouldAnimate) {
-      return count.toString();
-    }
-    
-    // For everything else, show as-is
-    return value;
   };
 
   return (
     <div ref={elementRef} className="bg-white p-4 rounded-lg shadow">
       <div className="text-lg md:text-xl lg:text-2xl font-bold text-navy-900 text-center">
-        {getDisplayValue()}
+        {displayValue}
       </div>
       <div className="text-sm md:text-sm text-gray-600 text-center mt-1">{label}</div>
     </div>
