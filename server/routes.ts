@@ -6,26 +6,23 @@ import { sendContactFormEmail } from "./sendgrid";
 import { z } from "zod";
 import path from "path";
 import fs from "fs";
+import { generateSitemapXML } from "./sitemap-generator";
 
 export async function registerRoutes(app: Express): Promise<Server> {
-  // Serve sitemap.xml directly (with no-cache initially to clear CDN)
+  // Serve sitemap.xml dynamically with current lastmod dates
   app.get("/sitemap.xml", (req, res) => {
     try {
-      const sitemapPath = path.join(process.cwd(), "client", "public", "sitemap.xml");
+      const sitemapXML = generateSitemapXML();
       
-      if (fs.existsSync(sitemapPath)) {
-        res.set({
-          'Content-Type': 'application/xml',
-          'Cache-Control': 'no-cache, no-store, must-revalidate', // Force fresh load
-          'Pragma': 'no-cache',
-          'Expires': '0'
-        });
-        res.sendFile(sitemapPath);
-      } else {
-        res.status(404).send('Sitemap not found');
-      }
+      res.set({
+        'Content-Type': 'application/xml',
+        'Cache-Control': 'public, max-age=3600', // Cache for 1 hour
+        'Pragma': 'cache',
+      });
+      
+      res.send(sitemapXML);
     } catch (error) {
-      console.error('Error serving sitemap:', error);
+      console.error('Error generating sitemap:', error);
       res.status(500).send('Internal server error');
     }
   });
