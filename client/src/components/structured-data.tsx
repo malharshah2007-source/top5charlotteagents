@@ -13,7 +13,7 @@ export function StructuredData({ agents }: StructuredDataProps) {
       "@type": "RealEstateAgent",
       "name": "Stone Realty Group - Top 5 Charlotte Agents",
       "description": "Top 5 best real estate agents in Charlotte NC specializing in luxury homes, first-time buyers, investments, and relocations. Serving Myers Park, Ballantyne, South End, and all Charlotte neighborhoods.",
-      "url": "https://top5charlotteagents.com",
+      "url": "https://www.top5charlotteagents.com",
       "sameAs": [
         "https://www.fastexpert.com/real-estate-company/stonearealtyagroup-charlotte-nc-66700/",
         "https://realestate.usnews.com/agents/profile/matt-stone-3919413",
@@ -156,7 +156,7 @@ export function StructuredData({ agents }: StructuredDataProps) {
         "latitude": 35.2271,
         "longitude": -80.8431
       },
-      "url": "https://top5charlotteagents.com",
+      "url": "https://www.top5charlotteagents.com",
       "telephone": "+17045551234",
       "openingHoursSpecification": [
         {
