@@ -21,6 +21,7 @@ const trackEvent = (action: string, category?: string, label?: string) => {
 import { FAQSection } from "@/components/faq-section";
 import { NeighborhoodGuide } from "@/components/neighborhood-guide";
 import { MarketInsights } from "@/components/market-insights";
+import { AutoScrollingReviews } from "@/components/auto-scrolling-reviews";
 
 import { FooterAccessibility } from "@/components/footer-accessibility";
 import charlotteHomeImage from "@assets/Dilworth Charlotte Home_1753521333641.jpg";
@@ -519,12 +520,15 @@ export default function Home() {
 
         </div>
       </section>
+      {/* Auto-Scrolling Client Reviews Section */}
+      <AutoScrollingReviews />
+      
       {/* Contact Section */}
       <section id="contact" className="py-16 bg-navy-900 text-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
             <h2 className="text-3xl md:text-4xl font-bold mb-6">Ready to Work with Charlotte's Best?</h2>
-            
+            <p className="text-xl text-gray-300 mb-6">Get in Touch</p>
           </div>
           
           <div className="max-w-4xl mx-auto">
