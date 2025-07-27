@@ -3,7 +3,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Phone, Mail, Star, ChevronDown, ChevronUp, ExternalLink } from "lucide-react";
 import type { Agent } from "@shared/schema";
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 
 // Static review component - no DOM measurements
 function ExpandableReview({ text, author }: { text: string; author: string }) {
@@ -137,11 +137,82 @@ function ExpandableText({ text, maxLines = 3 }: { text: string; maxLines?: numbe
   );
 }
 
-// Static counter component - completely removes all animations and observers
+// Animated counter component with scroll-triggered count-up animation
 function AnimatedCounter({ value, label }: { value: string; label: string }) {
+  const [displayValue, setDisplayValue] = useState("0");
+  const [hasAnimated, setHasAnimated] = useState(false);
+  const counterRef = useRef<HTMLDivElement>(null);
+
+  // Extract numeric value from the string (handles formats like "$150M", "250+", "15 Years")
+  const extractNumber = (str: string): number => {
+    const matches = str.match(/[\d,]+/);
+    if (!matches) return 0;
+    return parseInt(matches[0].replace(/,/g, ''), 10);
+  };
+
+  // Format the number back to match the original format
+  const formatNumber = (num: number, originalValue: string): string => {
+    if (originalValue.includes('$') && originalValue.includes('M')) {
+      return `$${num}M`;
+    }
+    if (originalValue.includes('$') && originalValue.includes('K')) {
+      return `$${num}K`;
+    }
+    if (originalValue.includes('+')) {
+      return `${num.toLocaleString()}+`;
+    }
+    if (originalValue.includes('Years') || originalValue.includes('Year')) {
+      return num === 1 ? `${num} Year` : `${num} Years`;
+    }
+    return num.toLocaleString();
+  };
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting && !hasAnimated) {
+          setHasAnimated(true);
+          const targetNumber = extractNumber(value);
+          const duration = 2000; // 2 seconds
+          const steps = 60; // 60 steps for smooth animation
+          const increment = targetNumber / steps;
+          let current = 0;
+
+          const timer = setInterval(() => {
+            current += increment;
+            if (current >= targetNumber) {
+              setDisplayValue(value); // Use original formatting
+              clearInterval(timer);
+            } else {
+              setDisplayValue(formatNumber(Math.floor(current), value));
+            }
+          }, duration / steps);
+
+          return () => clearInterval(timer);
+        }
+      },
+      {
+        threshold: 0.5, // Trigger when 50% of the element is visible
+        rootMargin: '0px 0px -100px 0px' // Start animation slightly before coming into view
+      }
+    );
+
+    if (counterRef.current) {
+      observer.observe(counterRef.current);
+    }
+
+    return () => {
+      if (counterRef.current) {
+        observer.unobserve(counterRef.current);
+      }
+    };
+  }, [value, hasAnimated]);
+
   return (
-    <div className="bg-white p-4 rounded-lg shadow">
-      <div className="text-2xl font-bold text-navy-900">{value}</div>
+    <div ref={counterRef} className="bg-white p-4 rounded-lg shadow transform transition-transform duration-300 hover:scale-105">
+      <div className="text-2xl font-bold text-navy-900 transition-all duration-300">
+        {displayValue}
+      </div>
       <div className="text-sm text-gray-600">{label}</div>
     </div>
   );
