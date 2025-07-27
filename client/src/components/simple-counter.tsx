@@ -10,8 +10,9 @@ export function SimpleCounter({ value, label }: SimpleCounterProps) {
   const [isAnimating, setIsAnimating] = useState(false);
   const elementRef = useRef<HTMLDivElement>(null);
 
-  // Extract number from value (like "$150M" -> 150)
-  const targetNumber = parseInt(value.replace(/[^\d]/g, '')) || 0;
+  // Check if value should be animated (only for pure numbers)
+  const shouldAnimate = /^\d+$/.test(value);
+  const targetNumber = shouldAnimate ? parseInt(value) : 0;
 
   useEffect(() => {
     const element = elementRef.current;
@@ -19,7 +20,7 @@ export function SimpleCounter({ value, label }: SimpleCounterProps) {
 
     const observer = new IntersectionObserver(
       (entries) => {
-        if (entries[0].isIntersecting && !isAnimating) {
+        if (entries[0].isIntersecting && !isAnimating && shouldAnimate) {
           setIsAnimating(true);
           animateCount();
         }
@@ -29,7 +30,7 @@ export function SimpleCounter({ value, label }: SimpleCounterProps) {
 
     observer.observe(element);
     return () => observer.disconnect();
-  }, [isAnimating]);
+  }, [isAnimating, shouldAnimate]);
 
   const animateCount = () => {
     let current = 0;
@@ -46,17 +47,25 @@ export function SimpleCounter({ value, label }: SimpleCounterProps) {
     }, 50);
   };
 
-  const formatValue = (num: number) => {
-    if (value.includes('$') && value.includes('M')) return `$${num}M`;
-    if (value.includes('+')) return `${num.toLocaleString()}+`;
-    if (value.includes('Year')) return `${num} ${num === 1 ? 'Year' : 'Years'}`;
-    return num.toString();
+  const getDisplayValue = () => {
+    // For price ranges like "$195K-$1.5M" or single prices like "$560K", show as-is
+    if (value.includes('$')) {
+      return value;
+    }
+    
+    // For pure numbers, show animated count if animating, otherwise the original value
+    if (shouldAnimate) {
+      return count.toString();
+    }
+    
+    // For everything else, show as-is
+    return value;
   };
 
   return (
     <div ref={elementRef} className="bg-white p-3 md:p-4 rounded-lg shadow">
       <div className="text-xl md:text-2xl font-bold text-navy-900">
-        {formatValue(count)}
+        {getDisplayValue()}
       </div>
       <div className="text-xs md:text-sm text-gray-600">{label}</div>
     </div>
