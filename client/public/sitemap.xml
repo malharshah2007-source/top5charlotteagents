@@ -9,46 +9,23 @@
     <priority>1.0</priority>
   </url>
   
-  <!-- Main Navigation Pages -->
+  <!-- About Page -->
+  <url>
+    <loc>https://www.top5charlotteagents.com/about</loc>
+    <lastmod>2025-01-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  
+  <!-- White Papers -->
   <url>
     <loc>https://www.top5charlotteagents.com/white-papers</loc>
     <lastmod>2025-01-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
-  <!-- Key Agent Pages -->
-  <url>
-    <loc>https://www.top5charlotteagents.com/agents/josh-stone</loc>
-    <lastmod>2025-01-27</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://www.top5charlotteagents.com/agents/mackenzie-siek</loc>
-    <lastmod>2025-01-27</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://www.top5charlotteagents.com/agents/hasty-millen</loc>
-    <lastmod>2025-01-27</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://www.top5charlotteagents.com/agents/matthew-coles</loc>
-    <lastmod>2025-01-27</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://www.top5charlotteagents.com/agents/michelle-kleven</loc>
-    <lastmod>2025-01-27</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
   
-  <!-- FAQ and Information Pages -->
+  <!-- FAQ Page -->
   <url>
     <loc>https://www.top5charlotteagents.com/faq</loc>
     <lastmod>2025-01-27</lastmod>
@@ -56,63 +33,91 @@
     <priority>0.8</priority>
   </url>
   
+  <!-- Agent Profile Pages -->
   <url>
-    <loc>https://www.top5charlotteagents.com/about</loc>
+    <loc>https://www.top5charlotteagents.com/agents/josh-stone</loc>
     <lastmod>2025-01-27</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.9</priority>
   </url>
   
   <url>
-    <loc>https://www.top5charlotteagents.com/privacy-policy</loc>
+    <loc>https://www.top5charlotteagents.com/agents/mackenzie-siek</loc>
     <lastmod>2025-01-27</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
   </url>
   
-
+  <url>
+    <loc>https://www.top5charlotteagents.com/agents/hasty-millen</loc>
+    <lastmod>2025-01-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  
+  <url>
+    <loc>https://www.top5charlotteagents.com/agents/matthew-coles</loc>
+    <lastmod>2025-01-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  
+  <url>
+    <loc>https://www.top5charlotteagents.com/agents/michelle-kleven</loc>
+    <lastmod>2025-01-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
   
   <!-- Market Analysis Pages -->
   <url>
     <loc>https://www.top5charlotteagents.com/market-updates/charlotte</loc>
     <lastmod>2025-01-27</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
+    <priority>0.7</priority>
   </url>
   
   <url>
     <loc>https://www.top5charlotteagents.com/market-updates/fort-mill</loc>
     <lastmod>2025-01-27</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
+    <priority>0.7</priority>
   </url>
   
   <url>
     <loc>https://www.top5charlotteagents.com/market-updates/mooresville</loc>
     <lastmod>2025-01-27</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
+    <priority>0.7</priority>
   </url>
   
   <url>
     <loc>https://www.top5charlotteagents.com/market-updates/uptown-charlotte</loc>
     <lastmod>2025-01-27</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
+    <priority>0.7</priority>
   </url>
   
   <url>
     <loc>https://www.top5charlotteagents.com/market-updates/belmont</loc>
     <lastmod>2025-01-27</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
+    <priority>0.7</priority>
   </url>
   
   <url>
     <loc>https://www.top5charlotteagents.com/market-updates/davidson</loc>
     <lastmod>2025-01-27</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
+    <priority>0.7</priority>
+  </url>
+  
+  <!-- Privacy Policy -->
+  <url>
+    <loc>https://www.top5charlotteagents.com/privacy-policy</loc>
+    <lastmod>2025-01-27</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
   </url>
   
 </urlset>
