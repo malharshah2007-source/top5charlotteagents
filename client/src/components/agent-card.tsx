@@ -139,20 +139,10 @@ function ExpandableText({ text, maxLines = 3 }: { text: string; maxLines?: numbe
 
 // Animated counter component with scroll-triggered count-up animation
 function AnimatedCounter({ value, label }: { value: string; label: string }) {
-  const [displayValue, setDisplayValue] = useState("0");
+  const [displayValue, setDisplayValue] = useState(value); // Start with final value for mobile
   const [hasAnimated, setHasAnimated] = useState(false);
-  const [isMobile, setIsMobile] = useState(false);
   const counterRef = useRef<HTMLDivElement>(null);
-
-  // Detect mobile device
-  useEffect(() => {
-    const checkMobile = () => {
-      setIsMobile(window.innerWidth < 768 || /Mobi|Android/i.test(navigator.userAgent));
-    };
-    checkMobile();
-    window.addEventListener('resize', checkMobile);
-    return () => window.removeEventListener('resize', checkMobile);
-  }, []);
+  const [shouldAnimate, setShouldAnimate] = useState(false);
 
   // Extract numeric value from the string (handles formats like "$150M", "250+", "15 Years")
   const extractNumber = (str: string): number => {
@@ -178,68 +168,75 @@ function AnimatedCounter({ value, label }: { value: string; label: string }) {
     return num.toLocaleString();
   };
 
+  // Check if element is in viewport using simple, reliable method
   useEffect(() => {
-    if (hasAnimated) return;
-
-    const startAnimation = () => {
-      if (hasAnimated) return;
-      setHasAnimated(true);
-      const targetNumber = extractNumber(value);
-      const duration = 2000;
-      const steps = 60;
-      const increment = targetNumber / steps;
-      let current = 0;
-
-      const timer = setInterval(() => {
-        current += increment;
-        if (current >= targetNumber) {
-          setDisplayValue(value);
-          clearInterval(timer);
-        } else {
-          setDisplayValue(formatNumber(Math.floor(current), value));
-        }
-      }, duration / steps);
-    };
-
-    // Simplified approach: Use requestAnimationFrame to check visibility
-    let animationFrame: number;
-    
-    const checkVisibility = () => {
-      if (counterRef.current && !hasAnimated) {
+    const checkIfVisible = () => {
+      if (counterRef.current && !shouldAnimate) {
         const rect = counterRef.current.getBoundingClientRect();
-        const windowHeight = window.innerHeight;
-        const isVisible = rect.top < windowHeight * 0.9 && rect.bottom > windowHeight * 0.1;
+        const isVisible = rect.top >= 0 && rect.top <= window.innerHeight * 0.75;
         
         if (isVisible) {
-          startAnimation();
-        } else {
-          animationFrame = requestAnimationFrame(checkVisibility);
+          setShouldAnimate(true);
         }
       }
     };
 
-    // Start checking visibility after a short delay
-    const timer = setTimeout(() => {
-      checkVisibility();
-    }, 500);
-
-    // Also check on scroll for immediate response
+    // Check immediately
+    checkIfVisible();
+    
+    // Check on scroll with throttling
+    let ticking = false;
     const handleScroll = () => {
-      if (!hasAnimated) {
-        checkVisibility();
+      if (!ticking && !shouldAnimate) {
+        requestAnimationFrame(() => {
+          checkIfVisible();
+          ticking = false;
+        });
+        ticking = true;
       }
     };
 
     window.addEventListener('scroll', handleScroll, { passive: true });
+    window.addEventListener('touchmove', handleScroll, { passive: true });
     
     return () => {
-      clearTimeout(timer);
-      if (animationFrame) {
-        cancelAnimationFrame(animationFrame);
-      }
       window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('touchmove', handleScroll);
     };
-  }, [value, hasAnimated]);
+  }, [shouldAnimate]);
+
+  // Animate when shouldAnimate becomes true
+  useEffect(() => {
+    if (!shouldAnimate || hasAnimated) return;
+    
+    setHasAnimated(true);
+    setDisplayValue("0"); // Reset to 0 before animation
+    
+    const targetNumber = extractNumber(value);
+    const duration = 1500; // Shorter duration for mobile
+    const startTime = Date.now();
+    
+    const animate = () => {
+      const elapsed = Date.now() - startTime;
+      const progress = Math.min(elapsed / duration, 1);
+      
+      // Use easing function for smoother animation
+      const easeOutQuart = 1 - Math.pow(1 - progress, 4);
+      const currentNumber = Math.floor(targetNumber * easeOutQuart);
+      
+      if (progress < 1) {
+        setDisplayValue(formatNumber(currentNumber, value));
+        requestAnimationFrame(animate);
+      } else {
+        setDisplayValue(value); // Ensure final value is exact
+      }
+    };
+    
+    // Small delay to ensure smooth start
+    setTimeout(() => {
+      requestAnimationFrame(animate);
+    }, 100);
+  }, [shouldAnimate, hasAnimated, value]);
 
   return (
     <div ref={counterRef} className="bg-white p-3 md:p-4 rounded-lg shadow transform transition-transform duration-300 hover:scale-105 touch-manipulation">
