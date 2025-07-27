@@ -8,7 +8,7 @@ import NotFound from "@/pages/not-found";
 import Home from "@/pages/home";
 import WhitePapers from "@/pages/white-papers";
 import PrivacyPolicy from "@/pages/privacy-policy";
-import Sitemap from "@/pages/sitemap";
+
 import About from "@/pages/about";
 import CharlotteMarketUpdate from "@/pages/market-updates/charlotte";
 import FortMillMarketUpdate from "@/pages/market-updates/fort-mill";
@@ -24,7 +24,7 @@ function Router() {
       <Route path="/" component={Home} />
       <Route path="/white-papers" component={WhitePapers} />
       <Route path="/privacy-policy" component={PrivacyPolicy} />
-      <Route path="/sitemap" component={Sitemap} />
+
       <Route path="/about" component={About} />
       <Route path="/market-updates/charlotte" component={CharlotteMarketUpdate} />
       <Route path="/market-updates/fort-mill" component={FortMillMarketUpdate} />

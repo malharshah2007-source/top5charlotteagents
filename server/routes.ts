@@ -4,8 +4,30 @@ import { storage } from "./storage";
 import { insertContactSubmissionSchema } from "@shared/schema";
 import { sendContactFormEmail } from "./sendgrid";
 import { z } from "zod";
+import path from "path";
+import fs from "fs";
 
 export async function registerRoutes(app: Express): Promise<Server> {
+  // Serve sitemap.xml directly
+  app.get("/sitemap.xml", (req, res) => {
+    try {
+      const sitemapPath = path.join(process.cwd(), "client", "public", "sitemap.xml");
+      
+      if (fs.existsSync(sitemapPath)) {
+        res.set({
+          'Content-Type': 'application/xml',
+          'Cache-Control': 'public, max-age=3600' // Cache for 1 hour
+        });
+        res.sendFile(sitemapPath);
+      } else {
+        res.status(404).send('Sitemap not found');
+      }
+    } catch (error) {
+      console.error('Error serving sitemap:', error);
+      res.status(500).send('Internal server error');
+    }
+  });
+
   // Contact form submission endpoint
   app.post("/api/contact", async (req, res) => {
     try {
