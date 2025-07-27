@@ -188,19 +188,5 @@
     outline-offset: 2px !important;
   }
 
-  /* Skip link for screen readers */
-  .skip-link {
-    position: absolute;
-    top: -40px;
-    left: 6px;
-    background: hsl(222, 84%, 22%);
-    color: white;
-    padding: 8px;
-    text-decoration: none;
-    z-index: 100;
-  }
 
-  .skip-link:focus {
-    top: 6px;
-  }
 }

@@ -41,8 +41,8 @@ function App() {
   return (
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
-        {/* Skip link for accessibility */}
-        <a href="#main-content" className="skip-link">
+        {/* Skip link for accessibility - hidden by default, visible on focus */}
+        <a href="#main-content" className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:bg-navy-900 focus:text-white focus:px-4 focus:py-2 focus:rounded focus:no-underline">
           Skip to main content
         </a>
         
