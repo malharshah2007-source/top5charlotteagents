@@ -36,19 +36,25 @@ export async function sendContactFormEmail(data: {
   phone?: string | null;
   goals?: string | null;
 }): Promise<boolean> {
+  const website = 'top5charlotteagents.com';
+  
   const emailText = `
-New contact form submission:
+New contact form submission from ${website}:
 
 Name: ${data.name}
 Email: ${data.email}
 Phone: ${data.phone || 'Not provided'}
 Goals: ${data.goals || 'Not provided'}
+Website: ${website}
 
 Submitted at: ${new Date().toLocaleString()}
   `;
 
   const emailHtml = `
 <h2>New Contact Form Submission</h2>
+<div style="background-color: #f8f9fa; padding: 15px; border-radius: 8px; margin-bottom: 20px;">
+  <p style="margin: 0; font-size: 16px; color: #1a365d;"><strong>Website:</strong> <span style="background-color: #ffd700; padding: 4px 8px; border-radius: 4px; font-weight: bold;">${website}</span></p>
+</div>
 <p><strong>Name:</strong> ${data.name}</p>
 <p><strong>Email:</strong> ${data.email}</p>
 <p><strong>Phone:</strong> ${data.phone || 'Not provided'}</p>
@@ -59,7 +65,7 @@ Submitted at: ${new Date().toLocaleString()}
   return await sendEmail({
     to: 'Hello@mattstoneteam.com',
     from: 'hello@mattstoneteam.com', // Using verified SendGrid sender
-    subject: `New Contact Form Submission from ${data.name}`,
+    subject: `New Contact Form Submission from ${data.name} - ${website}`,
     text: emailText,
     html: emailHtml,
   });
