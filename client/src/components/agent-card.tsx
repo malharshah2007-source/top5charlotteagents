@@ -141,7 +141,18 @@ function ExpandableText({ text, maxLines = 3 }: { text: string; maxLines?: numbe
 function AnimatedCounter({ value, label }: { value: string; label: string }) {
   const [displayValue, setDisplayValue] = useState("0");
   const [hasAnimated, setHasAnimated] = useState(false);
+  const [isMobile, setIsMobile] = useState(false);
   const counterRef = useRef<HTMLDivElement>(null);
+
+  // Detect mobile device
+  useEffect(() => {
+    const checkMobile = () => {
+      setIsMobile(window.innerWidth < 768 || /Mobi|Android/i.test(navigator.userAgent));
+    };
+    checkMobile();
+    window.addEventListener('resize', checkMobile);
+    return () => window.removeEventListener('resize', checkMobile);
+  }, []);
 
   // Extract numeric value from the string (handles formats like "$150M", "250+", "15 Years")
   const extractNumber = (str: string): number => {
@@ -168,45 +179,86 @@ function AnimatedCounter({ value, label }: { value: string; label: string }) {
   };
 
   useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting && !hasAnimated) {
-          setHasAnimated(true);
-          const targetNumber = extractNumber(value);
-          const duration = 2000; // 2 seconds
-          const steps = 60; // 60 steps for smooth animation
-          const increment = targetNumber / steps;
-          let current = 0;
+    if (hasAnimated) return;
 
-          const timer = setInterval(() => {
-            current += increment;
-            if (current >= targetNumber) {
-              setDisplayValue(value); // Use original formatting
-              clearInterval(timer);
-            } else {
-              setDisplayValue(formatNumber(Math.floor(current), value));
-            }
-          }, duration / steps);
+    const startAnimation = () => {
+      if (hasAnimated) return;
+      setHasAnimated(true);
+      const targetNumber = extractNumber(value);
+      const duration = 2000;
+      const steps = 60;
+      const increment = targetNumber / steps;
+      let current = 0;
 
-          return () => clearInterval(timer);
+      const timer = setInterval(() => {
+        current += increment;
+        if (current >= targetNumber) {
+          setDisplayValue(value);
+          clearInterval(timer);
+        } else {
+          setDisplayValue(formatNumber(Math.floor(current), value));
         }
-      },
-      {
-        threshold: 0.3, // Lower threshold for mobile - trigger when 30% is visible
-        rootMargin: '0px 0px -50px 0px' // Reduced margin for better mobile visibility
-      }
-    );
-
-    if (counterRef.current) {
-      observer.observe(counterRef.current);
-    }
-
-    return () => {
-      if (counterRef.current) {
-        observer.unobserve(counterRef.current);
-      }
+      }, duration / steps);
     };
-  }, [value, hasAnimated]);
+
+    if (isMobile) {
+      // For mobile: use a simple timeout to trigger animation
+      const timer = setTimeout(() => {
+        if (counterRef.current) {
+          const rect = counterRef.current.getBoundingClientRect();
+          const isVisible = rect.top < window.innerHeight && rect.bottom > 0;
+          if (isVisible) {
+            startAnimation();
+          }
+        }
+      }, 1000); // Small delay to ensure element is rendered
+
+      // Also listen to scroll events for mobile
+      const handleScroll = () => {
+        if (counterRef.current && !hasAnimated) {
+          const rect = counterRef.current.getBoundingClientRect();
+          const isVisible = rect.top < window.innerHeight * 0.8 && rect.bottom > 0;
+          if (isVisible) {
+            startAnimation();
+          }
+        }
+      };
+
+      window.addEventListener('scroll', handleScroll, { passive: true });
+      return () => {
+        clearTimeout(timer);
+        window.removeEventListener('scroll', handleScroll);
+      };
+    } else {
+      // For desktop: use IntersectionObserver
+      if (typeof IntersectionObserver === 'undefined') {
+        startAnimation();
+        return;
+      }
+
+      const observer = new IntersectionObserver(
+        ([entry]) => {
+          if (entry.isIntersecting && !hasAnimated) {
+            startAnimation();
+          }
+        },
+        {
+          threshold: 0.2,
+          rootMargin: '0px 0px -50px 0px'
+        }
+      );
+
+      if (counterRef.current) {
+        observer.observe(counterRef.current);
+      }
+
+      return () => {
+        if (counterRef.current) {
+          observer.unobserve(counterRef.current);
+        }
+      };
+    }
+  }, [value, hasAnimated, isMobile]);
 
   return (
     <div ref={counterRef} className="bg-white p-3 md:p-4 rounded-lg shadow transform transition-transform duration-300 hover:scale-105 touch-manipulation">

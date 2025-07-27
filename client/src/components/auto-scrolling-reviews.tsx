@@ -38,9 +38,11 @@ export function AutoScrollingReviews() {
 
   // Auto-scroll functionality
   useEffect(() => {
+    console.log('Auto-scroll effect triggered:', isAutoScrolling); // Debug log
     if (!isAutoScrolling) return;
 
     const interval = setInterval(() => {
+      console.log('Auto-scrolling to next review'); // Debug log
       setCurrentReview((prev) => (prev + 1) % clientReviews.length);
     }, 5000); // Change every 5 seconds
 
@@ -48,6 +50,7 @@ export function AutoScrollingReviews() {
   }, [isAutoScrolling]);
 
   const goToNext = () => {
+    console.log('Manual next button clicked'); // Debug log
     setIsAutoScrolling(false);
     setCurrentReview((prev) => (prev + 1) % clientReviews.length);
     // Resume auto-scrolling after 10 seconds of inactivity
@@ -55,6 +58,7 @@ export function AutoScrollingReviews() {
   };
 
   const goToPrevious = () => {
+    console.log('Manual previous button clicked'); // Debug log
     setIsAutoScrolling(false);
     setCurrentReview((prev) => (prev - 1 + clientReviews.length) % clientReviews.length);
     // Resume auto-scrolling after 10 seconds of inactivity
@@ -77,12 +81,18 @@ export function AutoScrollingReviews() {
     const isLeftSwipe = distance > 50;
     const isRightSwipe = distance < -50;
 
+    console.log('Touch end:', { touchStart, touchEnd, distance, isLeftSwipe, isRightSwipe }); // Debug log
+
     if (isLeftSwipe) {
       goToNext();
     }
     if (isRightSwipe) {
       goToPrevious();
     }
+    
+    // Reset touch positions
+    setTouchStart(0);
+    setTouchEnd(0);
   };
 
   const review = clientReviews[currentReview];
@@ -151,24 +161,28 @@ export function AutoScrollingReviews() {
           <div className="flex md:hidden justify-center mt-6 space-x-6">
             <button
               onClick={goToPrevious}
-              className="p-4 rounded-full bg-navy-900 text-white shadow-lg hover:shadow-xl transition-all duration-300 hover:bg-navy-800 active:scale-95"
+              onTouchEnd={goToPrevious}
+              className="p-4 rounded-full bg-navy-900 text-white shadow-lg hover:shadow-xl transition-all duration-300 hover:bg-navy-800 active:scale-95 touch-manipulation"
               aria-label="Previous review"
+              style={{ WebkitTapHighlightColor: 'transparent' }}
             >
               <ChevronLeft className="w-6 h-6" />
             </button>
             
             <button
               onClick={goToNext}
-              className="p-4 rounded-full bg-navy-900 text-white shadow-lg hover:shadow-xl transition-all duration-300 hover:bg-navy-800 active:scale-95"
+              onTouchEnd={goToNext}
+              className="p-4 rounded-full bg-navy-900 text-white shadow-lg hover:shadow-xl transition-all duration-300 hover:bg-navy-800 active:scale-95 touch-manipulation"
               aria-label="Next review"
+              style={{ WebkitTapHighlightColor: 'transparent' }}
             >
               <ChevronRight className="w-6 h-6" />
             </button>
           </div>
 
           {/* Mobile Swipe Indicator */}
-          <div className="md:hidden text-center mt-4">
-            <p className="text-xs text-gray-500">Swipe left or right to navigate reviews</p>
+          <div className="md:hidden text-center mt-3">
+            <p className="text-xs text-gray-500">← Swipe or tap buttons to navigate →</p>
           </div>
 
           {/* Dots Indicator */}
