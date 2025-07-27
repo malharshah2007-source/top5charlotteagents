@@ -140,7 +140,7 @@ export default function MooresvilleMarketUpdate() {
               </p>
               <div className="flex space-x-4">
                 <a href="/privacy-policy" className="text-gray-300 hover:text-white transition-colors">Privacy Policy</a>
-                <a href="/sitemap" className="text-gray-300 hover:text-white transition-colors">Sitemap</a>
+                <a href="/sitemap.xml" className="text-gray-300 hover:text-white transition-colors">Sitemap</a>
                 <a href="/about" className="text-gray-300 hover:text-white transition-colors">About Us</a>
               </div>
             </div>

@@ -643,7 +643,7 @@ export default function Home() {
             <div className="flex flex-wrap justify-center items-center space-x-6 mb-6">
               <a href="/privacy-policy" className="text-gray-300 hover:text-white transition-colors">Privacy Policy</a>
               <span className="text-gray-600">|</span>
-              <a href="/sitemap" className="text-gray-300 hover:text-white transition-colors">Sitemap</a>
+              <a href="/sitemap.xml" className="text-gray-300 hover:text-white transition-colors">Sitemap</a>
               <span className="text-gray-600">|</span>
               <a href="/about" className="text-gray-300 hover:text-white transition-colors">About Us</a>
               <span className="text-gray-600">|</span>
