@@ -88,12 +88,13 @@ export function AutoScrollingReviews() {
   const review = clientReviews[currentReview];
 
   return (
-    <section id="testimonials" className="pt-2 pb-12 bg-gray-50">
+    <section id="testimonials" className="py-8 md:py-12 bg-gray-50">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-8">
-          <h2 className="text-3xl md:text-4xl font-bold text-navy-900 mb-4">
+        <div className="text-center mb-6 md:mb-8">
+          <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold text-navy-900 mb-4">
             Client Reviews
           </h2>
+          <p className="text-gray-600 text-sm md:text-base">What our clients say about working with Charlotte's top agents</p>
         </div>
 
         <div className="relative">
@@ -146,23 +147,28 @@ export function AutoScrollingReviews() {
             </div>
           </div>
 
-          {/* Mobile Navigation Arrows - Below content */}
-          <div className="flex md:hidden justify-center mt-4 space-x-4">
+          {/* Mobile Navigation Arrows - Below content with better visibility */}
+          <div className="flex md:hidden justify-center mt-6 space-x-6">
             <button
               onClick={goToPrevious}
-              className="p-3 rounded-full bg-white shadow-lg hover:shadow-xl transition-all duration-300 text-navy-900 hover:text-gold-600 border border-gray-200"
+              className="p-4 rounded-full bg-navy-900 text-white shadow-lg hover:shadow-xl transition-all duration-300 hover:bg-navy-800 active:scale-95"
               aria-label="Previous review"
             >
-              <ChevronLeft className="w-5 h-5" />
+              <ChevronLeft className="w-6 h-6" />
             </button>
             
             <button
               onClick={goToNext}
-              className="p-3 rounded-full bg-white shadow-lg hover:shadow-xl transition-all duration-300 text-navy-900 hover:text-gold-600 border border-gray-200"
+              className="p-4 rounded-full bg-navy-900 text-white shadow-lg hover:shadow-xl transition-all duration-300 hover:bg-navy-800 active:scale-95"
               aria-label="Next review"
             >
-              <ChevronRight className="w-5 h-5" />
+              <ChevronRight className="w-6 h-6" />
             </button>
+          </div>
+
+          {/* Mobile Swipe Indicator */}
+          <div className="md:hidden text-center mt-4">
+            <p className="text-xs text-gray-500">Swipe left or right to navigate reviews</p>
           </div>
 
           {/* Dots Indicator */}

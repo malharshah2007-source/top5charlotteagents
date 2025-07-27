@@ -192,8 +192,8 @@ function AnimatedCounter({ value, label }: { value: string; label: string }) {
         }
       },
       {
-        threshold: 0.5, // Trigger when 50% of the element is visible
-        rootMargin: '0px 0px -100px 0px' // Start animation slightly before coming into view
+        threshold: 0.3, // Lower threshold for mobile - trigger when 30% is visible
+        rootMargin: '0px 0px -50px 0px' // Reduced margin for better mobile visibility
       }
     );
 
@@ -209,11 +209,11 @@ function AnimatedCounter({ value, label }: { value: string; label: string }) {
   }, [value, hasAnimated]);
 
   return (
-    <div ref={counterRef} className="bg-white p-4 rounded-lg shadow transform transition-transform duration-300 hover:scale-105">
-      <div className="text-2xl font-bold text-navy-900 transition-all duration-300">
+    <div ref={counterRef} className="bg-white p-3 md:p-4 rounded-lg shadow transform transition-transform duration-300 hover:scale-105 touch-manipulation">
+      <div className="text-xl md:text-2xl font-bold text-navy-900 transition-all duration-300">
         {displayValue}
       </div>
-      <div className="text-sm text-gray-600">{label}</div>
+      <div className="text-xs md:text-sm text-gray-600">{label}</div>
     </div>
   );
 }
