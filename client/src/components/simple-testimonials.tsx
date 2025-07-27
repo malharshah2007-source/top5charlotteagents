@@ -16,6 +16,16 @@ const reviews = [
     text: "Mackenzie Siek went above and beyond to help us relocate to Charlotte. Her local expertise and personal attention made all the difference in our home buying experience.",
     author: "Jennifer Martinez",
     agent: "Mackenzie Siek"
+  },
+  {
+    text: "Matthew Coles made our move to Mooresville stress-free. His deep knowledge of the Lake Norman area and attention to detail throughout the process was exceptional. We found the perfect home!",
+    author: "Robert & Lisa Thompson",
+    agent: "Matthew Coles"
+  },
+  {
+    text: "Michelle Kleven's expertise in Charlotte's luxury market is unmatched. She understood exactly what we were looking for and delivered beyond our expectations. Professional and results-driven!",
+    author: "Amanda Rodriguez",
+    agent: "Michelle Kleven"
   }
 ];
 
