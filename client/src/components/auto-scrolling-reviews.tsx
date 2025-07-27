@@ -33,6 +33,8 @@ const clientReviews = [
 export function AutoScrollingReviews() {
   const [currentReview, setCurrentReview] = useState(0);
   const [isAutoScrolling, setIsAutoScrolling] = useState(true);
+  const [touchStart, setTouchStart] = useState(0);
+  const [touchEnd, setTouchEnd] = useState(0);
 
   // Auto-scroll functionality
   useEffect(() => {
@@ -59,6 +61,30 @@ export function AutoScrollingReviews() {
     setTimeout(() => setIsAutoScrolling(true), 10000);
   };
 
+  // Handle touch gestures for mobile swiping
+  const handleTouchStart = (e: React.TouchEvent) => {
+    setTouchStart(e.targetTouches[0].clientX);
+  };
+
+  const handleTouchMove = (e: React.TouchEvent) => {
+    setTouchEnd(e.targetTouches[0].clientX);
+  };
+
+  const handleTouchEnd = () => {
+    if (!touchStart || !touchEnd) return;
+    
+    const distance = touchStart - touchEnd;
+    const isLeftSwipe = distance > 50;
+    const isRightSwipe = distance < -50;
+
+    if (isLeftSwipe) {
+      goToNext();
+    }
+    if (isRightSwipe) {
+      goToPrevious();
+    }
+  };
+
   const review = clientReviews[currentReview];
 
   return (
@@ -71,10 +97,10 @@ export function AutoScrollingReviews() {
         </div>
 
         <div className="relative">
-          {/* Navigation Arrows */}
+          {/* Navigation Arrows - Desktop Only */}
           <button
             onClick={goToPrevious}
-            className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-4 z-10 p-2 rounded-full bg-white shadow-lg hover:shadow-xl transition-all duration-300 text-navy-900 hover:text-gold-600 opacity-60 hover:opacity-100"
+            className="hidden md:block absolute left-0 top-1/2 -translate-y-1/2 -translate-x-4 z-10 p-2 rounded-full bg-white shadow-lg hover:shadow-xl transition-all duration-300 text-navy-900 hover:text-gold-600 opacity-60 hover:opacity-100"
             aria-label="Previous review"
           >
             <ChevronLeft className="w-6 h-6" />
@@ -82,14 +108,19 @@ export function AutoScrollingReviews() {
           
           <button
             onClick={goToNext}
-            className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-4 z-10 p-2 rounded-full bg-white shadow-lg hover:shadow-xl transition-all duration-300 text-navy-900 hover:text-gold-600 opacity-60 hover:opacity-100"
+            className="hidden md:block absolute right-0 top-1/2 -translate-y-1/2 translate-x-4 z-10 p-2 rounded-full bg-white shadow-lg hover:shadow-xl transition-all duration-300 text-navy-900 hover:text-gold-600 opacity-60 hover:opacity-100"
             aria-label="Next review"
           >
             <ChevronRight className="w-6 h-6" />
           </button>
 
-          {/* Review Card */}
-          <div className="bg-white rounded-xl shadow-lg p-8 mx-8 transition-all duration-500 hover:shadow-xl">
+          {/* Review Card - Mobile friendly spacing with swipe support */}
+          <div 
+            className="bg-white rounded-xl shadow-lg p-4 md:p-8 mx-2 md:mx-8 transition-all duration-500 hover:shadow-xl touch-pan-y select-none"
+            onTouchStart={handleTouchStart}
+            onTouchMove={handleTouchMove}
+            onTouchEnd={handleTouchEnd}
+          >
             {/* Star Rating */}
             <div className="flex justify-center mb-6">
               <div className="flex text-gold-500">
@@ -100,19 +131,38 @@ export function AutoScrollingReviews() {
             </div>
 
             {/* Review Text */}
-            <blockquote className="text-gray-700 text-lg leading-relaxed mb-6 italic text-center">
+            <blockquote className="text-gray-700 text-base md:text-lg leading-relaxed mb-6 italic text-center">
               "{review.text}"
             </blockquote>
 
             {/* Author and Agent */}
             <div className="text-center">
-              <div className="font-semibold text-navy-900 text-lg mb-1">
+              <div className="font-semibold text-navy-900 text-base md:text-lg mb-1">
                 {review.author}
               </div>
               <div className="text-gray-600 text-sm">
                 Client of {review.agent}
               </div>
             </div>
+          </div>
+
+          {/* Mobile Navigation Arrows - Below content */}
+          <div className="flex md:hidden justify-center mt-4 space-x-4">
+            <button
+              onClick={goToPrevious}
+              className="p-3 rounded-full bg-white shadow-lg hover:shadow-xl transition-all duration-300 text-navy-900 hover:text-gold-600 border border-gray-200"
+              aria-label="Previous review"
+            >
+              <ChevronLeft className="w-5 h-5" />
+            </button>
+            
+            <button
+              onClick={goToNext}
+              className="p-3 rounded-full bg-white shadow-lg hover:shadow-xl transition-all duration-300 text-navy-900 hover:text-gold-600 border border-gray-200"
+              aria-label="Next review"
+            >
+              <ChevronRight className="w-5 h-5" />
+            </button>
           </div>
 
           {/* Dots Indicator */}
@@ -125,7 +175,7 @@ export function AutoScrollingReviews() {
                   setIsAutoScrolling(false);
                   setTimeout(() => setIsAutoScrolling(true), 10000);
                 }}
-                className={`w-3 h-3 rounded-full transition-all duration-300 ${
+                className={`w-3 h-3 md:w-3 md:h-3 rounded-full transition-all duration-300 touch-manipulation ${
                   index === currentReview
                     ? 'bg-gold-500 scale-110'
                     : 'bg-gray-300 hover:bg-gray-400'
