@@ -135,11 +135,7 @@ export default function MarketsOverview() {
           <p className="text-xl text-blue-100 mb-8">
             Comprehensive real estate expertise across Charlotte's most desirable communities
           </p>
-          <div className="flex justify-center">
-            <Badge className="bg-gold-500 text-navy-900 px-4 py-2 text-lg">
-              13 Market Specializations
-            </Badge>
-          </div>
+          
         </div>
       </section>
 
