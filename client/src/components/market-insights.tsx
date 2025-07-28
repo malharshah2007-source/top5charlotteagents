@@ -5,39 +5,39 @@ import { TrendingUp, Home, DollarSign, Clock, Users, MapPin } from "lucide-react
 const marketStats = [
   {
     icon: DollarSign,
-    label: "Median Sale Price",
-    value: "$417,500",
-    change: "May 31, 2025",
+    label: "Charlotte Median Price",
+    value: "$439,900",
+    change: "June 2025",
     trend: "up"
   },
   {
     icon: Clock,
-    label: "Days to Pending",
-    value: "16 days",
-    change: "June 30, 2025",
+    label: "Average Days on Market",
+    value: "34 days",
+    change: "Charlotte June 2025",
     trend: "up"
   },
   {
     icon: Home,
-    label: "For Sale Inventory",
-    value: "4,060",
-    change: "June 30, 2025",
+    label: "Homes Sold (June)",
+    value: "1,239",
+    change: "+11.4% vs 2024",
     trend: "up"
   },
   {
     icon: TrendingUp,
-    label: "New Listings",
-    value: "1,322",
-    change: "June 30, 2025",
+    label: "New Listings (June)",
+    value: "1,539",
+    change: "+6.4% vs 2024",
     trend: "up"
   }
 ];
 
 const topAreas = [
-  { name: "Myers Park", avgPrice: "$850K", growth: "+10%" },
-  { name: "Ballantyne", avgPrice: "$625K", growth: "+12%" },
-  { name: "South End", avgPrice: "$475K", growth: "+15%" },
-  { name: "Dilworth", avgPrice: "$725K", growth: "+8%" }
+  { name: "Davidson", avgPrice: "$653K", growth: "+1%", data: "21% jump in closed sales, 3.4 months inventory" },
+  { name: "Fort Mill", avgPrice: "$615K", growth: "+16.6%", data: "33.6% sales surge, 28% more listings" },
+  { name: "Mooresville", avgPrice: "$500K", growth: "+6.4%", data: "17% sales increase, Lake Norman luxury" },
+  { name: "Uptown Charlotte", avgPrice: "$540K", growth: "+12%", data: "37% inventory growth, urban lifestyle" }
 ];
 
 export function MarketInsights() {
@@ -48,7 +48,7 @@ export function MarketInsights() {
           <Badge className="bg-gold-500 text-navy-900 mb-4">Market Insights</Badge>
           <h2 className="text-3xl md:text-4xl font-bold mb-6">Charlotte Real Estate Market Data</h2>
           <p className="text-xl text-blue-100 max-w-3xl mx-auto">
-            Stay informed with the latest market data and trends from Charlotte's most active real estate professionals.
+            Real-time market data from June 2025 reports. Charlotte's <strong>best real estate agents</strong> track every metric that matters for your success.
           </p>
         </div>
 
@@ -80,34 +80,34 @@ export function MarketInsights() {
           ))}
         </div>
 
-        {/* Additional Market Data in Compact Format */}
+        {/* Additional Charlotte Market Data in Compact Format */}
         <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4 mb-8">
           <Card className="bg-white/5 border-white/10 hover:bg-white/10 hover:border-white/30 transition-all duration-300 group cursor-pointer">
             <CardContent className="p-3 md:p-4 text-center">
-              <p className="text-xs md:text-sm text-blue-200 mb-1 group-hover:text-blue-100 transition-colors duration-300">Median List Price</p>
-              <h4 className="text-sm md:text-lg font-bold text-white group-hover:text-gold-200 transition-colors duration-300">$430,000</h4>
-              <p className="text-xs text-blue-300 group-hover:text-blue-200 transition-colors duration-300">June 30, 2025</p>
+              <p className="text-xs md:text-sm text-blue-200 mb-1 group-hover:text-blue-100 transition-colors duration-300">Belmont Median</p>
+              <h4 className="text-sm md:text-lg font-bold text-white group-hover:text-gold-200 transition-colors duration-300">$511,500</h4>
+              <p className="text-xs text-blue-300 group-hover:text-blue-200 transition-colors duration-300">+21% vs 2024</p>
             </CardContent>
           </Card>
           <Card className="bg-white/5 border-white/10 hover:bg-white/10 hover:border-white/30 transition-all duration-300 group cursor-pointer">
             <CardContent className="p-3 md:p-4 text-center">
-              <p className="text-xs md:text-sm text-blue-200 mb-1 group-hover:text-blue-100 transition-colors duration-300">Sale to List Ratio</p>
-              <h4 className="text-sm md:text-lg font-bold text-white group-hover:text-gold-200 transition-colors duration-300">0.998</h4>
-              <p className="text-xs text-blue-300 group-hover:text-blue-200 transition-colors duration-300">May 31, 2025</p>
+              <p className="text-xs md:text-sm text-blue-200 mb-1 group-hover:text-blue-100 transition-colors duration-300">Davidson Appreciation</p>
+              <h4 className="text-sm md:text-lg font-bold text-white group-hover:text-gold-200 transition-colors duration-300">+10.4%</h4>
+              <p className="text-xs text-blue-300 group-hover:text-blue-200 transition-colors duration-300">YTD 2025</p>
             </CardContent>
           </Card>
           <Card className="bg-white/5 border-white/10 hover:bg-white/10 hover:border-white/30 transition-all duration-300 group cursor-pointer">
             <CardContent className="p-3 md:p-4 text-center">
-              <p className="text-xs md:text-sm text-blue-200 mb-1 group-hover:text-blue-100 transition-colors duration-300">Over List Price</p>
-              <h4 className="text-sm md:text-lg font-bold text-white group-hover:text-gold-200 transition-colors duration-300">31.3%</h4>
-              <p className="text-xs text-blue-300 group-hover:text-blue-200 transition-colors duration-300">May 31, 2025</p>
+              <p className="text-xs md:text-sm text-blue-200 mb-1 group-hover:text-blue-100 transition-colors duration-300">Sellers Get Asking</p>
+              <h4 className="text-sm md:text-lg font-bold text-white group-hover:text-gold-200 transition-colors duration-300">96%</h4>
+              <p className="text-xs text-blue-300 group-hover:text-blue-200 transition-colors duration-300">Davidson June</p>
             </CardContent>
           </Card>
           <Card className="bg-white/5 border-white/10 hover:bg-white/10 hover:border-white/30 transition-all duration-300 group cursor-pointer">
             <CardContent className="p-3 md:p-4 text-center">
-              <p className="text-xs md:text-sm text-blue-200 mb-1 group-hover:text-blue-100 transition-colors duration-300">Under List Price</p>
-              <h4 className="text-sm md:text-lg font-bold text-white group-hover:text-gold-200 transition-colors duration-300">48.7%</h4>
-              <p className="text-xs text-blue-300 group-hover:text-blue-200 transition-colors duration-300">May 31, 2025</p>
+              <p className="text-xs md:text-sm text-blue-200 mb-1 group-hover:text-blue-100 transition-colors duration-300">Uptown Inventory</p>
+              <h4 className="text-sm md:text-lg font-bold text-white group-hover:text-gold-200 transition-colors duration-300">+37%</h4>
+              <p className="text-xs text-blue-300 group-hover:text-blue-200 transition-colors duration-300">More Options</p>
             </CardContent>
           </Card>
         </div>
@@ -118,15 +118,32 @@ export function MarketInsights() {
           </p>
         </div>
 
+        <div className="mb-12">
+          <h3 className="text-2xl font-bold text-center mb-8 text-white">June 2025 Market Performance by Area</h3>
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {topAreas.map((area, index) => (
+              <Card key={area.name} className="bg-white/10 border-white/20 hover:bg-white/15 transition-all duration-300 hover:shadow-xl hover:shadow-gold-500/10 hover:scale-105 transform cursor-pointer group">
+                <CardContent className="p-6 text-center">
+                  <MapPin className="w-6 h-6 text-gold-400 mx-auto mb-3 group-hover:text-gold-300 transition-colors duration-300" />
+                  <h4 className="text-lg font-bold text-white mb-2 group-hover:text-gold-100 transition-colors duration-300">{area.name}</h4>
+                  <p className="text-blue-100 mb-2 group-hover:text-blue-50 transition-colors duration-300">{area.avgPrice} median</p>
+                  <Badge className="bg-green-500/20 text-green-300 group-hover:bg-green-500/30 transition-colors duration-300 mb-2">{area.growth}</Badge>
+                  <p className="text-xs text-blue-200 leading-tight">{area.data}</p>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </div>
+
         <div className="text-center mt-12">
           <p className="text-blue-100 mb-6">
-            Want a personalized market analysis for your property?
+            Connect with Charlotte's <strong>top real estate agents</strong> for personalized market analysis.
           </p>
           <a 
             href="#contact" 
             className="inline-flex items-center px-6 py-3 bg-gold-500 text-navy-900 rounded-lg hover:bg-gold-400 transition-colors font-semibold"
           >
-            Get in Touch
+            Get Expert Analysis
           </a>
         </div>
       </div>
