@@ -3,10 +3,17 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { ArrowLeft, MapPin, Users, GraduationCap, ShoppingBag, Car, DollarSign, Shield } from "lucide-react";
 import { StandardFooter } from "@/components/standard-footer";
+import { SEOHead } from "@/components/seo-head";
 
 export default function WaxhawMarket() {
   return (
     <>
+      <SEOHead
+        title="Waxhaw NC Real Estate | Best Agents & Market Analysis 2025"
+        description="Expert Waxhaw real estate guidance from top Charlotte agents. Discover historic downtown charm, Union County schools, and lower property taxes in beautiful Waxhaw, NC."
+        keywords="waxhaw real estate, waxhaw nc homes, union county real estate agents, historic downtown waxhaw, waxhaw schools"
+        canonicalUrl="https://www.top5charlotteagents.com/markets/waxhaw"
+      />
       {/* Header Navigation */}
       <nav className="bg-white shadow-sm border-b">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

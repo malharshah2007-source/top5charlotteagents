@@ -3,10 +3,17 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { ArrowLeft, MapPin, Users, GraduationCap, ShoppingBag, Car, DollarSign, Shield } from "lucide-react";
 import { StandardFooter } from "@/components/standard-footer";
+import { SEOHead } from "@/components/seo-head";
 
 export default function MatthewsMarket() {
   return (
     <>
+      <SEOHead
+        title="Matthews NC Real Estate | Best Agents & Market Analysis 2025"
+        description="Expert Matthews real estate guidance from top Charlotte agents. Discover historic downtown charm, top-rated schools, and family-friendly communities in Matthews, NC."
+        keywords="matthews real estate, matthews nc homes, matthews downtown, charlotte area real estate agents, matthews schools"
+        canonicalUrl="https://www.top5charlotteagents.com/markets/matthews"
+      />
       {/* Header Navigation */}
       <nav className="bg-white shadow-sm border-b">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

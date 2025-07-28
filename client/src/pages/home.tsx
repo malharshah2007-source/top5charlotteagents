@@ -187,10 +187,10 @@ export default function Home() {
   return (
     <>
       <SEOHead
-        title="Top 5 Best Real Estate Agents in Charlotte NC 2025 | Expert Local Realtors"
-        description="Discover Charlotte's top 5 real estate agents in 2025. Expert local realtors Josh Stone, Mackenzie Siek, Hasty Millen, Matthew Coles & Michelle Kleven at Stone Realty Group."
-        keywords="best real estate agents charlotte nc, top realtors charlotte, stone realty group, charlotte real estate, luxury homes charlotte"
-        canonicalUrl="https://www.bestrealestateagentsincharlotte.com"
+        title="Best Real Estate Agents in Charlotte NC – Top 5 Rankings 2025"
+        description="Find the best real estate agents in Charlotte NC. Our top 5 rankings feature expert Charlotte realtors Josh Stone, Mackenzie Siek, Hasty Millen, Matthew Coles & Michelle Kleven with proven sales records and local market expertise."
+        keywords="best real estate agents charlotte nc, top charlotte realtors 2025, charlotte real estate agents, stone realty group, charlotte realtor rankings"
+        canonicalUrl="https://www.top5charlotteagents.com"
       />
       <StructuredData agents={agents} />
       {/* Navigation */}

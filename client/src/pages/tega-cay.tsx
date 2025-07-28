@@ -3,10 +3,17 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { ArrowLeft, MapPin, Users, GraduationCap, Home, Car, DollarSign, TreePine } from "lucide-react";
 import { StandardFooter } from "@/components/standard-footer";
+import { SEOHead } from "@/components/seo-head";
 
 export default function TegaCayMarket() {
   return (
     <>
+      <SEOHead
+        title="Tega Cay SC Real Estate | Best Agents & Market Analysis 2025"
+        description="Expert Tega Cay real estate guidance from top Charlotte agents. Discover Lake Wylie waterfront living, golf course communities, and resort lifestyle in Tega Cay, SC."
+        keywords="tega cay real estate, tega cay sc homes, lake wylie real estate, waterfront homes tega cay, south carolina real estate agents"
+        canonicalUrl="https://www.top5charlotteagents.com/markets/tega-cay"
+      />
       {/* Header Navigation */}
       <nav className="bg-white shadow-sm border-b">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

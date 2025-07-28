@@ -3,10 +3,17 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { ArrowLeft, MapPin, Users, GraduationCap, ShoppingBag, Car, DollarSign, Home } from "lucide-react";
 import { StandardFooter } from "@/components/standard-footer";
+import { SEOHead } from "@/components/seo-head";
 
 export default function IndianTrailMarket() {
   return (
     <>
+      <SEOHead
+        title="Indian Trail NC Real Estate | Best Agents & Market Analysis 2025"
+        description="Expert Indian Trail real estate guidance from top Charlotte agents. Discover new construction homes, Union County schools, and family-friendly communities in growing Indian Trail, NC."
+        keywords="indian trail real estate, indian trail nc homes, union county real estate agents, sun valley commons, new construction indian trail"
+        canonicalUrl="https://www.top5charlotteagents.com/markets/indian-trail"
+      />
       {/* Header Navigation */}
       <nav className="bg-white shadow-sm border-b">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

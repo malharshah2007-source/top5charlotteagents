@@ -3,10 +3,17 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { ArrowLeft, MapPin, Users, GraduationCap, ShoppingBag, Car, Home, TreePine } from "lucide-react";
 import { StandardFooter } from "@/components/standard-footer";
+import { SEOHead } from "@/components/seo-head";
 
 export default function BallantyneMarket() {
   return (
     <>
+      <SEOHead
+        title="Ballantyne Charlotte Real Estate | Best Agents & Market Analysis 2025"
+        description="Expert Ballantyne real estate guidance from top Charlotte agents. Discover luxury homes, master-planned communities, and upscale living in South Charlotte's premier Ballantyne neighborhood."
+        keywords="ballantyne real estate, ballantyne charlotte homes, south charlotte real estate agents, ballantyne village, luxury homes ballantyne"
+        canonicalUrl="https://www.top5charlotteagents.com/markets/ballantyne"
+      />
       {/* Header Navigation */}
       <nav className="bg-white shadow-sm border-b">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

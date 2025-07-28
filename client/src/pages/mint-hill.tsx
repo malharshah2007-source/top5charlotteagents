@@ -3,10 +3,17 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { ArrowLeft, MapPin, Users, GraduationCap, ShoppingBag, Car, DollarSign, Shield } from "lucide-react";
 import { StandardFooter } from "@/components/standard-footer";
+import { SEOHead } from "@/components/seo-head";
 
 export default function MintHillMarket() {
   return (
     <>
+      <SEOHead
+        title="Mint Hill NC Real Estate | Best Agents & Market Analysis 2025"
+        description="Expert Mint Hill real estate guidance from top Charlotte agents. Discover suburban charm, lower property taxes, and family-friendly communities in Mint Hill, NC."
+        keywords="mint hill real estate, mint hill nc homes, mint hill village, charlotte area real estate agents, mecklenburg county homes"
+        canonicalUrl="https://www.top5charlotteagents.com/markets/mint-hill"
+      />
       {/* Header Navigation */}
       <nav className="bg-white shadow-sm border-b">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

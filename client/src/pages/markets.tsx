@@ -3,6 +3,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { StandardFooter } from "@/components/standard-footer";
 import { ArrowRight, MapPin, TrendingUp, Home } from "lucide-react";
+import { SEOHead } from "@/components/seo-head";
 
 export default function MarketsOverview() {
   const marketAreas = [
@@ -101,6 +102,12 @@ export default function MarketsOverview() {
 
   return (
     <>
+      <SEOHead
+        title="Charlotte Real Estate Markets | Best Agents by Neighborhood 2025"
+        description="Discover Charlotte area real estate markets from expert local agents. Comprehensive market analysis for Matthews, Ballantyne, Huntersville, Waxhaw, Indian Trail, Mint Hill, and more."
+        keywords="charlotte real estate markets, charlotte neighborhoods, charlotte area homes, best charlotte realtors by area, matthews ballantyne huntersville"
+        canonicalUrl="https://www.top5charlotteagents.com/markets"
+      />
       {/* Header Navigation */}
       <nav className="bg-white shadow-sm border-b">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

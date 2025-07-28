@@ -3,10 +3,17 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { ArrowLeft, MapPin, Users, GraduationCap, ShoppingBag, Car, DollarSign, Shield } from "lucide-react";
 import { StandardFooter } from "@/components/standard-footer";
+import { SEOHead } from "@/components/seo-head";
 
 export default function HuntersvilleMarket() {
   return (
     <>
+      <SEOHead
+        title="Huntersville NC Real Estate | Best Agents & Market Analysis 2025"
+        description="Expert Huntersville real estate guidance from top Charlotte agents. Discover Lake Norman lifestyle, Birkdale Village shopping, and family-friendly communities in Huntersville, NC."
+        keywords="huntersville real estate, huntersville nc homes, lake norman real estate, birkdale village, charlotte area real estate agents"
+        canonicalUrl="https://www.top5charlotteagents.com/markets/huntersville"
+      />
       {/* Header Navigation */}
       <nav className="bg-white shadow-sm border-b">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
