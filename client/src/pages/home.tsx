@@ -2,8 +2,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Phone, Mail, MapPin, Star, ArrowRight } from "lucide-react";
-import { useState } from "react";
-import * as React from "react";
+import { useState, useEffect } from "react";
 import { SEOHead } from "@/components/seo-head";
 import { StructuredData } from "@/components/structured-data";
 import { AgentCard } from "@/components/agent-card";
@@ -23,6 +22,7 @@ import { FAQSection } from "@/components/faq-section";
 import { NeighborhoodGuide } from "@/components/neighborhood-guide";
 import { MarketInsights } from "@/components/market-insights";
 import { SimpleTestimonials } from "@/components/simple-testimonials";
+import { AgentMatcher } from "@/components/agent-matcher";
 
 import { FooterAccessibility } from "@/components/footer-accessibility";
 import { StandardFooter } from "@/components/standard-footer";
@@ -146,7 +146,7 @@ const testimonials = [
 
 export default function Home() {
   // Performance monitoring and optimization
-  React.useEffect(() => {
+  useEffect(() => {
     measureWebVitals();
     
     // Preload critical agent images
@@ -396,6 +396,10 @@ export default function Home() {
           </Card>
         </div>
       </section>
+
+      {/* Agent Matcher Section */}
+      <AgentMatcher agents={agents} />
+
       {/* Top Agents Section */}
       <section id="agents" className="pt-8 pb-4 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
