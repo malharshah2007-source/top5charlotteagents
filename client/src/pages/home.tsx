@@ -223,7 +223,7 @@ export default function Home() {
         <div className="absolute inset-0 opacity-80">
           <img 
             src={charlotteHomeImage} 
-            alt="Beautiful Charlotte home in Dilworth neighborhood" 
+            alt="Elegant Charlotte home in historic Dilworth neighborhood" 
             className="w-full h-full object-cover"
             loading="eager"
             decoding="async"
@@ -281,7 +281,7 @@ export default function Home() {
           <div className="hidden md:grid md:grid-cols-3 gap-6 mb-12">
             <img 
               src={_4941_S_Hill_View_Dr} 
-              alt="Luxury Charlotte home for sale by top real estate agents Stone Realty Group in exclusive neighborhoods" 
+              alt="Modern luxury home exterior with landscaped front yard" 
               className="rounded-xl shadow-lg w-full h-48 object-cover"
               loading="lazy"
               width="320"
@@ -290,7 +290,7 @@ export default function Home() {
             />
             <img 
               src={Charlotte_NC_Skyline_Stone_Realty_Group} 
-              alt="Charlotte NC skyline downtown real estate market luxury condos uptown agents Stone Realty Group" 
+              alt="Charlotte skyline with downtown high-rise buildings" 
               className="rounded-xl shadow-lg w-full h-48 object-cover"
               loading="lazy"
               width="320"
@@ -299,7 +299,7 @@ export default function Home() {
             />
             <img 
               src={Davidson_NC_Home_by_Stone_Realty_Group} 
-              alt="Davidson North Carolina luxury home Lake Norman waterfront real estate Stone Realty Group agents" 
+              alt="Traditional brick home in Davidson near Lake Norman" 
               className="rounded-xl shadow-lg w-full h-48 object-cover"
               loading="lazy"
               width="320"
@@ -314,7 +314,7 @@ export default function Home() {
               <div className="flex-shrink-0 w-80">
                 <img 
                   src={_4941_S_Hill_View_Dr} 
-                  alt="Luxury Charlotte home for sale by top real estate agents Stone Realty Group in exclusive neighborhoods" 
+                  alt="Modern luxury home exterior with landscaped front yard" 
                   className="rounded-xl shadow-lg w-full h-48 object-cover"
                   loading="lazy"
                 />
@@ -322,7 +322,7 @@ export default function Home() {
               <div className="flex-shrink-0 w-80">
                 <img 
                   src={Charlotte_NC_Skyline_Stone_Realty_Group} 
-                  alt="Charlotte NC skyline downtown real estate market luxury condos uptown agents Stone Realty Group" 
+                  alt="Charlotte skyline with downtown high-rise buildings" 
                   className="rounded-xl shadow-lg w-full h-48 object-cover"
                   loading="lazy"
                 />
@@ -330,7 +330,7 @@ export default function Home() {
               <div className="flex-shrink-0 w-80">
                 <img 
                   src={Davidson_NC_Home_by_Stone_Realty_Group} 
-                  alt="Davidson North Carolina luxury home Lake Norman waterfront real estate Stone Realty Group agents" 
+                  alt="Traditional brick home in Davidson near Lake Norman" 
                   className="rounded-xl shadow-lg w-full h-48 object-cover"
                   loading="lazy"
                 />
