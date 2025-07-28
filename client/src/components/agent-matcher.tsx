@@ -20,102 +20,168 @@ export function AgentMatcher({ agents }: AgentMatcherProps) {
   const [searchQuery, setSearchQuery] = useState("");
   const [hasSearched, setHasSearched] = useState(false);
 
-  // Keywords mapping for different categories
+  // Enhanced keywords mapping with synonyms, nicknames, and colloquialisms
   const locationKeywords = {
-    'belmont': ['belmont', 'lake wylie', 'eagle park', 'south point ridge', 'stowe pointe', 'reflection pointe', 'timberlake', 'mcLean', 'mount holly', 'cramerton', 'south gastonia'],
-    'uptown': ['uptown', 'downtown', 'condo', 'condos', 'apartment', 'high rise', 'city living', 'urban', 'avenue uptown', 'trademark', 'skye condos', 'arlington', 'madison', 'ratcliffe'],
-    'south charlotte': ['south charlotte', 'southpark', 'ballantyne', 'myers park', 'dilworth', 'elizabeth', 'plaza midwood', 'south end', 'barclay downs', 'montclair', 'foxcroft', 'beverly woods', 'mountainbrook', 'mammoth oaks', 'sharon woods', 'fairmeadows'],
-    'lake norman': ['lake norman', 'mooresville', 'cornelius', 'davidson', 'huntersville', 'troutman', 'the point', 'peninsula', 'sailview', 'morrison plantation', 'jetton cove', 'waterfront', 'brawley school road', 'antiquity', 'bailey springs', 'macaulay', 'monteith park'],
-    'charlotte general': ['charlotte', 'queen city', 'charlotte nc', 'north carolina', 'relocating', 'moving to charlotte']
+    'belmont': ['belmont', 'lake wylie', 'eagle park', 'south point ridge', 'stowe pointe', 'reflection pointe', 'timberlake', 'mclean', 'mount holly', 'cramerton', 'south gastonia', 'lake wylie peninsula', 'belmont abbey', 'daniel stowe botanical'],
+    'uptown': ['uptown', 'downtown', 'center city', 'condo', 'condos', 'condominium', 'apartment', 'high rise', 'high-rise', 'city living', 'urban', 'avenue uptown', 'trademark', 'skye condos', 'skye downtown', 'arlington', 'madison', 'ratcliffe', 'epicentre', 'fourth ward', '4th ward', 'first ward', '1st ward', 'second ward', '2nd ward', 'third ward', '3rd ward'],
+    'south charlotte': ['south charlotte', 'so charlotte', 'southpark', 'south park', 'ballantyne', 'myers park', 'dilworth', 'elizabeth', 'plaza midwood', 'plaza-midwood', 'south end', 'southend', 'montford', 'sedgefield', 'barclay downs', 'montclair', 'foxcroft', 'beverly woods', 'mountainbrook', 'mammoth oaks', 'sharon woods', 'fairmeadows', 'cotswold', 'freedom park', 'eastover', 'myers park traditional', 'colonial village'],
+    'lake norman': ['lake norman', 'mooresville', 'cornelius', 'davidson', 'huntersville', 'troutman', 'the point', 'peninsula', 'sailview', 'morrison plantation', 'jetton cove', 'waterfront', 'lakefront', 'brawley school road', 'antiquity', 'bailey springs', 'macaulay', 'monteith park', 'birkdale', 'ramsey creek', 'lake norman state park', 'davidson college', 'lake wylie', 'catawba river'],
+    'north charlotte': ['north charlotte', 'noda', 'no da', 'north davidson', 'villa heights', 'belmont neighborhood', 'optimist park', 'highland creek', 'university', 'university city', 'university area', 'uncc', 'unc charlotte', 'hidden valley', 'mallard creek', 'harrisburg', 'concord mills'],
+    'east charlotte': ['east charlotte', 'matthews', 'mint hill', 'indian trail', 'stallings', 'weddington', 'waxhaw', 'marvin', 'mineral springs', 'wesley chapel', 'hemby bridge', 'matthews township', 'unionville', 'providence', 'ballantyne east'],
+    'fort mill': ['fort mill', 'tega cay', 'baxter village', 'springdale', 'fort mill township', 'fort mill sc', 'south carolina', 'nation ford', 'pleasant ridge', 'fort mill schools'],
+    'charlotte general': ['charlotte', 'queen city', 'qc', 'charlotte nc', 'north carolina', 'nc', 'clt', 'relocating', 'moving to charlotte', 'charlotte metro', 'greater charlotte', 'charlotte area', 'mecklenburg county', 'meck county']
   };
 
   const serviceKeywords = {
-    'luxury': ['luxury', 'high end', 'expensive', 'premium', 'upscale', 'million', 'executive', 'custom'],
-    'first time': ['first time', 'new buyer', 'starter home', 'beginning', 'never bought', 'first purchase'],
-    'investment': ['investment', 'rental property', 'income property', 'roi', 'cash flow', 'flip'],
-    'relocation': ['relocating', 'moving', 'transfer', 'job change', 'corporate', 'out of state'],
-    'selling': ['selling', 'sell my home', 'list my house', 'seller', 'listing'],
-    'new construction': ['new construction', 'builder', 'new home', 'building', 'custom build'],
-    'condo': ['condo', 'condominium', 'townhome', 'townhouse', 'apartment'],
-    'family': ['family', 'schools', 'children', 'kids', 'school district'],
-    'waterfront': ['waterfront', 'lake', 'water view', 'lakefront', 'boat']
+    'luxury': ['luxury', 'high end', 'high-end', 'expensive', 'premium', 'upscale', 'million', 'executive', 'custom', 'estate', 'exclusive', 'prestige', 'elite', 'designer', 'luxury home', 'luxury homes', 'mansions', 'estate homes'],
+    'first time': ['first time', 'first-time', 'new buyer', 'starter home', 'beginning', 'never bought', 'first purchase', 'new to buying', 'first home', 'beginner', 'newbie', 'fha loan', 'first time buyer'],
+    'investment': ['investment', 'rental property', 'income property', 'roi', 'cash flow', 'flip', 'flipping', 'investor', 'rental', 'investment property', 'buy and hold', 'airbnb', 'short term rental', 'rental income', 'property investment'],
+    'relocation': ['relocating', 'moving', 'transfer', 'job change', 'corporate', 'out of state', 'relocation', 'corporate relocation', 'job transfer', 'military', 'pcs move', 'employee relocation', 'company transfer', 'new job'],
+    'selling': ['selling', 'sell my home', 'list my house', 'seller', 'listing', 'list my property', 'put house on market', 'home sale', 'property sale', 'sell house', 'listing agent', 'seller agent'],
+    'new construction': ['new construction', 'builder', 'new home', 'building', 'custom build', 'new build', 'construction', 'builder grade', 'spec home', 'custom home', 'new development', 'ground up'],
+    'condo': ['condo', 'condominium', 'townhome', 'townhouse', 'apartment', 'high rise', 'high-rise', 'loft', 'flat', 'unit', 'building', 'hoa', 'homeowners association'],
+    'family': ['family', 'schools', 'children', 'kids', 'school district', 'family home', 'family friendly', 'good schools', 'top schools', 'elementary', 'middle school', 'high school', 'cms', 'charlotte mecklenburg schools'],
+    'waterfront': ['waterfront', 'lake', 'water view', 'lakefront', 'boat', 'dock', 'water access', 'lake house', 'lake home', 'waterfront property', 'lake property', 'boating', 'swimming', 'water sports'],
+    'downsizing': ['downsizing', 'downsize', 'smaller home', 'retirement', 'empty nest', 'empty nester', 'senior living', 'low maintenance', 'patio home', 'villa', 'active adult'],
+    'upgrading': ['upgrading', 'move up', 'larger home', 'bigger house', 'more space', 'growing family', 'trade up', 'second home', 'dream home'],
+    'foreclosure': ['foreclosure', 'distressed', 'short sale', 'bank owned', 'reo', 'foreclosed', 'distressed property', 'auction'],
+    'commercial': ['commercial', 'business', 'office', 'retail', 'warehouse', 'industrial', 'commercial property', 'investment commercial']
   };
 
+  // Enhanced matching with fuzzy logic and synonym handling
   const calculateMatch = (agent: Agent, query: string): MatchScore => {
-    const lowerQuery = query.toLowerCase();
+    const lowerQuery = query.toLowerCase().trim();
     let score = 0;
     const matchReasons: string[] = [];
 
-    // Check location matches
+    // Normalize query by handling common misspellings and variations
+    const normalizedQuery = lowerQuery
+      .replace(/\b(corenlius|cornelious)\b/g, 'cornelius')
+      .replace(/\b(huntersville|huntersvile)\b/g, 'huntersville')
+      .replace(/\b(ballentyne|ballantine)\b/g, 'ballantyne')
+      .replace(/\b(myers park|meyer park|myer park)\b/g, 'myers park')
+      .replace(/\b(tega cay|tegacay)\b/g, 'tega cay')
+      .replace(/\b(fort mill|fortmill)\b/g, 'fort mill')
+      .replace(/\b(qc|queen city)\b/g, 'charlotte')
+      .replace(/\b(condo|condos)\b/g, 'condominium')
+      .replace(/\b(house|home)\b/g, 'property');
+
+    // Check location matches with enhanced scoring
     Object.entries(locationKeywords).forEach(([area, keywords]) => {
-      if (keywords.some(keyword => lowerQuery.includes(keyword))) {
+      const locationMatch = keywords.some(keyword => {
+        // Exact match gets higher score
+        if (normalizedQuery === keyword || normalizedQuery.includes(` ${keyword} `) || normalizedQuery.startsWith(`${keyword} `) || normalizedQuery.endsWith(` ${keyword}`)) {
+          return true;
+        }
+        // Partial match for compound words
+        return normalizedQuery.includes(keyword) && keyword.length > 4;
+      });
+      
+      if (locationMatch) {
+        // Check agent specialties for area match
         if (agent.specialties.some(specialty => 
-          specialty.toLowerCase().includes(area) || 
+          specialty.toLowerCase().includes(area.replace(' ', '')) || 
           keywords.some(k => specialty.toLowerCase().includes(k))
         )) {
-          score += 30;
-          matchReasons.push(`Specializes in ${area} area`);
+          score += 35;
+          matchReasons.push(`${area.charAt(0).toUpperCase() + area.slice(1)} area specialist`);
         }
         
-        // Check bio for location mentions
-        if (keywords.some(keyword => agent.description.toLowerCase().includes(keyword))) {
-          score += 20;
-          matchReasons.push(`Extensive ${area} experience`);
+        // Check bio for location mentions with enhanced scoring
+        const bioLocationMatches = keywords.filter(keyword => 
+          agent.description.toLowerCase().includes(keyword)
+        );
+        if (bioLocationMatches.length > 0) {
+          score += Math.min(25, bioLocationMatches.length * 8);
+          matchReasons.push(`Extensive ${area} market experience`);
         }
       }
     });
 
-    // Check service type matches
+    // Check service type matches with enhanced logic
     Object.entries(serviceKeywords).forEach(([service, keywords]) => {
-      if (keywords.some(keyword => lowerQuery.includes(keyword))) {
+      const serviceMatch = keywords.some(keyword => {
+        // Handle phrase matching better
+        if (keyword.includes(' ')) {
+          return normalizedQuery.includes(keyword);
+        }
+        // Single word matching with context
+        return normalizedQuery.includes(keyword);
+      });
+      
+      if (serviceMatch) {
+        // Check agent specialties
         if (agent.specialties.some(specialty => 
-          specialty.toLowerCase().includes(service) || 
-          keywords.some(k => specialty.toLowerCase().includes(k))
+          specialty.toLowerCase().includes(service.replace(' ', '')) || 
+          keywords.some(k => specialty.toLowerCase().includes(k.replace(' ', '')))
         )) {
-          score += 25;
-          matchReasons.push(`Expert in ${service}`);
+          score += 30;
+          matchReasons.push(`${service.charAt(0).toUpperCase() + service.slice(1)} specialist`);
         }
         
         // Check bio for service mentions
-        if (keywords.some(keyword => agent.description.toLowerCase().includes(keyword))) {
-          score += 15;
-          matchReasons.push(`Proven ${service} track record`);
+        const bioServiceMatches = keywords.filter(keyword => 
+          agent.description.toLowerCase().includes(keyword)
+        );
+        if (bioServiceMatches.length > 0) {
+          score += Math.min(20, bioServiceMatches.length * 5);
+          matchReasons.push(`Proven ${service} experience`);
         }
       }
     });
 
-    // Specialty direct matches
+    // Direct specialty matches with fuzzy matching
     agent.specialties.forEach(specialty => {
-      if (lowerQuery.includes(specialty.toLowerCase())) {
-        score += 20;
-        matchReasons.push(`Direct specialty match: ${specialty}`);
+      const specialtyLower = specialty.toLowerCase();
+      if (normalizedQuery.includes(specialtyLower) || specialtyLower.includes(normalizedQuery)) {
+        score += 25;
+        matchReasons.push(`Direct specialty: ${specialty}`);
       }
     });
 
-    // Bio keyword matches (broader matching)
-    const bioWords = agent.description.toLowerCase().split(' ');
-    const queryWords = lowerQuery.split(' ').filter(word => word.length > 3);
+    // Enhanced bio keyword matching with relevance scoring
+    const bioWords = agent.description.toLowerCase().split(/\s+/);
+    const queryWords = normalizedQuery.split(/\s+/).filter(word => word.length > 2);
     
+    let relevantMatches = 0;
     queryWords.forEach(word => {
-      if (bioWords.some(bioWord => bioWord.includes(word))) {
-        score += 5;
+      const exactMatches = bioWords.filter(bioWord => bioWord === word).length;
+      const partialMatches = bioWords.filter(bioWord => bioWord.includes(word) && bioWord !== word).length;
+      
+      if (exactMatches > 0) {
+        score += exactMatches * 8;
+        relevantMatches++;
+      } else if (partialMatches > 0) {
+        score += partialMatches * 3;
+        relevantMatches++;
       }
     });
+
+    // Bonus for agents with multiple relevant matches
+    if (relevantMatches >= 2) {
+      score += relevantMatches * 5;
+      matchReasons.push(`Multiple relevant qualifications`);
+    }
 
     // Agent ranking bonus (slight preference for higher ranked agents)
-    score += (6 - agent.rank) * 2;
+    score += (6 - agent.rank) * 3;
 
     return { agent, score, matchReasons };
   };
 
-  const matchedAgents = useMemo(() => {
-    if (!searchQuery.trim() || !hasSearched) return [];
+  const matchResults = useMemo(() => {
+    if (!searchQuery.trim() || !hasSearched) return { matches: [], hasResults: false, totalSearches: 0 };
     
-    const matches = agents.map(agent => calculateMatch(agent, searchQuery))
-      .filter(match => match.score > 0)
+    const allMatches = agents.map(agent => calculateMatch(agent, searchQuery));
+    const validMatches = allMatches.filter(match => match.score > 0)
       .sort((a, b) => b.score - a.score);
     
-    return matches;
+    return { 
+      matches: validMatches, 
+      hasResults: validMatches.length > 0,
+      totalSearches: allMatches.length,
+      bestMatch: allMatches.sort((a, b) => b.score - a.score)[0]
+    };
   }, [searchQuery, hasSearched, agents]);
 
   const handleSearch = () => {
@@ -164,119 +230,155 @@ export function AgentMatcher({ agents }: AgentMatcherProps) {
           </div>
         </div>
 
-        {hasSearched && matchedAgents.length > 0 && (
+        {hasSearched && (
           <div className="space-y-6">
-            <div className="text-center">
-              <h3 className="text-2xl font-semibold text-navy-900 mb-2">
-                Your Recommended Agents
-              </h3>
-              <p className="text-gray-600">
-                Based on your search: "<span className="font-medium text-navy-900">{searchQuery}</span>"
-              </p>
-            </div>
-
-            <div className="grid gap-6">
-              {matchedAgents.slice(0, 3).map((match, index) => (
-                <Card key={match.agent.id} className="overflow-hidden">
-                  <CardContent className="p-6">
-                    <div className="flex flex-col lg:flex-row gap-6">
-                      <div className="lg:w-32 flex-shrink-0">
-                        <img
-                          src={match.agent.image}
-                          alt={match.agent.name}
-                          className="w-32 h-40 object-cover rounded-lg mx-auto lg:mx-0"
-                        />
-                      </div>
-                      
-                      <div className="flex-1">
-                        <div className="flex items-start justify-between mb-3">
-                          <div>
-                            <div className="flex items-center gap-3 mb-2">
-                              <Badge className="bg-gold-500 text-navy-900 font-bold">
-                                #{match.agent.rank}
+            {matchResults.hasResults ? (
+              <>
+                <div className="text-center">
+                  <h3 className="text-2xl font-semibold text-navy-900 mb-2">
+                    Your Recommended Agents
+                  </h3>
+                  <p className="text-gray-600">
+                    Based on your search: "<span className="font-medium text-navy-900">{searchQuery}</span>"
+                  </p>
+                </div>
+                
+                <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+                  {matchResults.matches.map((match, index) => (
+                    <Card key={match.agent.id} className="hover:shadow-lg transition-shadow duration-300 border border-gray-200">
+                      <CardHeader className="pb-4">
+                        <div className="flex items-start justify-between">
+                          <div className="flex-1">
+                            <CardTitle className="text-lg font-semibold text-navy-900 mb-1">
+                              {match.agent.name}
+                            </CardTitle>
+                            <p className="text-sm text-gray-600 mb-2">{match.agent.title}</p>
+                            <div className="flex items-center mb-3">
+                              {[...Array(5)].map((_, i) => (
+                                <Star key={i} className="w-4 h-4 text-gold-500 fill-current" />
+                              ))}
+                              <Badge className="ml-2 bg-navy-100 text-navy-900 text-xs">
+                                Rank #{match.agent.rank}
                               </Badge>
-                              {index === 0 && (
-                                <Badge className="bg-green-100 text-green-800">
-                                  Best Match
-                                </Badge>
-                              )}
                             </div>
-                            <h4 className="text-xl font-bold text-navy-900">{match.agent.name}</h4>
-                            <p className="text-navy-700 font-medium">{match.agent.title}</p>
                           </div>
-                          <div className="text-right text-sm text-gray-500">
-                            Match Score: {match.score}%
-                          </div>
-                        </div>
-
-                        <div className="mb-4">
-                          <h5 className="font-semibold text-gray-900 mb-2">Why this agent matches your needs:</h5>
-                          <div className="flex flex-wrap gap-2">
-                            {match.matchReasons.slice(0, 3).map((reason, i) => (
-                              <Badge key={i} variant="secondary" className="bg-blue-50 text-blue-700">
-                                <Star className="w-3 h-3 mr-1" />
-                                {reason}
-                              </Badge>
-                            ))}
-                          </div>
-                        </div>
-
-                        <div className="flex flex-wrap gap-2 mb-4">
-                          {match.agent.specialties.map((specialty, i) => (
-                            <Badge key={i} variant="outline" className="text-xs">
-                              {specialty}
+                          {index === 0 && (
+                            <Badge className="bg-gold-500 text-white text-xs font-medium">
+                              Best Match
                             </Badge>
-                          ))}
+                          )}
                         </div>
-
-                        <div className="flex flex-col sm:flex-row gap-3">
-                          <Button 
-                            asChild
-                            className="bg-navy-900 text-white hover:bg-navy-800"
-                          >
-                            <a href={`tel:${match.agent.phone}`}>
-                              <Phone className="w-4 h-4 mr-2" />
-                              Call {match.agent.name.split(' ')[0]}
-                            </a>
-                          </Button>
-                          <Button 
-                            variant="outline"
-                            asChild
-                            className="border-navy-900 text-navy-900 hover:bg-navy-900 hover:text-white"
-                          >
-                            <a href={`#${match.agent.id}`}>
-                              <ArrowRight className="w-4 h-4 mr-2" />
-                              View Full Profile
-                            </a>
-                          </Button>
+                      </CardHeader>
+                      <CardContent className="pt-0">
+                        <div className="space-y-3">
+                          <div>
+                            <h4 className="text-sm font-medium text-navy-900 mb-2">Why this agent matches:</h4>
+                            <ul className="space-y-1">
+                              {match.matchReasons.slice(0, 3).map((reason, i) => (
+                                <li key={i} className="text-xs text-gray-600 flex items-center">
+                                  <ArrowRight className="w-3 h-3 mr-1 text-gold-500" />
+                                  {reason}
+                                </li>
+                              ))}
+                            </ul>
+                          </div>
+                          
+                          <div className="flex gap-2 pt-3">
+                            <Button 
+                              size="sm" 
+                              className="flex-1 bg-navy-900 text-white hover:bg-navy-800"
+                              onClick={() => window.open(`tel:${match.agent.phone}`, '_self')}
+                            >
+                              <Phone className="w-3 h-3 mr-1" />
+                              Call
+                            </Button>
+                            <Button 
+                              size="sm" 
+                              variant="outline" 
+                              className="flex-1 border-navy-200 text-navy-900 hover:bg-navy-50"
+                              onClick={() => window.open(`mailto:${match.agent.email}?subject=Real Estate Inquiry from ${searchQuery}`, '_self')}
+                            >
+                              <Mail className="w-3 h-3 mr-1" />
+                              Email
+                            </Button>
+                          </div>
                         </div>
+                      </CardContent>
+                    </Card>
+                  ))}
+                </div>
+              </>
+            ) : (
+              <div className="text-center py-12 bg-gray-50 rounded-lg">
+                <div className="max-w-md mx-auto">
+                  <h3 className="text-xl font-semibold text-navy-900 mb-4">
+                    Let's Find Your Perfect Agent
+                  </h3>
+                  <p className="text-gray-600 mb-6">
+                    I didn't find specific matches for "<span className="font-medium text-navy-900">{searchQuery}</span>", but our agents can help with any Charlotte real estate needs.
+                  </p>
+                  
+                  <div className="space-y-4">
+                    <div className="bg-white rounded-lg p-4 border border-gray-200">
+                      <h4 className="font-medium text-navy-900 mb-2">Try these example searches:</h4>
+                      <div className="flex flex-wrap gap-2 text-sm">
+                        <Button 
+                          variant="outline" 
+                          size="sm"
+                          onClick={() => { setSearchQuery("luxury home in Myers Park"); setHasSearched(false); }}
+                          className="text-xs"
+                        >
+                          "luxury home in Myers Park"
+                        </Button>
+                        <Button 
+                          variant="outline" 
+                          size="sm"
+                          onClick={() => { setSearchQuery("first time buyer in South End"); setHasSearched(false); }}
+                          className="text-xs"
+                        >
+                          "first time buyer"
+                        </Button>
+                        <Button 
+                          variant="outline" 
+                          size="sm"
+                          onClick={() => { setSearchQuery("lakefront property in Cornelius"); setHasSearched(false); }}
+                          className="text-xs"
+                        >
+                          "lakefront in Cornelius"
+                        </Button>
                       </div>
                     </div>
-                  </CardContent>
-                </Card>
-              ))}
-            </div>
+                    
+                    <div className="bg-gold-50 rounded-lg p-4 border border-gold-200">
+                      <h4 className="font-medium text-navy-900 mb-2">Or get personalized help:</h4>
+                      <p className="text-sm text-gray-600 mb-3">
+                        Contact our team lead for a consultation about your specific needs.
+                      </p>
+                      <div className="flex gap-2 justify-center">
+                        <Button 
+                          size="sm" 
+                          className="bg-navy-900 text-white hover:bg-navy-800"
+                          onClick={() => window.open('tel:(704) 741-2141', '_self')}
+                        >
+                          <Phone className="w-3 h-3 mr-1" />
+                          Call (704) 741-2141
+                        </Button>
+                        <Button 
+                          size="sm" 
+                          variant="outline"
+                          className="border-navy-200 text-navy-900 hover:bg-navy-50"
+                          onClick={() => window.open('mailto:josh@stonerealty.com?subject=Real Estate Consultation Request', '_self')}
+                        >
+                          <Mail className="w-3 h-3 mr-1" />
+                          Email Josh
+                        </Button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )}
           </div>
-        )}
-
-        {hasSearched && matchedAgents.length === 0 && (
-          <Card className="text-center p-8">
-            <CardContent>
-              <h3 className="text-xl font-semibold text-gray-900 mb-2">No specific matches found</h3>
-              <p className="text-gray-600 mb-4">
-                Don't worry! All our agents are experienced in Charlotte real estate. Try a different search or contact any of our top 5 agents below.
-              </p>
-              <Button 
-                onClick={() => {
-                  setSearchQuery("");
-                  setHasSearched(false);
-                }}
-                variant="outline"
-              >
-                Try Another Search
-              </Button>
-            </CardContent>
-          </Card>
         )}
       </div>
     </section>
