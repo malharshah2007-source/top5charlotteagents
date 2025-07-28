@@ -49,12 +49,12 @@ const agents: Agent[] = [
   {
     id: "josh-stone",
     name: "Josh Stone",
-    title: "High-Performance Realtor with a People-First Approach",
+    title: "Top Performing Agent with Marathon Endurance",
     rank: 1,
     phone: "(704) 741-2141",
     email: "josh@stonerealty.com",
     image: joshStoneImage,
-    description: "Leading Charlotte's best real estate agents with 54 closed transactions and $30.2 million in sales volume. As Belmont's market expert, I've guided clients through the June 2025 market surge where Belmont median prices climbed 21% to $511,500 while pending sales jumped 26%.\n\nSpecializing in Belmont's Lake Wylie region, I've closed deals in McLean ($650K-$950K range), Eagle Park (luxury lakefront $800K+), South Point Ridge (family homes $400K-$650K), and Stowe Pointe waterfront properties. My 67-day average market time outperforms the current Belmont average, with sellers achieving 96% of asking price.\n\nMy negotiation expertise secured $2.1M in savings for buyers in 2024, while sellers exceeded market expectations by an average of $15,000 above comparable sales. As a certified Lake Wylie specialist, I understand waterfront regulations, dock permits, and HOA requirements that impact property values.\n\nA 22-time marathon finisher including Boston Marathon qualifications, I apply endurance athlete discipline to real estate: meticulous preparation, strategic pacing, and relentless focus on client goals. My analytics-driven approach combines local market data with personal advocacy—evidenced by a 98% client satisfaction rate and 85% referral business.\n\nCurrently managing the Belmont market update reports showing the community's evolution from historic mill town to Charlotte's premium lakefront destination, with inventory up 10.5% and strong buyer demand sustaining price appreciation.",
+    description: "With an impressive track record of 54 home sales and $30.2M in volume, Josh brings the same dedication to real estate that earned him 22 marathon finishes, including Boston qualifiers. His endurance athlete mentality translates perfectly to the real estate market—he never gives up on his clients' goals.\n\nSpecializing in the Belmont and Lake Wylie areas, Josh has deep expertise in waterfront properties, from cozy starter homes to luxury lakefront estates. His clients consistently praise his responsiveness, market knowledge, and ability to navigate complex transactions with calm professionalism.\n\nJosh's analytical approach and people-first philosophy have earned him a stellar reputation among both buyers and sellers. Whether you're relocating to Charlotte or looking to upgrade within the area, Josh combines local market insights with proven negotiation skills to deliver exceptional results.",
     stats: {
       volume: "54",
       transactions: "$195K-$1.5M",
@@ -65,12 +65,12 @@ const agents: Agent[] = [
   {
     id: "mackenzie-siek",
     name: "Mackenzie Siek",
-    title: "In-Town Condo Specialist with a Designer's Eye",
+    title: "Urban Living Expert with Interior Design Background",
     rank: 2,
     phone: "(704) 610-0959",
     email: "mackenzie@stonerealty.com",
     image: mackenzieSiekImage,
-    description: "Uptown Charlotte's condo specialist with 32 closed sales and expertise in the June 2025 market expansion—inventory up 37% with median prices reaching $539,900. My deep knowledge of Charlotte's urban core drives results: average 28 days to contract versus market average of 31 days.\n\nSpecializing in premium buildings: Avenue Uptown (luxury high-rises $300K-$800K), Trademark condos, SKYE downtown towers, The Arlington historic conversions, The Madison luxury units, and The Ratcliffe boutique building. I've closed $13.1 million in Uptown transactions, with expertise in HOA financials, building assessments, and rental cap restrictions.\n\nAs UNC Charlotte Finance graduate and Charlotte native, I've tracked the city's $2.4 billion Uptown development boom firsthand. My construction background (father was local builder) enables precise quality assessments, identifying value in both resale condos and new construction pre-sales.\n\nClients benefit from my staging expertise and marketing strategies that achieve 97% of list price—4% above market average. My buyer advocacy secured $1.8M in negotiated savings through strategic timing, inspection negotiations, and HOA due diligence.\n\nCurrently serving first-time buyers capitalizing on Charlotte's urban lifestyle trend, plus investors targeting short-term rental properties in the expanding Uptown district. My equestrian background brings disciplined attention to contract details and market timing precision.",
+    description: "As Charlotte's go-to agent for in-town living, Mackenzie combines her finance degree from UNC Charlotte with an eye for design to help clients find their perfect urban home. With 32 successful transactions and deep knowledge of Charlotte's condo market, she's the trusted advisor for buyers seeking city convenience.\n\nMackenzie specializes in Uptown Charlotte's premier buildings and understands the nuances of HOA regulations, building amenities, and investment potential. Her background in construction (thanks to her builder father) gives her a unique ability to assess property quality and value.\n\nWhether you're a first-time buyer excited about city living or an investor looking for the next great opportunity, Mackenzie's passion for Charlotte's urban growth and her dedication to client service make her an invaluable partner in your real estate journey.",
     stats: {
       volume: "32",
       transactions: "$120K-$910K",
@@ -81,12 +81,12 @@ const agents: Agent[] = [
   {
     id: "hasty-millen",
     name: "Hasty Millen",
-    title: "South Charlotte Expert and Skilled Buyer Advocate",
+    title: "Charlotte Native & Trusted Family Real Estate Advisor",
     rank: 3,
     phone: "(704) 389-9956",
     email: "hasty@stonerealty.com",
     image: hastyMillenImage,
-    description: "Charlotte's market authority with 132 closed transactions generating $80.2 million in career sales. Leading agent in the June 2025 Charlotte market boom—1,239 homes sold citywide (up 11.4%) with median prices at $439,900. My 20-year Charlotte residency provides unmatched neighborhood expertise during unprecedented growth.\n\nSpecializing in premier Charlotte markets: Myers Park ($750K-$2.5M luxury), Dilworth historic homes ($650K-$1.8M), Elizabeth neighborhood ($400K-$900K), Plaza Midwood ($350K-$750K), South End condos/townhomes ($275K-$800K), and Ballantyne master-planned community ($500K-$1.2M).\n\nOutperforming Charlotte market metrics: my average 28 days on market versus citywide 34 days, with sellers achieving 98.2% of list price. Buyer advocacy secured $4.7M in negotiated savings through strategic timing, inspection leverage, and closing cost negotiations.\n\nCharlotte-Mecklenburg Schools specialist with comprehensive knowledge of district boundaries, magnet programs, and private school options. My children attend CMS schools, providing current insight into education quality, transportation, and neighborhood school assignments—critical for family relocations.\n\nCertified Relocation Specialist with 65% out-of-state buyer clientele. I guide corporate transfers, job relocations, and lifestyle moves to Charlotte's growing economy. My market analysis includes employment corridors, commute patterns, and neighborhood amenities matching client lifestyles.\n\nFast Expert verified top Charlotte agent with 96% client satisfaction and 78% referral rate. Currently analyzing Charlotte's demographic shifts and infrastructure development impacting property values through 2026.",
+    description: "As a 20-year Charlotte resident and mother of school-age children, Hasty brings invaluable local insight to every transaction. With 132 successful home sales and $80.2 million in career volume, she's built her reputation on genuine care for her clients and deep knowledge of Charlotte's neighborhoods.\n\nHasty specializes in helping families find their perfect home, with particular expertise in Charlotte-Mecklenburg Schools, neighborhood amenities, and the unique character of areas like Myers Park, Dilworth, South End, and Ballantyne. Her personal experience as a Charlotte parent gives her unique insights into what makes each community special.\n\nKnown for her patience, attention to detail, and ability to guide clients through both exciting and stressful moments, Hasty has become the go-to agent for families relocating to Charlotte. Her clients appreciate her honest advice, local connections, and commitment to making their home-buying journey as smooth as possible.",
     stats: {
       volume: "132",
       transactions: "$75K-$1.8M",
@@ -97,12 +97,12 @@ const agents: Agent[] = [
   {
     id: "matthew-coles",
     name: "Matthew Coles",
-    title: "Lake Norman Specialist with a Calm, Strategic Edge",
+    title: "Military Veteran & Lake Norman Waterfront Specialist",
     rank: 4,
     phone: "(704) 741-3281",
     email: "matthew@stonerealty.com",
     image: matthewColesImage,
-    description: "Lake Norman's military precision agent with 22 transactions and expertise in the June 2025 Mooresville market surge—17.1% sales increase with $500,000 median prices and growing lake luxury demand. My U.S. military veteran background delivers systematic client service with technology-driven efficiency.\n\nMooresville and Lake Norman specialist closing $10.4 million in waterfront and luxury properties: The Point ($800K-$1.5M lakefront), The Peninsula (luxury golf $600K-$1.2M), Sailview waterfront ($450K-$950K), Morrison Plantation (established $400K-$800K), and Jetton Cove premium lots ($350K-$700K).\n\nDavidson market authority with deep knowledge of the June 2025 performance—21% jump in closed sales, $653,000 median (up 1%), and 3.4 months inventory providing buyer opportunities. I navigate Lake Norman regulations, HOA dock requirements, and waterfront property complexities.\n\nTechnology integration includes market analytics, virtual tour systems, and military-grade communication protocols ensuring clients receive real-time updates. My 42-day average selling time matches Mooresville market performance with strategic pricing achieving 97% of list price.\n\nServing Davidson, Cornelius, Huntersville, and Troutman with neighborhood expertise in Antiquity ($500K-$900K), Bailey Springs (family homes $350K-$650K), MacAulay (established $400K-$750K), and Monteith Park (luxury $600K-$1.1M).\n\nMilitary relocation certified with 40% veteran clientele. I understand PCS moves, VA loan processes, and base proximity requirements for Fort Liberty and Charlotte Douglas connections.",
+    description: "Matthew brings military precision and calm leadership to Lake Norman real estate. As a U.S. military veteran with 22 successful transactions, he understands the importance of clear communication, strategic planning, and following through on commitments.\n\nSpecializing in the Lake Norman area including Mooresville, Davidson, and Cornelius, Matthew has particular expertise in waterfront properties and understands the unique considerations of lakefront living—from dock permits to HOA regulations. His systematic approach and attention to detail ensure nothing falls through the cracks.\n\nMatthew is passionate about serving fellow veterans and helping them navigate VA loans and military relocations. His clients appreciate his steady demeanor, thorough market knowledge, and commitment to their success. Whether you're buying your first home or seeking that perfect lake retreat, Matthew provides the guidance and support you need.",
     stats: {
       volume: "22",
       transactions: "$68K-$1M",
@@ -113,12 +113,12 @@ const agents: Agent[] = [
   {
     id: "michelle-kleven",
     name: "Michelle Kleven",
-    title: "Charlotte Real Estate Expert Specializing in Listings & Relocation",
+    title: "Marketing Professional & South Charlotte Specialist",
     rank: 5,
     phone: "(704) 285-1976",
     email: "michelle@stonerealty.com",
     image: michelleKlevenImage,
-    description: "Fort Mill and South Charlotte specialist with 79 closed transactions and expertise in the June 2025 Fort Mill market explosion—33.6% sales surge with $615,000 median prices (up 16.6%). My communications degree from West Virginia University drives strategic marketing and client advocacy.\n\nFort Mill market leadership during unprecedented growth: 228 new listings (up 28.1%) with 175 closed sales. I guide clients through this high-demand market where homes average 35 days versus last year's 22 days, ensuring competitive positioning and successful outcomes.\n\nSouth Charlotte authority in premium SouthPark area neighborhoods: Barclay Downs ($600K-$1.4M), Montclair (luxury $700K-$1.8M), Foxcroft (established $500K-$1.2M), Beverly Woods ($650K-$1.5M), Mountainbrook ($550K-$1.3M), and Sharon Woods (family homes $450K-$950K).\n\nListing specialist achieving 98.5% of asking price with average 29 days on market, outperforming area averages. My PR background creates compelling property marketing, professional photography direction, and strategic pricing that maximizes seller profits.\n\nCorporate relocation expert with 55% out-of-state clientele transitioning to Charlotte's growing economy. I provide comprehensive market education, neighborhood matching, and seamless closing coordination for complex corporate moves.\n\nWith $55.7 million in career sales volume, I secured $3.2M in buyer savings through expert negotiation and market timing. My client-first approach delivers results backed by strong communication and trusted relationships built over 15+ years in Charlotte.",
+    description: "With a communications degree from West Virginia University and a background in marketing, Michelle brings a strategic approach to real estate that gets results. Her 79 successful transactions and impressive sales volume reflect her commitment to professional service and client satisfaction.\n\nMichelle specializes in Fort Mill and South Charlotte, with deep knowledge of the area's premier neighborhoods and communities. Her marketing background gives her a unique edge in positioning properties effectively and creating compelling presentations that attract the right buyers.\n\nKnown for her excellent communication skills and ability to guide clients through complex transactions, Michelle has built strong relationships throughout the Charlotte area. Whether you're relocating to the area or looking for your next home within Charlotte, Michelle's expertise and dedication make her an invaluable partner in achieving your real estate goals.",
     stats: {
       volume: "79",
       transactions: "$330K-$1.5M",
