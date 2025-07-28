@@ -98,6 +98,33 @@ export function StructuredData({ agents }: StructuredDataProps) {
       }))
     };
 
+    // Blog/Article Schema for market insights content
+    const articleSchema = {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "headline": "Charlotte's Top 5 Real Estate Agents - Market Leaders 2025",
+      "description": "Comprehensive guide to Charlotte's top performing real estate agents specializing in luxury homes, first-time buyers, and relocation services.",
+      "author": {
+        "@type": "Organization",
+        "name": "Stone Realty Group",
+        "url": "https://mattstoneteam.com"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Top 5 Charlotte Agents",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://www.top5charlotteagents.com/assets/SRG%20Logo%20(1)_1753563992933-CGJxhWnP.png"
+        }
+      },
+      "datePublished": "2025-01-28",
+      "dateModified": "2025-01-28",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://www.top5charlotteagents.com/"
+      }
+    };
+
     // Enhanced FAQ Schema for better AI search visibility
     const faqSchema = {
       "@context": "https://schema.org",
@@ -190,7 +217,7 @@ export function StructuredData({ agents }: StructuredDataProps) {
     };
 
     // Combine all schemas
-    const combinedSchema = [organizationSchema, faqSchema, localBusinessSchema];
+    const combinedSchema = [organizationSchema, faqSchema, localBusinessSchema, articleSchema];
 
     const existingScript = document.querySelector('script[type="application/ld+json"]');
     if (existingScript) {

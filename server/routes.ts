@@ -32,6 +32,40 @@ export async function registerRoutes(app: Express): Promise<Server> {
     res.redirect(301, '/sitemap.xml');
   });
 
+  // Serve robots.txt
+  app.get("/robots.txt", (req, res) => {
+    try {
+      const robotsTxt = `User-agent: *
+Allow: /
+
+# Block access to private files
+Disallow: /api/
+Disallow: /*.json$
+Disallow: /server/
+Disallow: /client/
+
+# Allow important files for SEO
+Allow: /sitemap.xml
+Allow: /robots.txt
+
+# Sitemap location
+Sitemap: https://www.top5charlotteagents.com/sitemap.xml
+
+# Crawl-delay for politeness
+Crawl-delay: 1`;
+
+      res.set({
+        'Content-Type': 'text/plain',
+        'Cache-Control': 'public, max-age=86400', // Cache for 24 hours
+      });
+      
+      res.send(robotsTxt);
+    } catch (error) {
+      console.error('Error serving robots.txt:', error);
+      res.status(500).send('Internal server error');
+    }
+  });
+
   // Contact form submission endpoint
   app.post("/api/contact", async (req, res) => {
     try {

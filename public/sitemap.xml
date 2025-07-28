@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:news="http://www.google.com/schemas/sitemap-news/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml"
+        xmlns:mobile="http://www.google.com/schemas/sitemap-mobile/1.0"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
+        xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
+
+<!-- Homepage -->
+<url>
+  <loc>https://www.top5charlotteagents.com/</loc>
+  <lastmod>2025-01-28</lastmod>
+  <changefreq>weekly</changefreq>
+  <priority>1.0</priority>
+</url>
+
+<!-- Main Navigation Pages -->
+<url>
+  <loc>https://www.top5charlotteagents.com/about</loc>
+  <lastmod>2025-01-28</lastmod>
+  <changefreq>monthly</changefreq>
+  <priority>0.8</priority>
+</url>
+
+<url>
+  <loc>https://www.top5charlotteagents.com/contact</loc>
+  <lastmod>2025-01-28</lastmod>
+  <changefreq>monthly</changefreq>
+  <priority>0.8</priority>
+</url>
+
+<url>
+  <loc>https://www.top5charlotteagents.com/white-papers</loc>
+  <lastmod>2025-01-28</lastmod>
+  <changefreq>monthly</changefreq>
+  <priority>0.8</priority>
+</url>
+
+<!-- Agent Profile Sections (Homepage Anchors) -->
+<url>
+  <loc>https://www.top5charlotteagents.com/#agents</loc>
+  <lastmod>2025-01-28</lastmod>
+  <changefreq>monthly</changefreq>
+  <priority>0.7</priority>
+</url>
+
+<url>
+  <loc>https://www.top5charlotteagents.com/#testimonials</loc>
+  <lastmod>2025-01-28</lastmod>
+  <changefreq>monthly</changefreq>
+  <priority>0.7</priority>
+</url>
+
+<url>
+  <loc>https://www.top5charlotteagents.com/#contact</loc>
+  <lastmod>2025-01-28</lastmod>
+  <changefreq>monthly</changefreq>
+  <priority>0.7</priority>
+</url>
+
+<!-- Market Analysis Pages -->
+<url>
+  <loc>https://www.top5charlotteagents.com/market-updates/charlotte</loc>
+  <lastmod>2025-01-28</lastmod>
+  <changefreq>monthly</changefreq>
+  <priority>0.6</priority>
+</url>
+
+<url>
+  <loc>https://www.top5charlotteagents.com/market-updates/fort-mill</loc>
+  <lastmod>2025-01-28</lastmod>
+  <changefreq>monthly</changefreq>
+  <priority>0.6</priority>
+</url>
+
+<url>
+  <loc>https://www.top5charlotteagents.com/market-updates/mooresville</loc>
+  <lastmod>2025-01-28</lastmod>
+  <changefreq>monthly</changefreq>
+  <priority>0.6</priority>
+</url>
+
+<url>
+  <loc>https://www.top5charlotteagents.com/market-updates/uptown-charlotte</loc>
+  <lastmod>2025-01-28</lastmod>
+  <changefreq>monthly</changefreq>
+  <priority>0.6</priority>
+</url>
+
+<url>
+  <loc>https://www.top5charlotteagents.com/market-updates/belmont</loc>  
+  <lastmod>2025-01-28</lastmod>
+  <changefreq>monthly</changefreq>
+  <priority>0.6</priority>
+</url>
+
+<url>
+  <loc>https://www.top5charlotteagents.com/market-updates/davidson</loc>
+  <lastmod>2025-01-28</lastmod>
+  <changefreq>monthly</changefreq>
+  <priority>0.6</priority>
+</url>
+
+<!-- Utility Pages -->
+<url>
+  <loc>https://www.top5charlotteagents.com/privacy</loc>
+  <lastmod>2025-01-28</lastmod>
+  <changefreq>yearly</changefreq>
+  <priority>0.3</priority>
+</url>
+
+<url>
+  <loc>https://www.top5charlotteagents.com/terms</loc>
+  <lastmod>2025-01-28</lastmod>
+  <changefreq>yearly</changefreq>
+  <priority>0.3</priority>
+</url>
+
+</urlset>

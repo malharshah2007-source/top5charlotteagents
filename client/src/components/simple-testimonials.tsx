@@ -32,6 +32,45 @@ const reviews = [
 export function SimpleTestimonials() {
   const [current, setCurrent] = useState(0);
 
+  // Add testimonial schema markup for SEO
+  useEffect(() => {
+    const testimonialSchema = {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "Stone Realty Group - Top 5 Charlotte Agents",
+      "review": reviews.map(review => ({
+        "@type": "Review",
+        "reviewRating": {
+          "@type": "Rating",
+          "ratingValue": "5",
+          "bestRating": "5"
+        },
+        "author": {
+          "@type": "Person",
+          "name": review.author
+        },
+        "reviewBody": review.text,
+        "datePublished": "2025-01-01"
+      }))
+    };
+
+    const script = document.createElement('script');
+    script.type = 'application/ld+json';
+    script.text = JSON.stringify(testimonialSchema);
+    script.id = 'testimonial-schema';
+    
+    // Remove existing schema if present
+    const existing = document.getElementById('testimonial-schema');
+    if (existing) existing.remove();
+    
+    document.head.appendChild(script);
+
+    return () => {
+      const schemaScript = document.getElementById('testimonial-schema');
+      if (schemaScript) schemaScript.remove();
+    };
+  }, []);
+
   // Auto advance every 5 seconds
   useEffect(() => {
     const timer = setInterval(() => {

@@ -149,7 +149,7 @@ export function AgentCard({ agent }: AgentCardProps) {
             <div className="lg:w-1/3 flex flex-col items-center">
               <img 
                 src={agent.image}
-                alt={`${agent.name} - Top Real Estate Agent in Charlotte NC`}
+                alt={`${agent.name} top Charlotte NC real estate agent luxury homes ${agent.specialties.slice(0,2).join(' ')}`}
                 className="w-64 h-80 rounded-xl object-cover object-top shadow-lg mx-auto mb-4"
                 loading={agent.rank <= 2 ? "eager" : "lazy"}
                 width="256"

@@ -2,7 +2,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { ChevronDown } from "lucide-react";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
 const faqs = [
   {
@@ -33,6 +33,38 @@ const faqs = [
 
 export function FAQSection() {
   const [openItems, setOpenItems] = useState<number[]>([]);
+
+  // Add FAQ schema markup for SEO
+  useEffect(() => {
+    const faqSchema = {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": faqs.map(faq => ({
+        "@type": "Question",
+        "name": faq.question,
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": faq.answer
+        }
+      }))
+    };
+
+    const script = document.createElement('script');
+    script.type = 'application/ld+json';
+    script.text = JSON.stringify(faqSchema);
+    script.id = 'faq-schema';
+    
+    // Remove existing schema if present
+    const existing = document.getElementById('faq-schema');
+    if (existing) existing.remove();
+    
+    document.head.appendChild(script);
+
+    return () => {
+      const schemaScript = document.getElementById('faq-schema');
+      if (schemaScript) schemaScript.remove();
+    };
+  }, []);
 
   const toggleItem = (index: number) => {
     setOpenItems(prev => 

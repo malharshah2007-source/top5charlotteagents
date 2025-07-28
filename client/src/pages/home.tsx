@@ -259,7 +259,7 @@ export default function Home() {
           <div className="hidden md:grid md:grid-cols-3 gap-6 mb-12">
             <img 
               src={_4941_S_Hill_View_Dr} 
-              alt="Charlotte uptown skyline at sunset" 
+              alt="Luxury Charlotte home for sale by top real estate agents Stone Realty Group in exclusive neighborhoods" 
               className="rounded-xl shadow-lg w-full h-48 object-cover"
               loading="lazy"
               width="320"
@@ -268,7 +268,7 @@ export default function Home() {
             />
             <img 
               src={Charlotte_NC_Skyline_Stone_Realty_Group} 
-              alt="Charlotte downtown business district" 
+              alt="Charlotte NC skyline downtown real estate market luxury condos uptown agents Stone Realty Group" 
               className="rounded-xl shadow-lg w-full h-48 object-cover"
               loading="lazy"
               width="320"
@@ -277,7 +277,7 @@ export default function Home() {
             />
             <img 
               src={Davidson_NC_Home_by_Stone_Realty_Group} 
-              alt="Charlotte residential neighborhoods" 
+              alt="Davidson North Carolina luxury home Lake Norman waterfront real estate Stone Realty Group agents" 
               className="rounded-xl shadow-lg w-full h-48 object-cover"
               loading="lazy"
               width="320"
@@ -292,7 +292,7 @@ export default function Home() {
               <div className="flex-shrink-0 w-80">
                 <img 
                   src={_4941_S_Hill_View_Dr} 
-                  alt="Charlotte uptown skyline at sunset" 
+                  alt="Luxury Charlotte home for sale by top real estate agents Stone Realty Group in exclusive neighborhoods" 
                   className="rounded-xl shadow-lg w-full h-48 object-cover"
                   loading="lazy"
                 />
@@ -300,7 +300,7 @@ export default function Home() {
               <div className="flex-shrink-0 w-80">
                 <img 
                   src={Charlotte_NC_Skyline_Stone_Realty_Group} 
-                  alt="Charlotte downtown business district" 
+                  alt="Charlotte NC skyline downtown real estate market luxury condos uptown agents Stone Realty Group" 
                   className="rounded-xl shadow-lg w-full h-48 object-cover"
                   loading="lazy"
                 />
@@ -308,7 +308,7 @@ export default function Home() {
               <div className="flex-shrink-0 w-80">
                 <img 
                   src={Davidson_NC_Home_by_Stone_Realty_Group} 
-                  alt="Charlotte residential neighborhoods" 
+                  alt="Davidson North Carolina luxury home Lake Norman waterfront real estate Stone Realty Group agents" 
                   className="rounded-xl shadow-lg w-full h-48 object-cover"
                   loading="lazy"
                 />
