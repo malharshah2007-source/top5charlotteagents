@@ -49,12 +49,12 @@ const agents: Agent[] = [
   {
     id: "josh-stone",
     name: "Josh Stone",
-    title: "Belmont & Lake Wylie Specialist",
+    title: "High-Performance Realtor with a People-First Approach",
     rank: 1,
     phone: "(704) 741-2141",
     email: "josh@stonerealty.com",
     image: joshStoneImage,
-    description: "Josh Stone is a dedicated real estate professional with an impressive track record in the Charlotte market. Known for his marathon running background, Josh brings the same endurance and determination to helping his clients achieve their real estate goals. He specializes in the Belmont and Lake Wylie areas.",
+    description: "As a proud resident of Belmont, North Carolina, I've found the perfect balance of small-town charm and big-city access—and I love helping others do the same. Whether you're buying your dream home near the lake or selling in one of Charlotte's dynamic surrounding communities, I bring a results-driven, people-first approach to every transaction. I specialize in Belmont and the Lake Wylie region, including sought-after neighborhoods like McLean, Eagle Park, South Point Ridge, Stowe Pointe, Reflection Pointe, and Timberlake. My clients also rely on me for deep market knowledge in nearby areas like Mount Holly, Cramerton, Lake Wylie, and South Gastonia, where lifestyle, schools, and investment potential all play a critical role in decision-making. With a strong background in negotiation, local expertise, and an intuitive understanding of client needs, I'm known for being responsive, strategic, and highly personable.",
     stats: {
       volume: "54",
       transactions: "$195K-$1.5M",
@@ -65,12 +65,12 @@ const agents: Agent[] = [
   {
     id: "mackenzie-siek",
     name: "Mackenzie Siek",
-    title: "In-Town Charlotte & Condo Specialist",
+    title: "In-Town Condo Specialist with a Designer's Eye",
     rank: 2,
     phone: "(704) 610-0959",
     email: "mackenzie@stonerealty.com",
     image: mackenzieSiekImage,
-    description: "Mackenzie Siek brings a unique blend of finance expertise and design sensibility to Charlotte real estate. With her finance degree from UNC Charlotte, she's become the go-to agent for in-town living and condo sales. Mackenzie specializes in Uptown Charlotte and helps clients navigate the urban lifestyle.",
+    description: "Born and raised in Charlotte, I've had a front-row seat to the city's rapid transformation—and I've made it my mission to help clients thrive in this ever-evolving market. My specialty lies in Charlotte's booming condo and townhome market, particularly in sought-after buildings like Avenue Uptown, Trademark, SKYE Condos, The Arlington, The Madison, The Ratcliffe, and beyond. I also work extensively in vibrant urban neighborhoods like Wesley Heights, South End, Uptown, and Dilworth, helping clients buy and sell with confidence. My real estate journey began early, tagging along with my father, a local builder, as he toured job sites and model homes across the region. Those formative years taught me how to spot quality construction and exceptional design—insights that now serve my clients well in both resale and new development properties.",
     stats: {
       volume: "32",
       transactions: "$120K-$910K",
@@ -81,12 +81,12 @@ const agents: Agent[] = [
   {
     id: "hasty-millen",
     name: "Hasty Millen",
-    title: "Relocation & Family Home Specialist",
+    title: "South Charlotte Expert and Skilled Buyer Advocate",
     rank: 3,
     phone: "(704) 389-9956",
     email: "hasty@stonerealty.com",
     image: hastyMillenImage,
-    description: "As a Charlotte native and mother, Hasty Millen understands what families need when buying or selling homes in the area. With over 20 years of local experience, she has deep knowledge of Charlotte's neighborhoods, schools, and communities. Hasty specializes in helping families relocate to Charlotte.",
+    description: "With over 20 years of firsthand experience living and working in Charlotte, I've watched this city evolve from a Southern gem into one of the fastest-growing real estate markets in the country. As a full-time real estate professional closing 40 to 50 homes each year, I outperform the average Charlotte-area broker by more than tenfold. But for me, real estate isn't about volume—it's about results, relationships, and helping clients win in a competitive market. I specialize in Charlotte's most sought-after neighborhoods, including Myers Park, Dilworth, Elizabeth, Plaza Midwood, South End, and Ballantyne. Whether you're buying a luxury condo in Uptown, selling a single-family home in SouthPark, or relocating to the area from out of state, I offer local insight that only a true Charlotte insider can provide.",
     stats: {
       volume: "132",
       transactions: "$75K-$1.8M",
@@ -97,12 +97,12 @@ const agents: Agent[] = [
   {
     id: "matthew-coles",
     name: "Matthew Coles",
-    title: "Lake Norman & Military Relocation Expert",
+    title: "Lake Norman Specialist with a Calm, Strategic Edge",
     rank: 4,
     phone: "(704) 741-3281",
     email: "matthew@stonerealty.com",
     image: matthewColesImage,
-    description: "Matthew Coles brings military precision to Lake Norman real estate. As a U.S. military veteran, he understands the importance of clear communication and following through on commitments. Matthew specializes in the Lake Norman area, including Mooresville, Davidson, and Cornelius.",
+    description: "For Matthew Coles, real estate is about more than closing deals—it's about guiding people through life's transitions with clarity, calm, and trust. A U.S. military veteran with a background in tech and operations, Matthew brings discipline, strategic thinking, and modern efficiency to every step of the process—creating a smarter, smoother experience for his clients. Based in Mooresville, Matthew specializes in the Lake Norman real estate market, including highly sought-after communities like The Point, The Peninsula, Sailview, Morrison Plantation, Jetton Cove, and waterfront properties along Brawley School Road. He also serves nearby cities including Cornelius, Davidson, Huntersville, and Troutman, with in-depth knowledge of neighborhoods like Antiquity, Bailey Springs, MacAulay, and Monteith Park.",
     stats: {
       volume: "22",
       transactions: "$68K-$1M",
@@ -113,12 +113,12 @@ const agents: Agent[] = [
   {
     id: "michelle-kleven",
     name: "Michelle Kleven",
-    title: "Listing Specialist & Relocation Expert",
+    title: "Charlotte Real Estate Expert Specializing in Listings & Relocation",
     rank: 5,
     phone: "(704) 285-1976",
     email: "michelle@stonerealty.com",
     image: michelleKlevenImage,
-    description: "Michelle Kleven combines her communications degree from West Virginia University with strategic expertise to deliver exceptional results for her clients. Her background in marketing gives her a unique edge in positioning properties effectively. Michelle specializes in Fort Mill and South Charlotte.",
+    description: "Originally from West Virginia, I've proudly called Charlotte home since 2008—and I've built my real estate business on three core values: kindness, communication, and trust. With a degree in Public Relations from West Virginia University's School of Journalism and a minor in Applied Communications, I bring a natural ability to connect, inform, and advocate for my clients. My love of networking, my deep knowledge of the Charlotte real estate market, and my talent for negotiation all come together to deliver a top-tier experience for every buyer and seller I represent. I specialize in South Charlotte, particularly the neighborhoods surrounding SouthPark, including Barclay Downs, Montclair, Foxcroft, Beverly Woods, Mountainbrook, Mammoth Oaks, Sharon Woods, and Fairmeadows.",
     stats: {
       volume: "79",
       transactions: "$330K-$1.5M",
