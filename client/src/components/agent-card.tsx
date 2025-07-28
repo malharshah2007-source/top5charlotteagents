@@ -1,7 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Phone, Mail, Star, ChevronDown, ChevronUp, ExternalLink, Shield, Database } from "lucide-react";
+import { Phone, Mail, Star, ChevronDown, ChevronUp, ExternalLink } from "lucide-react";
 import type { Agent } from "@shared/schema";
 import { useState } from "react";
 import { SimpleCounter } from './simple-counter';
@@ -204,21 +204,9 @@ export function AgentCard({ agent }: AgentCardProps) {
             </div>
             <div className="lg:w-2/3">
               <div className="flex items-center mb-4">
-                <div className="flex items-center gap-3 mr-4">
-                  <Badge className="bg-gold-500 text-navy-900 text-2xl font-bold px-4 py-2">
-                    #{agent.rank}
-                  </Badge>
-                  <div className="flex flex-col gap-1">
-                    <Badge className="bg-green-100 text-green-700 text-xs flex items-center gap-1 px-2 py-1">
-                      <Shield className="w-3 h-3" />
-                      Verified Ranking
-                    </Badge>
-                    <Badge className="bg-blue-100 text-blue-700 text-xs flex items-center gap-1 px-2 py-1">
-                      <Database className="w-3 h-3" />
-                      Data-Driven
-                    </Badge>
-                  </div>
-                </div>
+                <Badge className="bg-gold-500 text-navy-900 text-2xl font-bold px-4 py-2 mr-4">
+                  #{agent.rank}
+                </Badge>
                 <h2 className="text-3xl md:text-4xl font-bold text-navy-900">{agent.name}</h2>
               </div>
               <h3 className="text-xl text-navy-700 mb-4 font-semibold">{agent.title}</h3>
