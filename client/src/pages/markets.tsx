@@ -11,42 +11,42 @@ export default function MarketsOverview() {
       href: "/markets/matthews",
       description: "Historic charm meets modern amenities in this family-friendly community",
       highlights: ["Top-rated schools", "Downtown farmers market", "Family events", "Competitive property taxes"],
-      expert: "Available Soon"
+      expert: "Market Expert"
     },
     {
       name: "Mint Hill",
       href: "/markets/mint-hill",
       description: "Suburban charm with small-town atmosphere east of Charlotte",
       highlights: ["Mint Hill Village downtown", "Lower property taxes", "Family festivals", "Safe community"],
-      expert: "Available Soon"
+      expert: "Market Expert"
     },
     {
       name: "Huntersville",
       href: "/markets/huntersville",
       description: "Lake Norman lifestyle with upscale amenities and family-friendly community",
       highlights: ["Birkdale Village shopping", "Lake Norman access", "Top-rated schools", "Express bus commute"],
-      expert: "Available Soon"
+      expert: "Market Expert"
     },
     {
       name: "Waxhaw",
       href: "/markets/waxhaw",
       description: "Historic small-town charm with modern amenities in Union County",
       highlights: ["Historic downtown", "Lower property taxes", "Top Union County schools", "First Fridays events"],
-      expert: "Available Soon"
+      expert: "Market Expert"
     },
     {
       name: "Indian Trail",
       href: "/markets/indian-trail",
       description: "Suburban convenience with small-town charm in Union County",
       highlights: ["Sun Valley Commons", "Fourth of July Parade", "New construction homes", "Union County schools"],
-      expert: "Available Soon"
+      expert: "Market Expert"
     },
     {
       name: "Ballantyne",
       href: "/markets/ballantyne",
       description: "Upscale master-planned community in South Charlotte",
       highlights: ["Ballantyne Village", "Championship golf courses", "Top-rated schools", "Luxury amenities"],
-      expert: "Available Soon"
+      expert: "Market Expert"
     },
     {
       name: "Charlotte",
@@ -184,7 +184,7 @@ export default function MarketsOverview() {
                     href={market.href}
                     className="inline-flex items-center text-gold-600 hover:text-gold-700 font-medium group-hover:underline transition-all duration-300"
                   >
-                    {(market.name === "Matthews" || market.name === "Mint Hill" || market.name === "Huntersville" || market.name === "Waxhaw" || market.name === "Indian Trail" || market.name === "Ballantyne") ? "Coming Soon" : "View Market Analysis"}
+                    View Market Analysis
                     <ArrowRight className="w-4 h-4 ml-1 group-hover:translate-x-1 transition-transform duration-300" />
                   </a>
                 </CardContent>
