@@ -135,7 +135,6 @@ export default function MarketsOverview() {
           <p className="text-xl text-blue-100 mb-8">
             Comprehensive real estate expertise across Charlotte's most desirable communities
           </p>
-          
         </div>
       </section>
 

@@ -240,20 +240,20 @@ export default function IndianTrailMarket() {
         </div>
       </section>
 
-      {/* Coming Soon CTA */}
+      {/* Contact CTA */}
       <section className="py-16 bg-navy-900 text-white">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="text-3xl font-bold mb-6">Interested in Indian Trail Real Estate?</h2>
+          <h2 className="text-3xl font-bold mb-6">Ready to Explore Your Market?</h2>
           <p className="text-xl text-blue-100 mb-8">
-            Contact our team for the latest market insights and available properties in Indian Trail
+            Connect with our local market experts for personalized insights and guidance
           </p>
           <div className="bg-white/10 rounded-lg p-8 mb-8">
-            <h3 className="text-2xl font-bold text-gold-400 mb-4">Expert Guidance Coming Soon</h3>
+            <h3 className="text-2xl font-bold text-gold-400 mb-4">Connect with an Expert</h3>
             <p className="text-blue-100 mb-6">
-              We're expanding our market coverage to include Indian Trail. Get in touch to learn about current opportunities and market trends.
+              Our team provides comprehensive market insights and personalized guidance for Indian Trail and surrounding Union County communities.
             </p>
             <Button asChild className="bg-gold-500 text-navy-900 hover:bg-gold-400 px-8 py-3 text-lg">
-              <a href="/#contact">Contact Our Team</a>
+              <a href="/#contact">Get in Touch</a>
             </Button>
           </div>
         </div>
