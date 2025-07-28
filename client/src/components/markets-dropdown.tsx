@@ -12,6 +12,7 @@ const marketLinks: MarketLink[] = [
   { name: "Huntersville", href: "/markets/huntersville" },
   { name: "Waxhaw", href: "/markets/waxhaw" },
   { name: "Indian Trail", href: "/markets/indian-trail" },
+  { name: "Ballantyne", href: "/markets/ballantyne" },
   { name: "Charlotte", href: "/market-updates/charlotte" },
   { name: "Davidson", href: "/market-updates/davidson" },
   { name: "Fort Mill", href: "/market-updates/fort-mill" },
@@ -84,7 +85,7 @@ export function MarketsDropdown() {
               onClick={() => setIsOpen(false)}
             >
               {market.name}
-              {(market.name === "Matthews" || market.name === "Mint Hill" || market.name === "Huntersville" || market.name === "Waxhaw" || market.name === "Indian Trail") && (
+              {(market.name === "Matthews" || market.name === "Mint Hill" || market.name === "Huntersville" || market.name === "Waxhaw" || market.name === "Indian Trail" || market.name === "Ballantyne") && (
                 <span className="text-xs text-gold-600 ml-2">(New)</span>
               )}
             </a>

@@ -42,6 +42,13 @@ export default function MarketsOverview() {
       expert: "Available Soon"
     },
     {
+      name: "Ballantyne",
+      href: "/markets/ballantyne",
+      description: "Upscale master-planned community in South Charlotte",
+      highlights: ["Ballantyne Village", "Championship golf courses", "Top-rated schools", "Luxury amenities"],
+      expert: "Available Soon"
+    },
+    {
       name: "Charlotte",
       href: "/market-updates/charlotte",
       description: "The Queen City's diverse neighborhoods and thriving urban core",
@@ -123,7 +130,7 @@ export default function MarketsOverview() {
           </p>
           <div className="flex justify-center">
             <Badge className="bg-gold-500 text-navy-900 px-4 py-2 text-lg">
-              11 Market Specializations
+              12 Market Specializations
             </Badge>
           </div>
         </div>
@@ -177,7 +184,7 @@ export default function MarketsOverview() {
                     href={market.href}
                     className="inline-flex items-center text-gold-600 hover:text-gold-700 font-medium group-hover:underline transition-all duration-300"
                   >
-                    {(market.name === "Matthews" || market.name === "Mint Hill" || market.name === "Huntersville" || market.name === "Waxhaw" || market.name === "Indian Trail") ? "Coming Soon" : "View Market Analysis"}
+                    {(market.name === "Matthews" || market.name === "Mint Hill" || market.name === "Huntersville" || market.name === "Waxhaw" || market.name === "Indian Trail" || market.name === "Ballantyne") ? "Coming Soon" : "View Market Analysis"}
                     <ArrowRight className="w-4 h-4 ml-1 group-hover:translate-x-1 transition-transform duration-300" />
                   </a>
                 </CardContent>
@@ -223,7 +230,7 @@ export default function MarketsOverview() {
                 <div className="w-16 h-16 bg-gold-500 rounded-full flex items-center justify-center mx-auto mb-4">
                   <MapPin className="w-8 h-8 text-navy-900" />
                 </div>
-                <div className="text-3xl font-bold text-navy-900 mb-2">11</div>
+                <div className="text-3xl font-bold text-navy-900 mb-2">12</div>
                 <div className="text-gray-600">Market Areas</div>
               </CardContent>
             </Card>
