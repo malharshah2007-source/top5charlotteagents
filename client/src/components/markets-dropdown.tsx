@@ -85,9 +85,6 @@ export function MarketsDropdown() {
               onClick={() => setIsOpen(false)}
             >
               {market.name}
-              {(market.name === "Matthews" || market.name === "Mint Hill" || market.name === "Huntersville" || market.name === "Waxhaw" || market.name === "Indian Trail" || market.name === "Ballantyne") && (
-                <span className="text-xs text-gold-600 ml-2">(New)</span>
-              )}
             </a>
           ))}
         </div>
