@@ -70,7 +70,7 @@ export default function WhitePapers() {
                   </div>
                   <div className="flex items-center text-gray-500 text-sm">
                     <User className="w-4 h-4 mr-1" />
-                    Stone Realty Group Research
+                    by Matthew Coles, Stone Realty Group
                   </div>
                 </div>
                 
@@ -106,7 +106,7 @@ export default function WhitePapers() {
                   </div>
                   <div className="flex items-center text-gray-500 text-sm">
                     <User className="w-4 h-4 mr-1" />
-                    Stone Realty Group Research
+                    by Josh Stone, Stone Realty Group
                   </div>
                 </div>
                 
@@ -142,7 +142,7 @@ export default function WhitePapers() {
                   </div>
                   <div className="flex items-center text-gray-500 text-sm">
                     <User className="w-4 h-4 mr-1" />
-                    Stone Realty Group Research
+                    by Michelle Kleven, Stone Realty Group
                   </div>
                 </div>
                 
@@ -181,7 +181,7 @@ export default function WhitePapers() {
                   </div>
                   <div className="flex items-center text-gray-500 text-sm">
                     <User className="w-4 h-4 mr-1" />
-                    Stone Realty Group Research
+                    by Matt Stone, Stone Realty Group
                   </div>
                 </div>
                 

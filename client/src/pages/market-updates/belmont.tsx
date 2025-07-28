@@ -46,9 +46,18 @@ export default function BelmontMarketUpdate() {
             <h1 className="text-4xl md:text-5xl font-bold mb-6">
               Belmont <span className="text-gold-400">Market Update</span>
             </h1>
-            <p className="text-xl text-blue-100 mb-8">
+            <p className="text-xl text-blue-100 mb-4">
               June 2025 Real Estate Market Brief
             </p>
+            <div className="text-center mb-8">
+              <p className="text-blue-200 text-lg mb-2">Market Analysis by</p>
+              <div className="inline-flex items-center bg-white/10 rounded-lg px-4 py-2">
+                <div className="text-left">
+                  <div className="font-bold text-gold-400">Josh Stone</div>
+                  <div className="text-sm text-blue-100">Stone Realty Group | Published January 28, 2025</div>
+                </div>
+              </div>
+            </div>
             
             {/* Key Stats */}
             <div className="grid md:grid-cols-3 gap-6">
@@ -131,6 +140,39 @@ export default function BelmontMarketUpdate() {
       </section>
 
       {/* Footer */}
+      {/* Agent Contact CTA Section */}
+      <section className="py-16 bg-navy-900 text-white">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <h2 className="text-3xl font-bold mb-6">Ready to Buy or Sell in Belmont?</h2>
+          <p className="text-xl text-blue-100 mb-8">
+            Get expert guidance from Josh Stone, your local Belmont market specialist
+          </p>
+          <div className="bg-white/10 rounded-lg p-8 mb-8">
+            <h3 className="text-2xl font-bold text-gold-400 mb-4">Josh Stone</h3>
+            <p className="text-blue-100 mb-6">
+              Specializing in Belmont and Gaston County properties with deep knowledge of local market trends, new construction, and investment opportunities.
+            </p>
+            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+              <a 
+                href="/#agents" 
+                className="bg-gold-500 text-navy-900 hover:bg-gold-400 px-8 py-3 rounded-lg font-semibold transition-colors"
+              >
+                View Josh's Profile
+              </a>
+              <a 
+                href="/#contact" 
+                className="border-2 border-gold-400 text-gold-400 hover:bg-gold-400 hover:text-navy-900 px-8 py-3 rounded-lg font-semibold transition-colors"
+              >
+                Contact Josh Today
+              </a>
+            </div>
+          </div>
+          <p className="text-sm text-blue-200">
+            Part of Stone Realty Group - Charlotte's Top 5 Real Estate Team
+          </p>
+        </div>
+      </section>
+
       <StandardFooter />
     </>
   );
