@@ -53,7 +53,7 @@ export default function UptownCharlotteMarketUpdate() {
               <p className="text-blue-200 text-lg mb-2">Market Analysis by</p>
               <div className="inline-flex items-center bg-white/10 rounded-lg px-4 py-2">
                 <div className="text-left">
-                  <div className="font-bold text-gold-400">Michelle Kleven</div>
+                  <div className="font-bold text-gold-400">Mackenzie Siek</div>
                   <div className="text-sm text-blue-100">Stone Realty Group | Published January 28, 2025</div>
                 </div>
               </div>
@@ -145,10 +145,10 @@ export default function UptownCharlotteMarketUpdate() {
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h2 className="text-3xl font-bold mb-6">Ready to Buy or Sell in Uptown Charlotte?</h2>
           <p className="text-xl text-blue-100 mb-8">
-            Get expert guidance from Michelle Kleven, your Uptown Charlotte specialist
+            Get expert guidance from Mackenzie Siek, your Uptown Charlotte specialist
           </p>
           <div className="bg-white/10 rounded-lg p-8 mb-8">
-            <h3 className="text-2xl font-bold text-gold-400 mb-4">Michelle Kleven</h3>
+            <h3 className="text-2xl font-bold text-gold-400 mb-4">Mackenzie Siek</h3>
             <p className="text-blue-100 mb-6">
               Specializing in Uptown Charlotte condos, luxury high-rises, and urban living with expertise in the downtown market dynamics.
             </p>
@@ -157,13 +157,13 @@ export default function UptownCharlotteMarketUpdate() {
                 href="/#agents" 
                 className="bg-gold-500 text-navy-900 hover:bg-gold-400 px-8 py-3 rounded-lg font-semibold transition-colors"
               >
-                View Michelle's Profile
+                View Mackenzie's Profile
               </a>
               <a 
                 href="/#contact" 
                 className="border-2 border-gold-400 text-gold-400 hover:bg-gold-400 hover:text-navy-900 px-8 py-3 rounded-lg font-semibold transition-colors"
               >
-                Contact Michelle Today
+                Contact Mackenzie Today
               </a>
             </div>
           </div>

@@ -142,7 +142,7 @@ export default function WhitePapers() {
                   </div>
                   <div className="flex items-center text-gray-500 text-sm">
                     <User className="w-4 h-4 mr-1" />
-                    by Michelle Kleven, Stone Realty Group
+                    by Hasty Millen, Stone Realty Group
                   </div>
                 </div>
                 
