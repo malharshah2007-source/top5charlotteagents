@@ -80,6 +80,7 @@ This is a comprehensive real estate website showcasing Charlotte's top 5 real es
 ✓ Added Huntersville NC market page as third dropdown option featuring Birkdale Village shopping, Lake Norman lifestyle, family-friendly amenities, quality education, luxury housing options, convenient I-77 commute, moderate property taxes, and safe community environment (January 28, 2025)
 ✓ Created Waxhaw NC market page as fourth dropdown option with historic downtown charm, Union County schools, lower property taxes, First Fridays events, diverse housing from historic homes to modern subdivisions, and 40-50 minute commute to Charlotte (January 28, 2025)
 ✓ Removed "Part of Stone Realty Group - Charlotte's Top 5 Real Estate Team" text from all 10 market pages for cleaner call-to-action sections (January 28, 2025)
+✓ Added Indian Trail NC market page as fifth dropdown option featuring Sun Valley Commons, Union County schools, Fourth of July Parade, new construction homes, community amenities, 30-45 minute Charlotte commute, and lower Union County property taxes (January 28, 2025)
 
 ## User Preferences
 
