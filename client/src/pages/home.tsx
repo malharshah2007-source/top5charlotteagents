@@ -23,6 +23,7 @@ import { NeighborhoodGuide } from "@/components/neighborhood-guide";
 import { MarketInsights } from "@/components/market-insights";
 import { SimpleTestimonials } from "@/components/simple-testimonials";
 import { AgentMatcher } from "@/components/agent-matcher";
+import { RankingMethodology } from "@/components/ranking-methodology";
 
 import { FooterAccessibility } from "@/components/footer-accessibility";
 import { StandardFooter } from "@/components/standard-footer";
@@ -421,6 +422,9 @@ export default function Home() {
 
       {/* Agent Matcher Section */}
       <AgentMatcher agents={agents} />
+
+      {/* Ranking Methodology Section */}
+      <RankingMethodology />
 
       {/* Top Agents Section */}
       <section id="agents" className="pt-8 pb-4 bg-white">
