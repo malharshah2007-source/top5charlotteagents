@@ -58,7 +58,7 @@ export default function TegaCayMarket() {
         </div>
       </section>
 
-      {/* What is Tega Cay Known For Section */}
+      {/* Discovering Tega Cay's Unique Identity Section */}
       <section className="py-16 bg-white">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <Card>
@@ -67,16 +67,16 @@ export default function TegaCayMarket() {
                 <div className="w-12 h-12 bg-gold-500 rounded-lg flex items-center justify-center mr-4">
                   <TreePine className="w-6 h-6 text-navy-900" />
                 </div>
-                <h2 className="text-3xl font-bold text-navy-900">What is Tega Cay Known For?</h2>
+                <h2 className="text-3xl font-bold text-navy-900">Discovering Tega Cay's Unique Identity</h2>
               </div>
               
               <div className="prose prose-lg max-w-none text-gray-700">
                 <p className="mb-6 leading-relaxed">
-                  The name "Tega Cay" actually comes from a Polynesian phrase meaning "Beautiful Peninsula," and fittingly, the city is known for its natural beauty and recreational lifestyle. Tega Cay is essentially a residential community built around Lake Wylie, featuring lots of waterfront homes and a resort-like vibe.
+                  Tega Cay, whose name originates from a Polynesian phrase meaning "Beautiful Peninsula," is a picturesque community nestled along the shores of Lake Wylie in South Carolina. Known for its scenic beauty, resort-style amenities, and laid-back lifestyle, Tega Cay offers residents an exceptional quality of life.
                 </p>
                 
                 <p className="mb-6 leading-relaxed">
-                  It's famous for its 27-hole golf course (Tega Cay Golf Club) and the accompanying clubhouse and facilities – a big draw for golf enthusiasts. The city also has multiple tennis courts, walking trails, boat launches, and community amenities that create an active, vacation-home atmosphere year-round.
+                  Originally developed as a vacation retreat, today it is a thriving, year-round residential city, consistently recognized as one of the safest and most family-friendly communities in the Charlotte metro area.
                 </p>
               </div>
             </CardContent>
@@ -84,8 +84,34 @@ export default function TegaCayMarket() {
         </div>
       </section>
 
-      {/* Community Type Section */}
+      {/* Lakefront Lifestyle and Recreation Section */}
       <section className="py-16 bg-gray-50">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+          <Card>
+            <CardContent className="p-8">
+              <div className="flex items-center mb-6">
+                <div className="w-12 h-12 bg-gold-500 rounded-lg flex items-center justify-center mr-4">
+                  <TreePine className="w-6 h-6 text-navy-900" />
+                </div>
+                <h2 className="text-3xl font-bold text-navy-900">Lakefront Lifestyle and Recreation</h2>
+              </div>
+              
+              <div className="prose prose-lg max-w-none text-gray-700">
+                <p className="mb-6 leading-relaxed">
+                  Life in Tega Cay revolves around the water and outdoors. The city is famous for its expansive 27-hole Tega Cay Golf Club, complete with a vibrant clubhouse and stunning lake views. Boating enthusiasts frequent the local marina, while families and neighbors gather at Windjammer Park—a community favorite offering lakeside picnics, swimming, and community events.
+                </p>
+                
+                <p className="mb-6 leading-relaxed">
+                  The Tega Cay Beach & Swim Center adds to the resort-like ambiance, providing a pool complex and facilities enjoyed by residents year-round. Miles of scenic walking trails wind through the community, offering peaceful escapes and exercise opportunities for all ages.
+                </p>
+              </div>
+            </CardContent>
+          </Card>
+        </div>
+      </section>
+
+      {/* Close-Knit Community Vibe Section */}
+      <section className="py-16 bg-white">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <Card>
             <CardContent className="p-8">
@@ -93,16 +119,16 @@ export default function TegaCayMarket() {
                 <div className="w-12 h-12 bg-gold-500 rounded-lg flex items-center justify-center mr-4">
                   <Users className="w-6 h-6 text-navy-900" />
                 </div>
-                <h2 className="text-3xl font-bold text-navy-900">What Type of Community is Tega Cay?</h2>
+                <h2 className="text-3xl font-bold text-navy-900">Close-Knit Community Vibe</h2>
               </div>
               
               <div className="prose prose-lg max-w-none text-gray-700">
                 <p className="mb-6 leading-relaxed">
-                  Tega Cay is a close-knit, upscale residential community. It originally began as a vacation home development decades ago but has since evolved into a year-round city with a mix of retirees, professionals, and families. The community has a bit of a resort feel – you'll see people driving golf carts to neighbors' houses or down to the club.
+                  Tega Cay maintains a genuine community spirit, marked by neighborly interactions and frequent social gatherings. Many residents commute around the community via golf carts, reflecting the relaxed and welcoming environment. City-run events, local clubs, and youth sports leagues keep the community engaged and active.
                 </p>
                 
                 <p className="mb-6 leading-relaxed">
-                  Many neighborhoods in Tega Cay don't have sidewalks (given the hilly, wooded terrain), but there's a great sense of community through clubs, events, and the shared recreational amenities. It's the kind of place where neighbors know each other and gathering for community events is common.
+                  Local gems like Glennon's Bakery and neighborhood eateries near the golf club further cultivate the town's friendly, hometown feel. Stone Realty Group frequently highlights how this strong sense of community makes Tega Cay particularly appealing to families seeking both luxury and genuine neighborhood connections.
                 </p>
               </div>
             </CardContent>
@@ -110,8 +136,8 @@ export default function TegaCayMarket() {
         </div>
       </section>
 
-      {/* Schools Section */}
-      <section className="py-16 bg-white">
+      {/* Exceptional Schools Section */}
+      <section className="py-16 bg-gray-50">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <Card>
             <CardContent className="p-8">
@@ -119,16 +145,16 @@ export default function TegaCayMarket() {
                 <div className="w-12 h-12 bg-gold-500 rounded-lg flex items-center justify-center mr-4">
                   <GraduationCap className="w-6 h-6 text-navy-900" />
                 </div>
-                <h2 className="text-3xl font-bold text-navy-900">How are the Schools in Tega Cay, SC?</h2>
+                <h2 className="text-3xl font-bold text-navy-900">Exceptional Schools and Educational Opportunities</h2>
               </div>
               
               <div className="prose prose-lg max-w-none text-gray-700">
                 <p className="mb-6 leading-relaxed">
-                  Tega Cay is served by the Fort Mill School District, which is one of the best school districts in South Carolina. The schools in this district are a huge reason families move to the area. For Tega Cay specifically, children typically attend Gold Hill Elementary or Tega Cay Elementary (a relatively new school), Gold Hill Middle, and then Fort Mill High School or the newer Catawba Ridge High School, depending on zoning.
+                  Families often choose Tega Cay specifically for the exceptional schools offered by the highly acclaimed Fort Mill School District. Schools serving the area—including Tega Cay Elementary, Gold Hill Elementary, Gold Hill Middle School, Fort Mill High, and the newly constructed Catawba Ridge High—consistently rank among the best in South Carolina, boasting impressive academic records and robust extracurricular programs.
                 </p>
                 
                 <p className="mb-6 leading-relaxed">
-                  All of these schools have excellent reputations, often topping state rankings for academic performance, and many families specifically choose Tega Cay to access these schools while enjoying the lakefront lifestyle.
+                  Active parental involvement and community support further elevate the educational experience, making Tega Cay an ideal location for families prioritizing both academic excellence and quality of life.
                 </p>
               </div>
             </CardContent>
@@ -136,8 +162,8 @@ export default function TegaCayMarket() {
         </div>
       </section>
 
-      {/* Housing Options Section */}
-      <section className="py-16 bg-gray-50">
+      {/* Diverse and Desirable Housing Section */}
+      <section className="py-16 bg-white">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <Card>
             <CardContent className="p-8">
@@ -145,16 +171,16 @@ export default function TegaCayMarket() {
                 <div className="w-12 h-12 bg-gold-500 rounded-lg flex items-center justify-center mr-4">
                   <Home className="w-6 h-6 text-navy-900" />
                 </div>
-                <h2 className="text-3xl font-bold text-navy-900">What Housing Options are Available in Tega Cay?</h2>
+                <h2 className="text-3xl font-bold text-navy-900">Diverse and Desirable Housing</h2>
               </div>
               
               <div className="prose prose-lg max-w-none text-gray-700">
                 <p className="mb-6 leading-relaxed">
-                  Housing in Tega Cay mostly consists of single-family homes, many of which capitalize on the lake and golf course scenery. There is a range of home styles and ages – some of the original homes from the 1970s-80s are chalet-style or contemporary lake cabins (with A-frames, etc.), whereas newer sections have traditional two-story brick or craftsman-style homes built in the 2000s and 2010s.
+                  Real estate in Tega Cay is varied and attractive, ranging from charming lakeside cabins built in the 1970s and 1980s, to modern craftsman-style homes constructed over the past two decades. Properties often leverage the natural landscape, offering wooded lots, lake views, and scenic golf course backdrops.
                 </p>
                 
                 <p className="mb-6 leading-relaxed">
-                  If you drive through Tega Cay, you'll notice that because of the peninsula layout, lots are often irregularly shaped to follow the contours of the lake and hills. Many homes have private docks or lake access, and premium waterfront properties command the highest prices in the area.
+                  Stone Realty Group advises clients that homes here can vary widely, from comfortable single-family residences ideal for families, to luxury waterfront estates featuring private docks and expansive lake frontage. The unique peninsula layout creates irregularly shaped lots that follow the natural contours of the shoreline and hills.
                 </p>
               </div>
             </CardContent>
@@ -162,8 +188,8 @@ export default function TegaCayMarket() {
         </div>
       </section>
 
-      {/* Tax Information Section */}
-      <section className="py-16 bg-white">
+      {/* Attractive Tax Environment Section */}
+      <section className="py-16 bg-gray-50">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <Card>
             <CardContent className="p-8">
@@ -171,16 +197,16 @@ export default function TegaCayMarket() {
                 <div className="w-12 h-12 bg-gold-500 rounded-lg flex items-center justify-center mr-4">
                   <DollarSign className="w-6 h-6 text-navy-900" />
                 </div>
-                <h2 className="text-3xl font-bold text-navy-900">Is Tega Cay Expensive Tax-Wise?</h2>
+                <h2 className="text-3xl font-bold text-navy-900">Attractive Tax Environment</h2>
               </div>
               
               <div className="prose prose-lg max-w-none text-gray-700">
                 <p className="mb-6 leading-relaxed">
-                  Interestingly, one advantage of Tega Cay (and Fort Mill/Tega Cay generally) is that while the area is upscale, the taxes are still the standard South Carolina rates, which tend to be lower than North Carolina. South Carolina property tax on a primary residence is low (4% assessment ratio vs 6% for non-resident), and there's the benefit of no state income tax in South Carolina.
+                  Despite its upscale environment, Tega Cay offers a surprisingly favorable tax climate. Property taxes here benefit from South Carolina's lower assessment rates on primary residences, often resulting in significant savings compared to similarly priced homes in nearby North Carolina communities.
                 </p>
                 
                 <p className="mb-6 leading-relaxed">
-                  This tax advantage, combined with the high-quality Fort Mill schools and lakefront lifestyle, makes Tega Cay particularly attractive to families and retirees seeking upscale living with favorable tax treatment.
+                  Although Tega Cay does levy city taxes in addition to York County taxes, residents frequently find these combined rates quite reasonable given the community's extensive amenities and quality of life. The absence of state income tax in South Carolina provides additional financial benefits for residents.
                 </p>
               </div>
             </CardContent>
@@ -188,8 +214,8 @@ export default function TegaCayMarket() {
         </div>
       </section>
 
-      {/* Lifestyle Section */}
-      <section className="py-16 bg-gray-50">
+      {/* Everyday Life in Tega Cay Section */}
+      <section className="py-16 bg-white">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <Card>
             <CardContent className="p-8">
@@ -197,16 +223,16 @@ export default function TegaCayMarket() {
                 <div className="w-12 h-12 bg-gold-500 rounded-lg flex items-center justify-center mr-4">
                   <TreePine className="w-6 h-6 text-navy-900" />
                 </div>
-                <h2 className="text-3xl font-bold text-navy-900">What Kind of Lifestyle Can I Expect in Tega Cay?</h2>
+                <h2 className="text-3xl font-bold text-navy-900">Everyday Life in Tega Cay</h2>
               </div>
               
               <div className="prose prose-lg max-w-none text-gray-700">
                 <p className="mb-6 leading-relaxed">
-                  The lifestyle in Tega Cay is often described as relaxed and recreation-oriented. In the evenings or weekends, you might take your golf cart or bike to the clubhouse for a meal or round of golf. Neighbors often gather for cookouts or meet up on the lake to boat around.
+                  The Tega Cay lifestyle is relaxed yet active, mirroring its resort-like surroundings. Days might include golf outings, boat trips on Lake Wylie, or leisurely walks along miles of scenic trails. Community-led events like summer concerts, outdoor movie nights, and holiday celebrations encourage regular social interactions among neighbors.
                 </p>
                 
                 <p className="mb-6 leading-relaxed">
-                  If you like staying active, you'll have plenty to do – whether it's playing tennis, golfing, walking the scenic trails, or joining a boat club. The community organizes events (like outdoor summer concerts, holiday celebrations, and social gatherings) that bring residents together and maintain that close-knit community feel.
+                  Though primarily residential, residents enjoy easy access to shopping and dining in nearby Fort Mill or Lake Wylie, ensuring everyday conveniences are never far away. The balance of tranquil lake living with accessibility to urban amenities makes Tega Cay uniquely appealing to diverse demographics.
                 </p>
               </div>
             </CardContent>
@@ -215,7 +241,7 @@ export default function TegaCayMarket() {
       </section>
 
       {/* Key Features Grid */}
-      <section className="py-16 bg-white">
+      <section className="py-16 bg-gray-50">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
             <h2 className="text-3xl font-bold text-navy-900 mb-4">Why Choose Tega Cay</h2>
@@ -229,7 +255,7 @@ export default function TegaCayMarket() {
                   <TreePine className="w-6 h-6 text-navy-900" />
                 </div>
                 <h3 className="font-bold text-navy-900 mb-2">Waterfront Living</h3>
-                <p className="text-sm text-gray-600">Lake Wylie access, private docks, boat launches, resort atmosphere</p>
+                <p className="text-sm text-gray-600">Lake Wylie access, Windjammer Park, marina, Beach & Swim Center</p>
               </CardContent>
             </Card>
             
@@ -238,8 +264,8 @@ export default function TegaCayMarket() {
                 <div className="w-12 h-12 bg-gold-500 rounded-lg flex items-center justify-center mx-auto mb-4">
                   <GraduationCap className="w-6 h-6 text-navy-900" />
                 </div>
-                <h3 className="font-bold text-navy-900 mb-2">Top Schools</h3>
-                <p className="text-sm text-gray-600">Fort Mill School District - one of SC's best performing districts</p>
+                <h3 className="font-bold text-navy-900 mb-2">Exceptional Schools</h3>
+                <p className="text-sm text-gray-600">Fort Mill District: Tega Cay Elementary, Catawba Ridge High</p>
               </CardContent>
             </Card>
             
@@ -248,8 +274,8 @@ export default function TegaCayMarket() {
                 <div className="w-12 h-12 bg-gold-500 rounded-lg flex items-center justify-center mx-auto mb-4">
                   <DollarSign className="w-6 h-6 text-navy-900" />
                 </div>
-                <h3 className="font-bold text-navy-900 mb-2">Tax Advantages</h3>
-                <p className="text-sm text-gray-600">No SC state income tax, lower property tax rates than NC</p>
+                <h3 className="font-bold text-navy-900 mb-2">Tax Benefits</h3>
+                <p className="text-sm text-gray-600">No SC income tax, lower property assessment rates</p>
               </CardContent>
             </Card>
             
@@ -258,8 +284,8 @@ export default function TegaCayMarket() {
                 <div className="w-12 h-12 bg-gold-500 rounded-lg flex items-center justify-center mx-auto mb-4">
                   <Users className="w-6 h-6 text-navy-900" />
                 </div>
-                <h3 className="font-bold text-navy-900 mb-2">Resort Lifestyle</h3>
-                <p className="text-sm text-gray-600">27-hole golf course, tennis courts, clubhouse, community events</p>
+                <h3 className="font-bold text-navy-900 mb-2">Community Spirit</h3>
+                <p className="text-sm text-gray-600">Golf cart lifestyle, Glennon's Bakery, neighborhood events</p>
               </CardContent>
             </Card>
           </div>
