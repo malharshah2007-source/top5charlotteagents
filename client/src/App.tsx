@@ -11,6 +11,7 @@ import PrivacyPolicy from "@/pages/privacy-policy";
 import MarketsOverview from "@/pages/markets";
 import MatthewsMarket from "@/pages/matthews";
 import MintHillMarket from "@/pages/mint-hill";
+import HuntersvilleMarket from "@/pages/huntersville";
 
 import About from "@/pages/about";
 import CharlotteMarketUpdate from "@/pages/market-updates/charlotte";
@@ -30,6 +31,7 @@ function Router() {
       <Route path="/markets" component={MarketsOverview} />
       <Route path="/markets/matthews" component={MatthewsMarket} />
       <Route path="/markets/mint-hill" component={MintHillMarket} />
+      <Route path="/markets/huntersville" component={HuntersvilleMarket} />
 
       <Route path="/about" component={About} />
       <Route path="/market-updates/charlotte" component={CharlotteMarketUpdate} />

@@ -9,6 +9,7 @@ interface MarketLink {
 const marketLinks: MarketLink[] = [
   { name: "Matthews", href: "/markets/matthews" },
   { name: "Mint Hill", href: "/markets/mint-hill" },
+  { name: "Huntersville", href: "/markets/huntersville" },
   { name: "Charlotte", href: "/market-updates/charlotte" },
   { name: "Davidson", href: "/market-updates/davidson" },
   { name: "Fort Mill", href: "/market-updates/fort-mill" },
@@ -81,7 +82,7 @@ export function MarketsDropdown() {
               onClick={() => setIsOpen(false)}
             >
               {market.name}
-              {(market.name === "Matthews" || market.name === "Mint Hill") && (
+              {(market.name === "Matthews" || market.name === "Mint Hill" || market.name === "Huntersville") && (
                 <span className="text-xs text-gold-600 ml-2">(New)</span>
               )}
             </a>
