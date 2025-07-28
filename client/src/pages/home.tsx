@@ -27,6 +27,7 @@ import { AgentMatcher } from "@/components/agent-matcher";
 import { FooterAccessibility } from "@/components/footer-accessibility";
 import { StandardFooter } from "@/components/standard-footer";
 import { measureWebVitals, preloadCriticalImages } from "@/utils/performance";
+import { MarketsDropdown } from "@/components/markets-dropdown";
 import charlotteHomeImage from "@assets/Dilworth Charlotte Home_1753521333641.jpg";
 import hastyMillenImage from "@assets/Hasty Millen Stone Realty Group_1753535450713.png";
 import mackenzieSiekImage from "@assets/Mackenzie Siek Top Charlotte Realtor_1753530534184.png";
@@ -182,7 +183,7 @@ export default function Home() {
             </div>
             <div className="hidden md:block">
               <div className="ml-10 flex items-baseline space-x-4">
-                <a href="#market-insights" className="text-gray-600 hover:text-navy-900 px-3 py-2 text-sm font-medium" aria-label="Learn about Charlotte market insights">About Charlotte</a>
+                <MarketsDropdown />
                 <Button 
                   asChild 
                   className="bg-navy-900 text-white hover:bg-navy-800"
