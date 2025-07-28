@@ -109,7 +109,7 @@ const agents: Agent[] = [
   {
     id: "michelle-kleven",
     name: "Michelle Kleven",
-    title: "Relocation Pro Making Every Move Seamless",
+    title: "Charlotte Real Estate Expert Specializing in Listings & Relocation",
     rank: 5,
     phone: "(704) 285-1976",
     email: "michelle@stonerealty.com",
