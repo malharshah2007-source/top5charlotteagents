@@ -151,8 +151,8 @@ export function AgentCard({ agent }: AgentCardProps) {
                 src={agent.image}
                 alt={`${agent.name} - Top Real Estate Agent in Charlotte NC`}
                 className="w-64 h-80 rounded-xl object-cover object-top shadow-lg mx-auto mb-4"
-                loading="lazy"
-                width="320"
+                loading={agent.rank <= 2 ? "eager" : "lazy"}
+                width="256"
                 height="320"
                 decoding="async"
               />

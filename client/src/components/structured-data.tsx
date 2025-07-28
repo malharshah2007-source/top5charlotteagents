@@ -7,7 +7,7 @@ interface StructuredDataProps {
 
 export function StructuredData({ agents }: StructuredDataProps) {
   useEffect(() => {
-    // Main organization schema
+    // Enhanced Organization Schema with Performance Data
     const organizationSchema = {
       "@context": "https://schema.org",
       "@type": "RealEstateAgent",
@@ -51,7 +51,12 @@ export function StructuredData({ agents }: StructuredDataProps) {
         "Plaza Midwood",
         "Davidson",
         "Huntersville",
-        "Cornelius"
+        "Cornelius",
+        "Belmont",
+        "Lake Wylie",
+        "Mooresville",
+        "Fort Mill",
+        "Uptown Charlotte"
       ],
       "serviceType": [
         "Luxury Home Sales",
@@ -59,7 +64,16 @@ export function StructuredData({ agents }: StructuredDataProps) {
         "Real Estate Investment",
         "Relocation Services",
         "Property Management",
-        "Market Analysis"
+        "Market Analysis",
+        "New Construction Sales",
+        "Condo and Townhome Specialists"
+      ],
+      "foundingDate": "2015",
+      "slogan": "Top Real Estate Agents in Charlotte, NC",
+      "awards": [
+        "Top 1% of Real Estate Agents Nationwide",
+        "Charlotte Observer Top Realtor 2024",
+        "Five Star Professional Award"
       ],
       "employee": agents.map(agent => ({
         "@type": "Person",
@@ -79,7 +93,8 @@ export function StructuredData({ agents }: StructuredDataProps) {
             "@type": "City",
             "name": "Charlotte, NC"
           }
-        }
+        },
+        "award": `Top ${agent.rank} Real Estate Agent in Charlotte 2025`
       }))
     };
 

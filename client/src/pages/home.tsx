@@ -3,6 +3,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Phone, Mail, MapPin, Star, ArrowRight } from "lucide-react";
 import { useState } from "react";
+import * as React from "react";
 import { SEOHead } from "@/components/seo-head";
 import { StructuredData } from "@/components/structured-data";
 import { AgentCard } from "@/components/agent-card";
@@ -25,6 +26,7 @@ import { SimpleTestimonials } from "@/components/simple-testimonials";
 
 import { FooterAccessibility } from "@/components/footer-accessibility";
 import { StandardFooter } from "@/components/standard-footer";
+import { measureWebVitals, preloadCriticalImages } from "@/utils/performance";
 import charlotteHomeImage from "@assets/Dilworth Charlotte Home_1753521333641.jpg";
 import hastyMillenImage from "@assets/Hasty Millen Stone Realty Group_1753535450713.png";
 import mackenzieSiekImage from "@assets/Mackenzie Siek Top Charlotte Realtor_1753530534184.png";
@@ -143,6 +145,15 @@ const testimonials = [
 ];
 
 export default function Home() {
+  // Performance monitoring and optimization
+  React.useEffect(() => {
+    measureWebVitals();
+    
+    // Preload critical agent images
+    const criticalImages = agents.slice(0, 3).map(agent => agent.image);
+    preloadCriticalImages(criticalImages);
+  }, []);
+
   const handleCallClick = (agentName: string) => {
     trackEvent('call_agent', 'contact', agentName);
   };
