@@ -59,6 +59,12 @@ export function generateSitemapUrls(): SitemapUrl[] {
       changefreq: 'monthly',
       priority: 0.8
     },
+    {
+      loc: `${baseUrl}/markets`,
+      lastmod: getLastModDate('main-nav'),
+      changefreq: 'monthly',
+      priority: 0.8
+    },
 
     // Agent profile sections (on home page) = 0.7
     // These are anchor links to sections on the home page with agent information
@@ -114,6 +120,50 @@ export function generateSitemapUrls(): SitemapUrl[] {
     },
     {
       loc: `${baseUrl}/market-updates/davidson`,
+      lastmod: getLastModDate('market'),
+      changefreq: 'monthly',
+      priority: 0.6
+    },
+
+    // Individual market area pages = 0.6
+    {
+      loc: `${baseUrl}/markets/matthews`,
+      lastmod: getLastModDate('market'),
+      changefreq: 'monthly',
+      priority: 0.6
+    },
+    {
+      loc: `${baseUrl}/markets/mint-hill`,
+      lastmod: getLastModDate('market'),
+      changefreq: 'monthly',
+      priority: 0.6
+    },
+    {
+      loc: `${baseUrl}/markets/huntersville`,
+      lastmod: getLastModDate('market'),
+      changefreq: 'monthly',
+      priority: 0.6
+    },
+    {
+      loc: `${baseUrl}/markets/waxhaw`,
+      lastmod: getLastModDate('market'),
+      changefreq: 'monthly',
+      priority: 0.6
+    },
+    {
+      loc: `${baseUrl}/markets/indian-trail`,
+      lastmod: getLastModDate('market'),
+      changefreq: 'monthly',
+      priority: 0.6
+    },
+    {
+      loc: `${baseUrl}/markets/ballantyne`,
+      lastmod: getLastModDate('market'),
+      changefreq: 'monthly',
+      priority: 0.6
+    },
+    {
+      loc: `${baseUrl}/markets/tega-cay`,
       lastmod: getLastModDate('market'),
       changefreq: 'monthly',
       priority: 0.6
