@@ -271,17 +271,13 @@ export default function BallantyneMarket() {
             <p className="text-blue-100 mb-6">
               Our team provides comprehensive market insights and personalized guidance for Ballantyne and surrounding South Charlotte communities.
             </p>
-            <Button asChild className="bg-gold-500 text-navy-900 hover:bg-gold-400 px-8 py-3 text-lg">
-              <a href="/#contact" onClick={(e) => {
-                e.preventDefault();
+            <Button 
+              className="bg-gold-500 text-navy-900 hover:bg-gold-400 px-8 py-3 text-lg"
+              onClick={() => {
                 window.location.href = '/#contact';
-                setTimeout(() => {
-                  const element = document.getElementById('contact');
-                  if (element) {
-                    element.scrollIntoView({ behavior: 'smooth' });
-                  }
-                }, 100);
-              }}>Get in Touch</a>
+              }}
+            >
+              Get in Touch
             </Button>
           </div>
         </div>

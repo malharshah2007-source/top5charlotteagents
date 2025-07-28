@@ -153,6 +153,27 @@ export default function Home() {
     // Preload critical agent images
     const criticalImages = agents.slice(0, 3).map(agent => agent.image);
     preloadCriticalImages(criticalImages);
+    
+    // Handle anchor scrolling on page load
+    const handleAnchorScroll = () => {
+      const hash = window.location.hash;
+      if (hash === '#contact') {
+        setTimeout(() => {
+          const element = document.getElementById('contact');
+          if (element) {
+            element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        }, 100);
+      }
+    };
+    
+    // Check hash on initial load and when hash changes
+    handleAnchorScroll();
+    window.addEventListener('hashchange', handleAnchorScroll);
+    
+    return () => {
+      window.removeEventListener('hashchange', handleAnchorScroll);
+    };
   }, []);
 
   const handleCallClick = (agentName: string) => {
