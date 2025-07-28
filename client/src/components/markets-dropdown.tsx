@@ -13,6 +13,7 @@ const marketLinks: MarketLink[] = [
   { name: "Waxhaw", href: "/markets/waxhaw" },
   { name: "Indian Trail", href: "/markets/indian-trail" },
   { name: "Ballantyne", href: "/markets/ballantyne" },
+  { name: "Tega Cay", href: "/markets/tega-cay" },
   { name: "Charlotte", href: "/market-updates/charlotte" },
   { name: "Davidson", href: "/market-updates/davidson" },
   { name: "Fort Mill", href: "/market-updates/fort-mill" },

@@ -49,6 +49,13 @@ export default function MarketsOverview() {
       expert: "Market Expert"
     },
     {
+      name: "Tega Cay",
+      href: "/markets/tega-cay",
+      description: "Beautiful Peninsula - Lake Wylie's upscale waterfront community",
+      highlights: ["Lake Wylie waterfront", "27-hole golf course", "Fort Mill schools", "No SC income tax"],
+      expert: "Market Expert"
+    },
+    {
       name: "Charlotte",
       href: "/market-updates/charlotte",
       description: "The Queen City's diverse neighborhoods and thriving urban core",
@@ -130,7 +137,7 @@ export default function MarketsOverview() {
           </p>
           <div className="flex justify-center">
             <Badge className="bg-gold-500 text-navy-900 px-4 py-2 text-lg">
-              12 Market Specializations
+              13 Market Specializations
             </Badge>
           </div>
         </div>
@@ -230,7 +237,7 @@ export default function MarketsOverview() {
                 <div className="w-16 h-16 bg-gold-500 rounded-full flex items-center justify-center mx-auto mb-4">
                   <MapPin className="w-8 h-8 text-navy-900" />
                 </div>
-                <div className="text-3xl font-bold text-navy-900 mb-2">12</div>
+                <div className="text-3xl font-bold text-navy-900 mb-2">13</div>
                 <div className="text-gray-600">Market Areas</div>
               </CardContent>
             </Card>
