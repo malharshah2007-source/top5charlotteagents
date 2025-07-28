@@ -10,6 +10,7 @@ import WhitePapers from "@/pages/white-papers";
 import PrivacyPolicy from "@/pages/privacy-policy";
 import MarketsOverview from "@/pages/markets";
 import MatthewsMarket from "@/pages/matthews";
+import MintHillMarket from "@/pages/mint-hill";
 
 import About from "@/pages/about";
 import CharlotteMarketUpdate from "@/pages/market-updates/charlotte";
@@ -28,6 +29,7 @@ function Router() {
       <Route path="/privacy-policy" component={PrivacyPolicy} />
       <Route path="/markets" component={MarketsOverview} />
       <Route path="/markets/matthews" component={MatthewsMarket} />
+      <Route path="/markets/mint-hill" component={MintHillMarket} />
 
       <Route path="/about" component={About} />
       <Route path="/market-updates/charlotte" component={CharlotteMarketUpdate} />

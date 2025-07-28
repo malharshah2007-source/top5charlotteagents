@@ -14,6 +14,13 @@ export default function MarketsOverview() {
       expert: "Available Soon"
     },
     {
+      name: "Mint Hill",
+      href: "/markets/mint-hill",
+      description: "Suburban charm with small-town atmosphere east of Charlotte",
+      highlights: ["Mint Hill Village downtown", "Lower property taxes", "Family festivals", "Safe community"],
+      expert: "Available Soon"
+    },
+    {
       name: "Charlotte",
       href: "/market-updates/charlotte",
       description: "The Queen City's diverse neighborhoods and thriving urban core",
@@ -95,7 +102,7 @@ export default function MarketsOverview() {
           </p>
           <div className="flex justify-center">
             <Badge className="bg-gold-500 text-navy-900 px-4 py-2 text-lg">
-              7 Market Specializations
+              8 Market Specializations
             </Badge>
           </div>
         </div>
@@ -107,7 +114,7 @@ export default function MarketsOverview() {
           <div className="text-center mb-12">
             <h2 className="text-3xl font-bold text-navy-900 mb-4">Where We Serve</h2>
             <p className="text-lg text-gray-700 max-w-3xl mx-auto">
-              From urban Charlotte to lakefront communities, our expert agents provide specialized knowledge 
+              From urban Charlotte to suburban communities, our expert agents provide specialized knowledge 
               for each unique market area in the greater Charlotte region.
             </p>
           </div>
@@ -149,7 +156,7 @@ export default function MarketsOverview() {
                     href={market.href}
                     className="inline-flex items-center text-gold-600 hover:text-gold-700 font-medium group-hover:underline transition-all duration-300"
                   >
-                    {market.name === "Matthews" ? "Coming Soon" : "View Market Analysis"}
+                    {(market.name === "Matthews" || market.name === "Mint Hill") ? "Coming Soon" : "View Market Analysis"}
                     <ArrowRight className="w-4 h-4 ml-1 group-hover:translate-x-1 transition-transform duration-300" />
                   </a>
                 </CardContent>
@@ -195,7 +202,7 @@ export default function MarketsOverview() {
                 <div className="w-16 h-16 bg-gold-500 rounded-full flex items-center justify-center mx-auto mb-4">
                   <MapPin className="w-8 h-8 text-navy-900" />
                 </div>
-                <div className="text-3xl font-bold text-navy-900 mb-2">7</div>
+                <div className="text-3xl font-bold text-navy-900 mb-2">8</div>
                 <div className="text-gray-600">Market Areas</div>
               </CardContent>
             </Card>
