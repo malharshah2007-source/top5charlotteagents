@@ -295,10 +295,7 @@ export default function TegaCayMarket() {
       {/* Contact CTA */}
       <section className="py-16 bg-navy-900 text-white">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="text-3xl font-bold mb-6">Ready to Explore Your Market?</h2>
-          <p className="text-xl text-blue-100 mb-8">
-            Connect with our local market experts for personalized insights and guidance
-          </p>
+
           <div className="bg-white/10 rounded-lg p-8 mb-8">
             <h3 className="text-2xl font-bold text-gold-400 mb-4">Local Market Expertise</h3>
             <p className="text-blue-100 mb-6">
