@@ -119,7 +119,7 @@ export function MarketInsights() {
         </div>
 
         <div className="mb-12">
-          <h3 className="text-2xl font-bold text-center mb-8 text-white">June 2025 Market Performance by Area</h3>
+          <h3 className="text-2xl font-bold text-center mb-8 text-white">Charlotte Market Performance by Area</h3>
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
             {topAreas.map((area, index) => (
               <Card key={area.name} className="bg-white/10 border-white/20 hover:bg-white/15 transition-all duration-300 hover:shadow-xl hover:shadow-gold-500/10 hover:scale-105 transform cursor-pointer group">

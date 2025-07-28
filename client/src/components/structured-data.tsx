@@ -107,7 +107,7 @@ export function StructuredData({ agents }: StructuredDataProps) {
             "name": "Charlotte, NC"
           }
         },
-        "award": `Top ${agent.rank} Real Estate Agent in Charlotte 2025`,
+        "award": `Top ${agent.rank} Real Estate Agent in Charlotte`,
         ...(agent.name === "Mackenzie Siek" && { "alumniOf": "University of North Carolina at Charlotte" }),
         "description": agent.description.split('\n')[0]
       }))
@@ -117,7 +117,7 @@ export function StructuredData({ agents }: StructuredDataProps) {
     const articleSchema = {
       "@context": "https://schema.org",
       "@type": "Article",
-      "headline": "Charlotte's Top 5 Real Estate Agents - Market Leaders 2025",
+      "headline": "Charlotte's Top 5 Real Estate Agents - Market Leaders",
       "description": "Comprehensive guide to Charlotte's top performing real estate agents specializing in luxury homes, first-time buyers, and relocation services.",
       "author": {
         "@type": "Organization",

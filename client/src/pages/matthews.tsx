@@ -9,7 +9,7 @@ export default function MatthewsMarket() {
   return (
     <>
       <SEOHead
-        title="Matthews NC Real Estate | Best Agents & Market Analysis 2025"
+        title="Matthews NC Real Estate | Best Agents & Market Analysis"
         description="Expert Matthews real estate guidance from top Charlotte agents. Discover historic downtown charm, top-rated schools, and family-friendly communities in Matthews, NC."
         keywords="matthews real estate, matthews nc homes, matthews downtown, charlotte area real estate agents, matthews schools"
         canonicalUrl="https://www.top5charlotteagents.com/markets/matthews"

@@ -9,7 +9,7 @@ export default function MintHillMarket() {
   return (
     <>
       <SEOHead
-        title="Mint Hill NC Real Estate | Best Agents & Market Analysis 2025"
+        title="Mint Hill NC Real Estate | Best Agents & Market Analysis"
         description="Expert Mint Hill real estate guidance from top Charlotte agents. Discover suburban charm, lower property taxes, and family-friendly communities in Mint Hill, NC."
         keywords="mint hill real estate, mint hill nc homes, mint hill village, charlotte area real estate agents, mecklenburg county homes"
         canonicalUrl="https://www.top5charlotteagents.com/markets/mint-hill"

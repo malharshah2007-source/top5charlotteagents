@@ -9,7 +9,7 @@ export default function IndianTrailMarket() {
   return (
     <>
       <SEOHead
-        title="Indian Trail NC Real Estate | Best Agents & Market Analysis 2025"
+        title="Indian Trail NC Real Estate | Best Agents & Market Analysis"
         description="Expert Indian Trail real estate guidance from top Charlotte agents. Discover new construction homes, Union County schools, and family-friendly communities in growing Indian Trail, NC."
         keywords="indian trail real estate, indian trail nc homes, union county real estate agents, sun valley commons, new construction indian trail"
         canonicalUrl="https://www.top5charlotteagents.com/markets/indian-trail"

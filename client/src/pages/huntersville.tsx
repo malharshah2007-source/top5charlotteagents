@@ -9,7 +9,7 @@ export default function HuntersvilleMarket() {
   return (
     <>
       <SEOHead
-        title="Huntersville NC Real Estate | Best Agents & Market Analysis 2025"
+        title="Huntersville NC Real Estate | Best Agents & Market Analysis"
         description="Expert Huntersville real estate guidance from top Charlotte agents. Discover Lake Norman lifestyle, Birkdale Village shopping, and family-friendly communities in Huntersville, NC."
         keywords="huntersville real estate, huntersville nc homes, lake norman real estate, birkdale village, charlotte area real estate agents"
         canonicalUrl="https://www.top5charlotteagents.com/markets/huntersville"

@@ -9,7 +9,7 @@ export default function TegaCayMarket() {
   return (
     <>
       <SEOHead
-        title="Tega Cay SC Real Estate | Best Agents & Market Analysis 2025"
+        title="Tega Cay SC Real Estate | Best Agents & Market Analysis"
         description="Expert Tega Cay real estate guidance from top Charlotte agents. Discover Lake Wylie waterfront living, golf course communities, and resort lifestyle in Tega Cay, SC."
         keywords="tega cay real estate, tega cay sc homes, lake wylie real estate, waterfront homes tega cay, south carolina real estate agents"
         canonicalUrl="https://www.top5charlotteagents.com/markets/tega-cay"

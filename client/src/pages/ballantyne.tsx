@@ -9,7 +9,7 @@ export default function BallantyneMarket() {
   return (
     <>
       <SEOHead
-        title="Ballantyne Charlotte Real Estate | Best Agents & Market Analysis 2025"
+        title="Ballantyne Charlotte Real Estate | Best Agents & Market Analysis"
         description="Expert Ballantyne real estate guidance from top Charlotte agents. Discover luxury homes, master-planned communities, and upscale living in South Charlotte's premier Ballantyne neighborhood."
         keywords="ballantyne real estate, ballantyne charlotte homes, south charlotte real estate agents, ballantyne village, luxury homes ballantyne"
         canonicalUrl="https://www.top5charlotteagents.com/markets/ballantyne"

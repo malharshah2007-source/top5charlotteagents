@@ -9,7 +9,7 @@ export default function WaxhawMarket() {
   return (
     <>
       <SEOHead
-        title="Waxhaw NC Real Estate | Best Agents & Market Analysis 2025"
+        title="Waxhaw NC Real Estate | Best Agents & Market Analysis"
         description="Expert Waxhaw real estate guidance from top Charlotte agents. Discover historic downtown charm, Union County schools, and lower property taxes in beautiful Waxhaw, NC."
         keywords="waxhaw real estate, waxhaw nc homes, union county real estate agents, historic downtown waxhaw, waxhaw schools"
         canonicalUrl="https://www.top5charlotteagents.com/markets/waxhaw"
