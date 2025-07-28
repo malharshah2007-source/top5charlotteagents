@@ -46,31 +46,31 @@ import rankingLogo from "@assets/real_estate_agent_rankings_white (1)_1753544056
 
 
 const agents: Agent[] = [
-  {
+  {  
     id: "josh-stone",
     name: "Josh Stone",
-    title: "Top Performing Agent with Marathon Endurance",
+    title: "Belmont & Lake Wylie Specialist",
     rank: 1,
     phone: "(704) 741-2141",
     email: "josh@stonerealty.com",
     image: joshStoneImage,
-    description: "With an impressive track record of 54 home sales and $30.2M in volume, Josh brings the same dedication to real estate that earned him 22 marathon finishes, including Boston qualifiers. His endurance athlete mentality translates perfectly to the real estate market—he never gives up on his clients' goals.\n\nSpecializing in the Belmont and Lake Wylie areas, Josh has deep expertise in waterfront properties, from cozy starter homes to luxury lakefront estates. His clients consistently praise his responsiveness, market knowledge, and ability to navigate complex transactions with calm professionalism.\n\nJosh's analytical approach and people-first philosophy have earned him a stellar reputation among both buyers and sellers. Whether you're relocating to Charlotte or looking to upgrade within the area, Josh combines local market insights with proven negotiation skills to deliver exceptional results.",
+    description: "Josh Stone brings unmatched dedication to real estate, combining his experience as a 22-time marathon finisher with deep knowledge of the Belmont and Lake Wylie communities. His clients appreciate his patient, analytical approach and his commitment to going the extra mile to achieve their goals.\n\nWith expertise in waterfront properties, new construction, and luxury homes, Josh has built a reputation for exceptional service and results. His background as an endurance athlete translates perfectly to real estate - he never gives up on finding the perfect home or getting the best deal for his clients.\n\nJosh specializes in helping families relocate to the Charlotte area and has extensive experience with both buyers and sellers in the Lake Wylie region.",
     stats: {
       volume: "54",
-      transactions: "$195K-$1.5M",
+      transactions: "$195K-$1.5M", 
       experience: "$560K"
     },
     specialties: ["Belmont/Lake Wylie", "Seller Specialist", "Relocation", "New Construction"]
   },
   {
-    id: "mackenzie-siek",
+    id: "mackenzie-siek", 
     name: "Mackenzie Siek",
-    title: "Urban Living Expert with Interior Design Background",
+    title: "In-Town Charlotte & Condo Specialist",
     rank: 2,
     phone: "(704) 610-0959",
     email: "mackenzie@stonerealty.com",
     image: mackenzieSiekImage,
-    description: "As Charlotte's go-to agent for in-town living, Mackenzie combines her finance degree from UNC Charlotte with an eye for design to help clients find their perfect urban home. With 32 successful transactions and deep knowledge of Charlotte's condo market, she's the trusted advisor for buyers seeking city convenience.\n\nMackenzie specializes in Uptown Charlotte's premier buildings and understands the nuances of HOA regulations, building amenities, and investment potential. Her background in construction (thanks to her builder father) gives her a unique ability to assess property quality and value.\n\nWhether you're a first-time buyer excited about city living or an investor looking for the next great opportunity, Mackenzie's passion for Charlotte's urban growth and her dedication to client service make her an invaluable partner in your real estate journey.",
+    description: "Mackenzie Siek is Charlotte's premier agent for in-town living and condo sales. With a finance degree from UNC Charlotte and a keen eye for design, she helps clients navigate the unique aspects of urban living and high-rise communities.\n\nHer expertise in Uptown Charlotte condos, combined with her understanding of HOA regulations and building amenities, makes her the go-to agent for buyers and sellers in the city's most desirable buildings. Mackenzie's background in construction gives her a unique perspective on property quality and value.\n\nWhether you're a first-time buyer looking for city convenience or an investor seeking the next great opportunity, Mackenzie provides the local insight and professional service you need to make confident decisions in Charlotte's competitive urban market.",
     stats: {
       volume: "32",
       transactions: "$120K-$910K",
@@ -80,16 +80,16 @@ const agents: Agent[] = [
   },
   {
     id: "hasty-millen",
-    name: "Hasty Millen",
-    title: "Charlotte Native & Trusted Family Real Estate Advisor",
+    name: "Hasty Millen", 
+    title: "Relocation & Family Home Specialist",
     rank: 3,
     phone: "(704) 389-9956",
     email: "hasty@stonerealty.com",
     image: hastyMillenImage,
-    description: "As a 20-year Charlotte resident and mother of school-age children, Hasty brings invaluable local insight to every transaction. With 132 successful home sales and $80.2 million in career volume, she's built her reputation on genuine care for her clients and deep knowledge of Charlotte's neighborhoods.\n\nHasty specializes in helping families find their perfect home, with particular expertise in Charlotte-Mecklenburg Schools, neighborhood amenities, and the unique character of areas like Myers Park, Dilworth, South End, and Ballantyne. Her personal experience as a Charlotte parent gives her unique insights into what makes each community special.\n\nKnown for her patience, attention to detail, and ability to guide clients through both exciting and stressful moments, Hasty has become the go-to agent for families relocating to Charlotte. Her clients appreciate her honest advice, local connections, and commitment to making their home-buying journey as smooth as possible.",
+    description: "Hasty Millen is a Charlotte native with over 20 years of local experience and deep knowledge of the area's best neighborhoods and schools. As a mother herself, she understands what families need when relocating to Charlotte and takes pride in helping them find the perfect community.\n\nWith expertise in luxury properties and Charlotte-Mecklenburg Schools, Hasty has built her reputation on exceptional service and genuine care for her clients. She specializes in South Charlotte's premier neighborhoods and has extensive experience helping families transition from other states.\n\nHasty's patient approach and attention to detail have earned her a loyal following among both buyers and sellers. Her clients appreciate her honest advice, local connections, and ability to make the often stressful process of buying or selling a home feel manageable and even enjoyable.",
     stats: {
       volume: "132",
-      transactions: "$75K-$1.8M",
+      transactions: "$75K-$1.8M", 
       experience: "$608K"
     },
     specialties: ["Relocation", "Local Schools", "Luxury Buyers", "South Charlotte"]
@@ -97,14 +97,14 @@ const agents: Agent[] = [
   {
     id: "matthew-coles",
     name: "Matthew Coles",
-    title: "Military Veteran & Lake Norman Waterfront Specialist",
+    title: "Lake Norman & Military Relocation Expert", 
     rank: 4,
     phone: "(704) 741-3281",
     email: "matthew@stonerealty.com",
     image: matthewColesImage,
-    description: "Matthew brings military precision and calm leadership to Lake Norman real estate. As a U.S. military veteran with 22 successful transactions, he understands the importance of clear communication, strategic planning, and following through on commitments.\n\nSpecializing in the Lake Norman area including Mooresville, Davidson, and Cornelius, Matthew has particular expertise in waterfront properties and understands the unique considerations of lakefront living—from dock permits to HOA regulations. His systematic approach and attention to detail ensure nothing falls through the cracks.\n\nMatthew is passionate about serving fellow veterans and helping them navigate VA loans and military relocations. His clients appreciate his steady demeanor, thorough market knowledge, and commitment to their success. Whether you're buying your first home or seeking that perfect lake retreat, Matthew provides the guidance and support you need.",
+    description: "Matthew Coles brings military precision and integrity to Lake Norman real estate. As a U.S. military veteran, he understands the importance of clear communication, strategic planning, and commitment to service - qualities that have made him a trusted advisor for both military families and civilian clients.\n\nSpecializing in the Lake Norman communities of Mooresville, Davidson, and Cornelius, Matthew has developed particular expertise in waterfront properties and the unique aspects of lakefront living. His systematic approach and attention to detail ensure that every transaction is handled with the utmost care.\n\nMatthew is passionate about helping military families with relocations and VA loans, but his calm, professional demeanor and thorough market knowledge have made him a go-to agent for anyone seeking to buy or sell in the Lake Norman area.",
     stats: {
-      volume: "22",
+      volume: "22", 
       transactions: "$68K-$1M",
       experience: "$470K"
     },
@@ -113,15 +113,15 @@ const agents: Agent[] = [
   {
     id: "michelle-kleven",
     name: "Michelle Kleven",
-    title: "Marketing Professional & South Charlotte Specialist",
+    title: "Listing Specialist & Relocation Expert",
     rank: 5,
-    phone: "(704) 285-1976",
+    phone: "(704) 285-1976", 
     email: "michelle@stonerealty.com",
     image: michelleKlevenImage,
-    description: "With a communications degree from West Virginia University and a background in marketing, Michelle brings a strategic approach to real estate that gets results. Her 79 successful transactions and impressive sales volume reflect her commitment to professional service and client satisfaction.\n\nMichelle specializes in Fort Mill and South Charlotte, with deep knowledge of the area's premier neighborhoods and communities. Her marketing background gives her a unique edge in positioning properties effectively and creating compelling presentations that attract the right buyers.\n\nKnown for her excellent communication skills and ability to guide clients through complex transactions, Michelle has built strong relationships throughout the Charlotte area. Whether you're relocating to the area or looking for your next home within Charlotte, Michelle's expertise and dedication make her an invaluable partner in achieving your real estate goals.",
+    description: "Michelle Kleven combines her communications degree from West Virginia University with years of real estate experience to provide exceptional service to both buyers and sellers. Her background in marketing and public relations gives her a unique advantage in positioning properties and negotiating successful outcomes.\n\nSpecializing in Fort Mill and South Charlotte, Michelle has developed deep expertise in the area's diverse communities and market trends. She's particularly skilled at helping clients relocate to the Charlotte area and has built a reputation for making complex transactions feel seamless.\n\nMichelle's clients appreciate her proactive communication style, strategic thinking, and commitment to achieving their goals. Whether you're selling your current home or searching for your next one, Michelle brings the professional insight and personal attention that make all the difference.",
     stats: {
       volume: "79",
-      transactions: "$330K-$1.5M",
+      transactions: "$330K-$1.5M", 
       experience: "$703K"
     },
     specialties: ["South Charlotte", "Corporate Relocation", "Luxury", "Listing/Seller Specialist"]
