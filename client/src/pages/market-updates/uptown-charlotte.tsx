@@ -167,9 +167,7 @@ export default function UptownCharlotteMarketUpdate() {
               </a>
             </div>
           </div>
-          <p className="text-sm text-blue-200">
-            Part of Stone Realty Group - Charlotte's Top 5 Real Estate Team
-          </p>
+
         </div>
       </section>
 

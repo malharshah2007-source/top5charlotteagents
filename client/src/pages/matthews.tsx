@@ -230,9 +230,7 @@ export default function MatthewsMarket() {
               <a href="/#contact">Contact Our Team</a>
             </Button>
           </div>
-          <p className="text-sm text-blue-200">
-            Part of Stone Realty Group - Charlotte's Top 5 Real Estate Team
-          </p>
+
         </div>
       </section>
 
