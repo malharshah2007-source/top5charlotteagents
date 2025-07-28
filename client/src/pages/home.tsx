@@ -258,7 +258,7 @@ export default function Home() {
       <section className="py-8 bg-white">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h1 className="text-4xl md:text-5xl font-bold text-navy-900 mb-4">
-            Charlotte's Top 5 Real Estate Agents
+            Best Real Estate Agents in Charlotte NC - Top 5 Rankings 2025
           </h1>
           <p className="text-xl md:text-2xl text-gray-700 font-medium">
             Vetted by performance. Trusted by locals. Powered by Stone Realty Group.

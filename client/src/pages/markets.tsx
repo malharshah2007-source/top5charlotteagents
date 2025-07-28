@@ -114,7 +114,7 @@ export default function MarketsOverview() {
           <div className="flex justify-between items-center h-16">
             <div className="flex-shrink-0">
               <a href="/" className="hover:opacity-80 transition-opacity">
-                <h1 className="text-xl font-bold text-navy-900">Best Real Estate Agents Charlotte</h1>
+                <div className="text-xl font-bold text-navy-900">Best Real Estate Agents Charlotte</div>
               </a>
             </div>
             <div className="hidden md:block">
@@ -137,7 +137,7 @@ export default function MarketsOverview() {
       <section className="bg-navy-900 text-white py-16">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h1 className="text-4xl md:text-5xl font-bold mb-6">
-            Our <span className="text-gold-400">Market Areas</span>
+            Charlotte Real Estate Markets - Best Agents by <span className="text-gold-400">Neighborhood</span>
           </h1>
           <p className="text-xl text-blue-100 mb-8">
             Comprehensive real estate expertise across Charlotte's most desirable communities

@@ -20,7 +20,7 @@ export default function WaxhawMarket() {
           <div className="flex justify-between items-center h-16">
             <div className="flex-shrink-0">
               <a href="/" className="hover:opacity-80 transition-opacity">
-                <h1 className="text-xl font-bold text-navy-900">Best Real Estate Agents Charlotte</h1>
+                <div className="text-xl font-bold text-navy-900">Best Real Estate Agents Charlotte</div>
               </a>
             </div>
             <div className="hidden md:block">
@@ -51,7 +51,7 @@ export default function WaxhawMarket() {
               Back to Markets
             </a>
             <h1 className="text-4xl md:text-5xl font-bold mb-6">
-              Waxhaw <span className="text-gold-400">North Carolina</span>
+              Waxhaw Real Estate - Best Agents in <span className="text-gold-400">Charlotte NC</span>
             </h1>
             <p className="text-xl text-blue-100 mb-8">
               Historic small-town charm with modern amenities in Union County
