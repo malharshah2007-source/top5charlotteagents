@@ -1,8 +1,11 @@
+import { useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Shield, TrendingUp, Star, Clock, Users, Award, Database, CheckCircle } from "lucide-react";
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
+import { Shield, TrendingUp, Star, Clock, Users, Award, Database, CheckCircle, ChevronDown, ChevronUp } from "lucide-react";
 
 export function RankingMethodology() {
+  const [isCalculationOpen, setIsCalculationOpen] = useState(false);
   return (
     <section className="py-16 bg-white">
       <div className="container max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -103,39 +106,52 @@ export function RankingMethodology() {
         </div>
 
         <div className="bg-gray-50 rounded-lg p-8 mb-8">
-          <h3 className="text-xl font-semibold text-navy-900 mb-6 text-center">Agent Clout Score™ Calculation</h3>
-          <p className="text-center text-gray-600 mb-6">
-            Our proprietary scoring system combines quantitative performance data with qualitative market expertise
-          </p>
-          
-          <div className="grid md:grid-cols-3 gap-6">
-            <div className="text-center">
-              <div className="bg-white rounded-lg p-4 border border-gray-200">
-                <Clock className="w-6 h-6 text-gold-500 mx-auto mb-2" />
-                <h4 className="font-semibold text-navy-900 mb-1">Performance Data</h4>
-                <p className="text-sm text-gray-600">MLS transactions, closing rates, average DOM</p>
-                <Badge className="mt-2 bg-gold-100 text-gold-700">Real-time</Badge>
+          <Collapsible open={isCalculationOpen} onOpenChange={setIsCalculationOpen}>
+            <CollapsibleTrigger className="w-full">
+              <div className="flex items-center justify-center mb-6">
+                <h3 className="text-xl font-semibold text-navy-900 mr-2">Agent Clout Score™ Calculation</h3>
+                {isCalculationOpen ? (
+                  <ChevronUp className="w-5 h-5 text-navy-900" />
+                ) : (
+                  <ChevronDown className="w-5 h-5 text-navy-900" />
+                )}
               </div>
-            </div>
+            </CollapsibleTrigger>
+            <p className="text-center text-gray-600 mb-6">
+              Our proprietary scoring system combines quantitative performance data with qualitative market expertise
+            </p>
             
-            <div className="text-center">
-              <div className="bg-white rounded-lg p-4 border border-gray-200">
-                <Users className="w-6 h-6 text-navy-500 mx-auto mb-2" />
-                <h4 className="font-semibold text-navy-900 mb-1">Client Feedback</h4>
-                <p className="text-sm text-gray-600">Verified reviews, satisfaction surveys, referrals</p>
-                <Badge className="mt-2 bg-navy-100 text-navy-700">Verified</Badge>
+            <CollapsibleContent>
+              <div className="grid md:grid-cols-3 gap-6">
+                <div className="text-center">
+                  <div className="bg-white rounded-lg p-4 border border-gray-200">
+                    <Clock className="w-6 h-6 text-gold-500 mx-auto mb-2" />
+                    <h4 className="font-semibold text-navy-900 mb-1">Performance Data</h4>
+                    <p className="text-sm text-gray-600">MLS transactions, closing rates, average DOM</p>
+                    <Badge className="mt-2 bg-gold-100 text-gold-700">Real-time</Badge>
+                  </div>
+                </div>
+                
+                <div className="text-center">
+                  <div className="bg-white rounded-lg p-4 border border-gray-200">
+                    <Users className="w-6 h-6 text-navy-500 mx-auto mb-2" />
+                    <h4 className="font-semibold text-navy-900 mb-1">Client Feedback</h4>
+                    <p className="text-sm text-gray-600">Verified reviews, satisfaction surveys, referrals</p>
+                    <Badge className="mt-2 bg-navy-100 text-navy-700">Verified</Badge>
+                  </div>
+                </div>
+                
+                <div className="text-center">
+                  <div className="bg-white rounded-lg p-4 border border-gray-200">
+                    <Award className="w-6 h-6 text-green-500 mx-auto mb-2" />
+                    <h4 className="font-semibold text-navy-900 mb-1">Market Impact</h4>
+                    <p className="text-sm text-gray-600">Industry recognition, community involvement</p>
+                    <Badge className="mt-2 bg-green-100 text-green-700">Validated</Badge>
+                  </div>
+                </div>
               </div>
-            </div>
-            
-            <div className="text-center">
-              <div className="bg-white rounded-lg p-4 border border-gray-200">
-                <Award className="w-6 h-6 text-green-500 mx-auto mb-2" />
-                <h4 className="font-semibold text-navy-900 mb-1">Market Impact</h4>
-                <p className="text-sm text-gray-600">Industry recognition, community involvement</p>
-                <Badge className="mt-2 bg-green-100 text-green-700">Validated</Badge>
-              </div>
-            </div>
-          </div>
+            </CollapsibleContent>
+          </Collapsible>
         </div>
 
         <div className="grid md:grid-cols-2 gap-8">
