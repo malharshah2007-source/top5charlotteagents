@@ -206,15 +206,7 @@ export function RankingMethodology() {
           </Card>
         </div>
 
-        <div className="text-center mt-8 p-6 bg-gold-50 rounded-lg border border-gold-200">
-          <h4 className="font-semibold text-navy-900 mb-2">Why All Top 5 Are From Stone Realty Group?</h4>
-          <p className="text-sm text-gray-700 max-w-3xl mx-auto">
-            Stone Realty Group agents consistently rank in Charlotte's top 5 due to superior training, advanced technology platforms, 
-            dedicated transaction management, and a culture of accountability that drives measurable results. Our agents average 
-            47% faster sales than market benchmarks while achieving 96.8% of list price—performance metrics that objectively place 
-            them among Charlotte's elite real estate professionals.
-          </p>
-        </div>
+        
       </div>
     </section>
   );
