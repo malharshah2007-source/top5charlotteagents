@@ -103,7 +103,7 @@ export function RankingMethodology() {
           </Card>
         </div>
 
-        <div className="bg-gray-50 rounded-lg p-8 mb-8">
+        <div className="bg-gray-50 rounded-lg p-8 mb-8 pt-[21px] pb-[21px]">
           <h3 className="text-xl font-semibold text-navy-900 mb-6 text-center">Agent Clout Score™ Calculation</h3>
           <p className="text-center text-gray-600 mb-6">
             Our proprietary scoring system combines quantitative performance data with qualitative market expertise
