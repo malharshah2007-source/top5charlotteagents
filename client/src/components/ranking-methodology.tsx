@@ -5,7 +5,7 @@ import { Shield, TrendingUp, Star, Clock, Users, Award, Database, CheckCircle } 
 
 export function RankingMethodology() {
   return (
-    <section className="py-16 bg-white">
+    <section className="py-16 bg-white pt-[33px] pb-[33px]">
       <div className="container max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-12">
           <div className="flex items-center justify-center mb-4">
