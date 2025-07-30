@@ -1,11 +1,9 @@
-import { useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
-import { Shield, TrendingUp, Star, Clock, Users, Award, Database, CheckCircle, ChevronDown, ChevronUp } from "lucide-react";
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
+import { Shield, TrendingUp, Star, Clock, Users, Award, Database, CheckCircle } from "lucide-react";
 
 export function RankingMethodology() {
-  const [isCalculationOpen, setIsCalculationOpen] = useState(false);
   return (
     <section className="py-16 bg-white">
       <div className="container max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -106,121 +104,86 @@ export function RankingMethodology() {
         </div>
 
         <div className="bg-gray-50 rounded-lg p-8 mb-8">
-          <Collapsible open={isCalculationOpen} onOpenChange={setIsCalculationOpen}>
-            <CollapsibleTrigger className="w-full">
-              <div className="flex items-center justify-center mb-6">
-                <h3 className="text-xl font-semibold text-navy-900 mr-2">Agent Clout Score™ Calculation</h3>
-                {isCalculationOpen ? (
-                  <ChevronUp className="w-5 h-5 text-navy-900" />
-                ) : (
-                  <ChevronDown className="w-5 h-5 text-navy-900" />
-                )}
+          <h3 className="text-xl font-semibold text-navy-900 mb-6 text-center">Agent Clout Score™ Calculation</h3>
+          <p className="text-center text-gray-600 mb-6">
+            Our proprietary scoring system combines quantitative performance data with qualitative market expertise
+          </p>
+          
+          <TooltipProvider>
+            <div className="grid md:grid-cols-3 gap-6">
+              <div className="text-center">
+                <Tooltip>
+                  <TooltipTrigger asChild>
+                    <div className="bg-white rounded-lg p-4 border border-gray-200 cursor-pointer hover:border-gold-300 transition-colors">
+                      <Clock className="w-6 h-6 text-gold-500 mx-auto mb-2" />
+                      <h4 className="font-semibold text-navy-900 mb-1">Performance Data</h4>
+                      <p className="text-sm text-gray-600">MLS transactions, closing rates, average DOM</p>
+                      <Badge className="mt-2 bg-gold-100 text-gold-700">Real-time</Badge>
+                    </div>
+                  </TooltipTrigger>
+                  <TooltipContent className="max-w-xs">
+                    <div className="space-y-2">
+                      <h5 className="font-semibold">Data Sources:</h5>
+                      <ul className="text-sm space-y-1">
+                        <li>• Charlotte MLS (CANOPY) transaction records</li>
+                        <li>• NC Real Estate Commission licensing data</li>
+                        <li>• Professional association awards and certifications</li>
+                      </ul>
+                    </div>
+                  </TooltipContent>
+                </Tooltip>
               </div>
-            </CollapsibleTrigger>
-            <p className="text-center text-gray-600 mb-6">
-              Our proprietary scoring system combines quantitative performance data with qualitative market expertise
-            </p>
-            
-            <CollapsibleContent>
-              <div className="grid md:grid-cols-3 gap-6">
-                <div className="text-center">
-                  <div className="bg-white rounded-lg p-4 border border-gray-200">
-                    <Clock className="w-6 h-6 text-gold-500 mx-auto mb-2" />
-                    <h4 className="font-semibold text-navy-900 mb-1">Performance Data</h4>
-                    <p className="text-sm text-gray-600">MLS transactions, closing rates, average DOM</p>
-                    <Badge className="mt-2 bg-gold-100 text-gold-700">Real-time</Badge>
-                  </div>
-                </div>
-                
-                <div className="text-center">
-                  <div className="bg-white rounded-lg p-4 border border-gray-200">
-                    <Users className="w-6 h-6 text-navy-500 mx-auto mb-2" />
-                    <h4 className="font-semibold text-navy-900 mb-1">Client Feedback</h4>
-                    <p className="text-sm text-gray-600">Verified reviews, satisfaction surveys, referrals</p>
-                    <Badge className="mt-2 bg-navy-100 text-navy-700">Verified</Badge>
-                  </div>
-                </div>
-                
-                <div className="text-center">
-                  <div className="bg-white rounded-lg p-4 border border-gray-200">
-                    <Award className="w-6 h-6 text-green-500 mx-auto mb-2" />
-                    <h4 className="font-semibold text-navy-900 mb-1">Market Impact</h4>
-                    <p className="text-sm text-gray-600">Industry recognition, community involvement</p>
-                    <Badge className="mt-2 bg-green-100 text-green-700">Validated</Badge>
-                  </div>
-                </div>
+              
+              <div className="text-center">
+                <Tooltip>
+                  <TooltipTrigger asChild>
+                    <div className="bg-white rounded-lg p-4 border border-gray-200 cursor-pointer hover:border-navy-300 transition-colors">
+                      <Users className="w-6 h-6 text-navy-500 mx-auto mb-2" />
+                      <h4 className="font-semibold text-navy-900 mb-1">Client Feedback</h4>
+                      <p className="text-sm text-gray-600">Verified reviews, satisfaction surveys, referrals</p>
+                      <Badge className="mt-2 bg-navy-100 text-navy-700">Verified</Badge>
+                    </div>
+                  </TooltipTrigger>
+                  <TooltipContent className="max-w-xs">
+                    <div className="space-y-2">
+                      <h5 className="font-semibold">Transparency Commitment:</h5>
+                      <ul className="text-sm space-y-1">
+                        <li>• No paid placement or agent fees influence rankings</li>
+                        <li>• All performance data independently verified</li>
+                        <li>• Rankings updated quarterly with fresh data</li>
+                      </ul>
+                    </div>
+                  </TooltipContent>
+                </Tooltip>
               </div>
-            </CollapsibleContent>
-          </Collapsible>
+              
+              <div className="text-center">
+                <Tooltip>
+                  <TooltipTrigger asChild>
+                    <div className="bg-white rounded-lg p-4 border border-gray-200 cursor-pointer hover:border-green-300 transition-colors">
+                      <Award className="w-6 h-6 text-green-500 mx-auto mb-2" />
+                      <h4 className="font-semibold text-navy-900 mb-1">Market Impact</h4>
+                      <p className="text-sm text-gray-600">Industry recognition, community involvement</p>
+                      <Badge className="mt-2 bg-green-100 text-green-700">Validated</Badge>
+                    </div>
+                  </TooltipTrigger>
+                  <TooltipContent className="max-w-xs">
+                    <div className="space-y-2">
+                      <h5 className="font-semibold">Verification Standards:</h5>
+                      <ul className="text-sm space-y-1">
+                        <li>• Methodology available for public review</li>
+                        <li>• All Stone Realty Group agents meet identical standards</li>
+                        <li>• Client satisfaction surveys and referral tracking</li>
+                      </ul>
+                    </div>
+                  </TooltipContent>
+                </Tooltip>
+              </div>
+            </div>
+          </TooltipProvider>
         </div>
 
-        <div className="grid md:grid-cols-2 gap-8">
-          <Card>
-            <CardHeader>
-              <CardTitle className="flex items-center text-navy-900">
-                <Database className="w-5 h-5 mr-2 text-green-500" />
-                Data Sources
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              <ul className="space-y-3">
-                <li className="flex items-center">
-                  <CheckCircle className="w-4 h-4 text-green-500 mr-2" />
-                  <span className="text-sm">Charlotte MLS (CANOPY) transaction records</span>
-                </li>
-                <li className="flex items-center">
-                  <CheckCircle className="w-4 h-4 text-green-500 mr-2" />
-                  <span className="text-sm">Verified Google Reviews and testimonials</span>
-                </li>
-                <li className="flex items-center">
-                  <CheckCircle className="w-4 h-4 text-green-500 mr-2" />
-                  <span className="text-sm">NC Real Estate Commission licensing data</span>
-                </li>
-                <li className="flex items-center">
-                  <CheckCircle className="w-4 h-4 text-green-500 mr-2" />
-                  <span className="text-sm">Professional association awards and certifications</span>
-                </li>
-                <li className="flex items-center">
-                  <CheckCircle className="w-4 h-4 text-green-500 mr-2" />
-                  <span className="text-sm">Client satisfaction surveys and referral tracking</span>
-                </li>
-              </ul>
-            </CardContent>
-          </Card>
 
-          <Card>
-            <CardHeader>
-              <CardTitle className="flex items-center text-navy-900">
-                <Shield className="w-5 h-5 mr-2 text-blue-500" />
-                Transparency Commitment
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              <ul className="space-y-3">
-                <li className="flex items-center">
-                  <CheckCircle className="w-4 h-4 text-blue-500 mr-2" />
-                  <span className="text-sm">No paid placement or agent fees influence rankings</span>
-                </li>
-                <li className="flex items-center">
-                  <CheckCircle className="w-4 h-4 text-blue-500 mr-2" />
-                  <span className="text-sm">All performance data independently verified</span>
-                </li>
-                <li className="flex items-center">
-                  <CheckCircle className="w-4 h-4 text-blue-500 mr-2" />
-                  <span className="text-sm">Rankings updated quarterly with fresh data</span>
-                </li>
-                <li className="flex items-center">
-                  <CheckCircle className="w-4 h-4 text-blue-500 mr-2" />
-                  <span className="text-sm">Methodology available for public review</span>
-                </li>
-                <li className="flex items-center">
-                  <CheckCircle className="w-4 h-4 text-blue-500 mr-2" />
-                  <span className="text-sm">All Stone Realty Group agents meet identical standards</span>
-                </li>
-              </ul>
-            </CardContent>
-          </Card>
-        </div>
 
         
       </div>
