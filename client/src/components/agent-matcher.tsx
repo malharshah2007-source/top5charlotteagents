@@ -195,7 +195,7 @@ export function AgentMatcher({ agents }: AgentMatcherProps) {
   };
 
   return (
-    <section className="py-12 bg-gray-50 pt-[29px] pb-[29px]">
+    <section className="py-12 bg-gray-50 pt-[21px] pb-[21px]">
       <div className="container max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-8">
           <h2 className="text-3xl font-bold text-navy-900 mb-4">Find Your Perfect Agent</h2>
