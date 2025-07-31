@@ -19,6 +19,14 @@ interface MatchScore {
 export function AgentMatcher({ agents }: AgentMatcherProps) {
   const [searchQuery, setSearchQuery] = useState("");
   const [hasSearched, setHasSearched] = useState(false);
+  
+  // Reset search state when query is cleared
+  const handleQueryChange = (value: string) => {
+    setSearchQuery(value);
+    if (!value.trim()) {
+      setHasSearched(false);
+    }
+  };
 
   // Enhanced keywords mapping with synonyms, nicknames, and colloquialisms
   const locationKeywords = {
@@ -212,7 +220,7 @@ export function AgentMatcher({ agents }: AgentMatcherProps) {
                 type="text"
                 placeholder="Describe what you're looking for... (e.g., 'luxury home in Myers Park', 'first-time buyer in South End', 'lakefront property in Cornelius')"
                 value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
+                onChange={(e) => handleQueryChange(e.target.value)}
                 onKeyPress={handleKeyPress}
                 className="pl-10 py-3 text-base"
               />
@@ -325,7 +333,7 @@ export function AgentMatcher({ agents }: AgentMatcherProps) {
                         <Button 
                           variant="outline" 
                           size="sm"
-                          onClick={() => { setSearchQuery("luxury home in Myers Park"); setHasSearched(false); }}
+                          onClick={() => { handleQueryChange("luxury home in Myers Park"); setHasSearched(false); }}
                           className="text-xs"
                         >
                           "luxury home in Myers Park"
@@ -333,7 +341,7 @@ export function AgentMatcher({ agents }: AgentMatcherProps) {
                         <Button 
                           variant="outline" 
                           size="sm"
-                          onClick={() => { setSearchQuery("first time buyer in South End"); setHasSearched(false); }}
+                          onClick={() => { handleQueryChange("first time buyer in South End"); setHasSearched(false); }}
                           className="text-xs"
                         >
                           "first time buyer"
@@ -341,7 +349,7 @@ export function AgentMatcher({ agents }: AgentMatcherProps) {
                         <Button 
                           variant="outline" 
                           size="sm"
-                          onClick={() => { setSearchQuery("lakefront property in Cornelius"); setHasSearched(false); }}
+                          onClick={() => { handleQueryChange("lakefront property in Cornelius"); setHasSearched(false); }}
                           className="text-xs"
                         >
                           "lakefront in Cornelius"
