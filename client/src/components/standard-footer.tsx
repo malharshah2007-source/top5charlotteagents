@@ -103,6 +103,29 @@ export function StandardFooter() {
                 <text x="20" y="26" textAnchor="middle" className="fill-red-600 text-xs font-bold">US</text>
               </svg>
             </a>
+            <a 
+              href="https://www.bbb.org/us/nc/charlotte/profile/real-estate-agent/stone-realty-group-0473-92032623"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="opacity-70 hover:opacity-100 transition-opacity"
+              aria-label="View Stone Realty Group profile on Better Business Bureau"
+            >
+              <svg 
+                width="130" 
+                height="44" 
+                viewBox="0 0 130 44" 
+                fill="none" 
+                xmlns="http://www.w3.org/2000/svg"
+                className="h-11 w-auto"
+              >
+                <rect x="0" y="0" width="130" height="44" rx="6" fill="#003366"/>
+                <text x="65" y="14" textAnchor="middle" className="fill-white text-xs font-bold">Better Business</text>
+                <text x="65" y="26" textAnchor="middle" className="fill-white text-xs font-bold">Bureau</text>
+                <text x="65" y="36" textAnchor="middle" className="fill-blue-200 text-xs">Verified</text>
+                <circle cx="20" cy="22" r="8" fill="#0066cc"/>
+                <text x="20" y="26" textAnchor="middle" className="fill-white text-xs font-bold">BBB</text>
+              </svg>
+            </a>
           </div>
 
           {/* Navigation Links */}
