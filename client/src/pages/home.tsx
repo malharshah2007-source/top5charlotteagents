@@ -28,7 +28,7 @@ import { RankingMethodology } from "@/components/ranking-methodology";
 import { FooterAccessibility } from "@/components/footer-accessibility";
 import { StandardFooter } from "@/components/standard-footer";
 import { measureWebVitals, preloadCriticalImages } from "@/utils/performance";
-import { MarketsDropdown } from "@/components/markets-dropdown";
+import { SharedHeader } from "@/components/shared-header";
 import charlotteHomeImage from "@assets/Dilworth Charlotte Home_1753521333641.jpg";
 import hastyMillenImage from "@assets/Hasty Millen Stone Realty Group_1753535450713.png";
 import mackenzieSiekImage from "@assets/Mackenzie Siek Top Charlotte Realtor_1753530534184.png";
@@ -201,31 +201,7 @@ export default function Home() {
         canonicalUrl="https://www.top5charlotteagents.com"
       />
       <StructuredData agents={agents} />
-      {/* Navigation */}
-      <nav className="nav-bar bg-white shadow-lg sticky top-0 z-50" role="navigation" aria-label="Main navigation">
-        <div className="container max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="nav-flex flex justify-between items-center h-16">
-            <div className="flex-shrink-0">
-              <a href="/" className="hover:opacity-80 transition-opacity" aria-label="Return to homepage - Best Real Estate Agents in Charlotte">
-                <div className="text-xl font-bold text-navy-900">Best Real Estate Agents in Charlotte</div>
-              </a>
-            </div>
-            <div className="hidden md:block">
-              <div className="ml-10 flex items-baseline space-x-4">
-                <MarketsDropdown />
-                <Button 
-                  asChild 
-                  className="bg-navy-900 text-white hover:bg-navy-800"
-                  onClick={() => trackEvent('header_contact_click', 'contact', 'header')}
-                  aria-label="Contact our real estate agents"
-                >
-                  <a href="#contact">Contact</a>
-                </Button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </nav>
+      <SharedHeader />
       {/* Hero Section */}
       <section id="main-content" className="hero-section relative bg-gradient-to-br from-navy-900 via-navy-800 to-navy-700 text-white min-h-[600px]" role="banner" aria-label="Top real estate agents in Charlotte NC">
         <div className="absolute inset-0 opacity-80">

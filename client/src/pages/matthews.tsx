@@ -4,6 +4,7 @@ import { Badge } from "@/components/ui/badge";
 import { ArrowLeft, MapPin, Users, GraduationCap, ShoppingBag, Car, DollarSign, Shield } from "lucide-react";
 import { StandardFooter } from "@/components/standard-footer";
 import { SEOHead } from "@/components/seo-head";
+import { SharedHeader } from "@/components/shared-header";
 
 export default function MatthewsMarket() {
   return (
@@ -14,46 +15,23 @@ export default function MatthewsMarket() {
         keywords="matthews real estate, matthews nc homes, matthews downtown, charlotte area real estate agents, matthews schools"
         canonicalUrl="https://www.top5charlotteagents.com/markets/matthews"
       />
-      {/* Header Navigation */}
-      <nav className="bg-white shadow-sm border-b">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between items-center h-16">
-            <div className="flex-shrink-0">
-              <a href="/" className="hover:opacity-80 transition-opacity">
-                <div className="text-xl font-bold text-navy-900">Best Real Estate Agents Charlotte</div>
-              </a>
-            </div>
-            <div className="hidden md:block">
-              <div className="ml-10 flex items-baseline space-x-4">
-                <a href="/" className="text-gray-600 hover:text-navy-900 px-3 py-2 text-sm font-medium">Home</a>
-                <a href="/markets" className="text-gray-600 hover:text-navy-900 px-3 py-2 text-sm font-medium">Our Markets</a>
-                <Button 
-                  asChild 
-                  className="bg-navy-900 text-white hover:bg-navy-800"
-                >
-                  <a href="/#contact">Contact</a>
-                </Button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </nav>
+      <SharedHeader />
 
       {/* Hero Section */}
-      <section className="bg-navy-900 text-white py-16">
+      <section className="bg-navy-900 text-white py-12">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center">
             <a 
               href="/markets" 
-              className="inline-flex items-center text-gold-400 hover:text-gold-300 mb-6 transition-colors"
+              className="inline-flex items-center text-gold-400 hover:text-gold-300 mb-4 transition-colors"
             >
               <ArrowLeft className="w-4 h-4 mr-2" />
               Back to Markets
             </a>
-            <h1 className="text-4xl md:text-5xl font-bold mb-6">
+            <h1 className="text-4xl md:text-5xl font-bold mb-4">
               Matthews Real Estate - Best Agents in <span className="text-gold-400">Charlotte NC</span>
             </h1>
-            <p className="text-xl text-blue-100 mb-8">
+            <p className="text-xl text-blue-100 mb-6">
               Historic charm meets modern amenities in this premier family community
             </p>
             <div className="flex justify-center">
@@ -66,7 +44,7 @@ export default function MatthewsMarket() {
       </section>
 
       {/* Downtown Matthews Section */}
-      <section className="py-16 bg-white">
+      <section className="py-8 bg-white">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <Card>
             <CardContent className="p-8">
@@ -92,11 +70,11 @@ export default function MatthewsMarket() {
       </section>
 
       {/* Family Living Section */}
-      <section className="py-16 bg-gray-50">
+      <section className="py-8 bg-gray-50">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <Card>
-            <CardContent className="p-8">
-              <div className="flex items-center mb-6">
+            <CardContent className="p-6">
+              <div className="flex items-center mb-4">
                 <div className="w-12 h-12 bg-gold-500 rounded-lg flex items-center justify-center mr-4">
                   <Users className="w-6 h-6 text-navy-900" />
                 </div>
@@ -104,11 +82,11 @@ export default function MatthewsMarket() {
               </div>
               
               <div className="prose prose-lg max-w-none text-gray-700">
-                <p className="mb-6 leading-relaxed">
+                <p className="mb-4 leading-relaxed">
                   Matthews, NC, stands out as a premier community for families seeking a combination of suburban comfort, safety, and engaging local activities. Known for its welcoming neighborhoods, Matthews provides numerous recreational amenities like playgrounds, sports fields, and community pools.
                 </p>
                 
-                <p className="mb-6 leading-relaxed">
+                <p className="mb-4 leading-relaxed">
                   Regular family-oriented events include movie nights in Stumptown Park, summer concerts, and various holiday-themed activities like the Matthews Easter Eggstravaganza and Halloween Spooktacular. These community gatherings foster strong neighborhood connections and create lasting memories for families.
                 </p>
               </div>
@@ -118,7 +96,7 @@ export default function MatthewsMarket() {
       </section>
 
       {/* Education Section */}
-      <section className="py-16 bg-white">
+      <section className="py-8 bg-white">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <Card>
             <CardContent className="p-8">

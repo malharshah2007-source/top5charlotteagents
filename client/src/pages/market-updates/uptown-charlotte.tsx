@@ -1,8 +1,9 @@
-import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { ArrowLeft, TrendingUp, Home, Clock } from "lucide-react";
 import rankingLogo from "@assets/real_estate_agent_rankings_white (1)_1753544056768.png";
 import { StandardFooter } from "@/components/standard-footer";
+import { SEOHead } from "@/components/seo-head";
+import { SharedHeader } from "@/components/shared-header";
 
 export default function UptownCharlotteMarketUpdate() {
   return (
