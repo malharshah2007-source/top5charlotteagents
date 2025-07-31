@@ -1,8 +1,21 @@
 import express, { type Request, Response, NextFunction } from "express";
 import { registerRoutes } from "./routes";
 import { setupVite, serveStatic, log } from "./vite";
+import { logger } from "./utils/logger.js";
+import { crashRecovery } from "./utils/crash-recovery.js";
+import { requestLogger, errorHandler, notFoundHandler, rateLimitLogger, securityLogger } from "./middleware/logging.js";
+import adminRoutes from "./routes/admin.js";
+
+// Initialize crash recovery system
+logger.info('Starting Stone Realty Group website server');
 
 const app = express();
+
+// Security and logging middleware
+app.use(rateLimitLogger);
+app.use(securityLogger);
+app.use(requestLogger);
+
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
 
@@ -83,15 +96,13 @@ app.use((req, res, next) => {
 });
 
 (async () => {
+  // Register admin routes
+  app.use('/api/admin', adminRoutes);
+  
   const server = await registerRoutes(app);
 
-  app.use((err: any, _req: Request, res: Response, _next: NextFunction) => {
-    const status = err.status || err.statusCode || 500;
-    const message = err.message || "Internal Server Error";
-
-    res.status(status).json({ message });
-    throw err;
-  });
+  // Enhanced error handling with logging
+  app.use(errorHandler);
 
   // importantly only setup vite in development and after
   // setting up all the other routes so the catch-all route
@@ -102,16 +113,34 @@ app.use((req, res, next) => {
     serveStatic(app);
   }
 
+  // 404 handler for unmatched routes
+  app.use(notFoundHandler);
+
   // ALWAYS serve the app on the port specified in the environment variable PORT
   // Other ports are firewalled. Default to 5000 if not specified.
   // this serves both the API and the client.
   // It is the only port that is not firewalled.
   const port = parseInt(process.env.PORT || '5000', 10);
+  
   server.listen({
     port,
     host: "0.0.0.0",
     reusePort: true,
   }, () => {
+    logger.info(`Server started successfully on port ${port}`, {
+      environment: process.env.NODE_ENV || 'development',
+      nodeVersion: process.version,
+      pid: process.pid
+    });
     log(`serving on port ${port}`);
+  });
+
+  // Graceful shutdown handling
+  process.on('SIGTERM', () => {
+    logger.info('SIGTERM received, starting graceful shutdown');
+    server.close(() => {
+      logger.info('Server closed successfully');
+      process.exit(0);
+    });
   });
 })();

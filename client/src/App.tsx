@@ -25,6 +25,7 @@ import UptownCharlotteMarketUpdate from "@/pages/market-updates/uptown-charlotte
 import BelmontMarketUpdate from "@/pages/market-updates/belmont";
 import DavidsonMarketUpdate from "@/pages/market-updates/davidson";
 import { CookieConsent } from "@/components/cookie-consent";
+import AdminPage from "@/pages/admin";
 
 function Router() {
   return (
@@ -48,6 +49,7 @@ function Router() {
       <Route path="/market-updates/uptown-charlotte" component={UptownCharlotteMarketUpdate} />
       <Route path="/market-updates/belmont" component={BelmontMarketUpdate} />
       <Route path="/market-updates/davidson" component={DavidsonMarketUpdate} />
+      <Route path="/admin" component={AdminPage} />
       <Route component={NotFound} />
     </Switch>
   );

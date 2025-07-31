@@ -59,3 +59,57 @@ Preferred communication style: Simple, everyday language.
 
 ### Email Service
 - **SendGrid**: Email notifications for contact form submissions.
+
+## Crash Recovery and Monitoring System (January 31, 2025)
+
+### Overview
+Implemented comprehensive crash recovery framework to ensure maximum website uptime and system reliability. The system includes automatic error handling, health monitoring, audit logging, and self-recovery capabilities.
+
+### Key Components
+
+#### 1. Crash Recovery Manager (`server/utils/crash-recovery.ts`)
+- **Automatic Recovery**: Handles uncaught exceptions and promise rejections with intelligent retry logic
+- **Process Monitoring**: Tracks system health, memory usage, event loop lag, and disk space
+- **Graceful Shutdown**: Ensures clean server shutdown on SIGTERM/SIGINT signals
+- **Recovery Limits**: Maximum 3 recovery attempts with 5-minute cooldown periods
+- **Health Checks**: Continuous monitoring every 30 seconds with alerting for degraded services
+
+#### 2. Comprehensive Logging (`server/utils/logger.ts`)
+- **Structured Logging**: JSON-formatted logs with timestamps, levels, and metadata
+- **Log Rotation**: Automatic rotation when files exceed 10MB, keeping 5 backup copies
+- **Log Categories**: Separate files for audit, error, and crash logs
+- **Request Tracking**: Full request/response logging with performance metrics
+- **Log Cleanup**: Automatic deletion of logs older than 30 days
+
+#### 3. Security and Rate Limiting (`server/middleware/logging.ts`)
+- **Rate Limiting**: 1000 requests per 15-minute window per IP address
+- **Security Monitoring**: Detection of suspicious requests (admin paths, bots, etc.)
+- **Error Handling**: Enhanced error responses with security considerations
+- **Bot Detection**: Automatic identification and logging of bot activity
+
+#### 4. Admin Dashboard (`/admin`)
+- **Real-time Health Monitoring**: Live system status and performance metrics
+- **Service Status**: Individual health checks for memory, event loop, and disk
+- **System Metrics**: CPU usage, memory consumption, uptime, and process information
+- **Log Viewer**: Access to recent audit, error, and crash logs
+- **Manual Restart**: Emergency restart capability for administrators
+
+#### 5. API Endpoints (`/api/admin/`)
+- **Health Check** (`/health`): System status and performance metrics
+- **Log Retrieval** (`/logs/:type`): Access to categorized log files
+- **System Metrics** (`/metrics`): Detailed performance data
+- **Manual Restart** (`/restart`): Graceful server restart
+- **Test Endpoints** (development only): Error simulation for testing
+
+### Integration
+- **Express Middleware**: Integrated into main server with request/response logging
+- **Automatic Startup**: Crash recovery system initializes automatically on server start
+- **Zero Configuration**: Works out-of-the-box with intelligent defaults
+- **Production Ready**: Enhanced error handling without exposing sensitive information
+
+### Benefits
+- **High Availability**: Automatic recovery from crashes and errors
+- **Proactive Monitoring**: Early detection of performance issues
+- **Audit Trail**: Complete logging of all system activities and user interactions
+- **Security Awareness**: Detection and logging of suspicious activities
+- **Operational Insights**: Real-time visibility into system health and performance
