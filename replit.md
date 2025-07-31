@@ -28,7 +28,7 @@ Preferred communication style: Simple, everyday language.
 
 ### Key Features and Implementations
 - **SEO Optimization**: Comprehensive structured data (Organization, FAQPage, LocalBusiness schemas, Testimonial, Article), dynamic meta tags (title, description, Open Graph, Twitter), optimized H1 tag structure, `robots.txt` and `sitemap.xml` generation, keyword-rich content and image alt tags, canonical URLs, internal linking (agent authorship).
-- **Lead Generation**: Contact forms with SendGrid integration for notifications, call-to-action sections.
+- **Lead Generation**: Contact forms with SendGrid integration for notifications and Follow Up Boss CRM integration for automatic lead processing, call-to-action sections.
 - **Content Management**: Neighborhood guides, market insights section with real-time statistics, FAQ section, white paper summaries, comprehensive markets overview page with specific market pages (Charlotte, Fort Mill, Mooresville, Uptown Charlotte, Belmont, Davidson, Matthews, Mint Hill, Huntersville, Waxhaw, Indian Trail, Ballantyne, Tega Cay).
 - **Agent Profiles**: Display of agent bios, specialties, and contact information.
 - **Credibility**: Integration of FastExpert and US News & World Report badges, transparency section for ranking methodology (Agent Clout Score).
@@ -58,7 +58,7 @@ Preferred communication style: Simple, everyday language.
 - **Neon Database**: Serverless PostgreSQL.
 
 ### Email Service
-- **SendGrid**: Email notifications for contact form submissions.
+- **SendGrid**: Email notifications for contact form submissions with CRM integration to Follow Up Boss (mattstoneteam@followupboss.me).
 
 ## Crash Recovery and Monitoring System (January 31, 2025)
 
