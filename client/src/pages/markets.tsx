@@ -1,5 +1,6 @@
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import { StandardFooter } from "@/components/standard-footer";
 import { ArrowRight, MapPin, TrendingUp, Home } from "lucide-react";
 import { SEOHead } from "@/components/seo-head";
