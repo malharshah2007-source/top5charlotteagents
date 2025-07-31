@@ -7,6 +7,12 @@ Disallow: /*.json$
 Disallow: /server/
 Disallow: /client/
 
+# Block fragment identifier URLs that aren't real pages
+Disallow: /*#agents
+Disallow: /*#contact
+Disallow: /*#testimonials
+Disallow: /*#*
+
 # Allow important files for SEO
 Allow: /sitemap.xml
 Allow: /robots.txt

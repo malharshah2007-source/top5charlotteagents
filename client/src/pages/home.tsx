@@ -155,7 +155,7 @@ export default function Home() {
     const criticalImages = agents.slice(0, 3).map(agent => agent.image);
     preloadCriticalImages(criticalImages);
     
-    // Handle anchor scrolling on page load
+    // Handle anchor scrolling on page load with SEO cleanup
     const handleAnchorScroll = () => {
       const hash = window.location.hash;
       if (hash === '#contact') {
@@ -165,6 +165,13 @@ export default function Home() {
             element.scrollIntoView({ behavior: 'smooth', block: 'start' });
           }
         }, 100);
+      }
+      
+      // Clean up fragment URLs for SEO - replace with clean URL after scrolling
+      if (hash && (hash === '#agents' || hash === '#contact' || hash === '#testimonials')) {
+        setTimeout(() => {
+          window.history.replaceState(null, '', window.location.pathname);
+        }, 1000);
       }
     };
     
