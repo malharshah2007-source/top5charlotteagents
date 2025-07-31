@@ -1,36 +1,20 @@
-import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { ArrowLeft } from "lucide-react";
 import rankingLogo from "@assets/real_estate_agent_rankings_white (1)_1753544056768.png";
 import { StandardFooter } from "@/components/standard-footer";
+import { SEOHead } from "@/components/seo-head";
+import { SharedHeader } from "@/components/shared-header";
 
 export default function About() {
   return (
     <>
-      {/* Header Navigation */}
-      <nav className="bg-white shadow-sm border-b">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between items-center h-16">
-            <div className="flex-shrink-0">
-              <a href="/" className="hover:opacity-80 transition-opacity">
-                <h1 className="text-xl font-bold text-navy-900">Best Real Estate Agents Charlotte</h1>
-              </a>
-            </div>
-            <div className="hidden md:block">
-              <div className="ml-10 flex items-baseline space-x-4">
-                <a href="/" className="text-gray-600 hover:text-navy-900 px-3 py-2 text-sm font-medium">Home</a>
-                <a href="/#market-insights" className="text-gray-600 hover:text-navy-900 px-3 py-2 text-sm font-medium">About Charlotte</a>
-                <Button 
-                  asChild 
-                  className="bg-navy-900 text-white hover:bg-navy-800"
-                >
-                  <a href="/#contact">Contact</a>
-                </Button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </nav>
+      <SEOHead
+        title="Verified Real Estate Agent Rankings | Agent Clout Score Methodology"
+        description="Learn about our transparent ranking methodology for Charlotte's top real estate agents. Discover how we verify agent performance using authentic data sources."
+        keywords="real estate agent rankings, agent clout score, charlotte real estate rankings, verified agent performance"
+        canonicalUrl="https://www.top5charlotteagents.com/about"
+      />
+      <SharedHeader />
       {/* Hero Section */}
       <section className="bg-navy-900 text-white py-16">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">

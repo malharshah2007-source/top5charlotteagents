@@ -1,9 +1,9 @@
-import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { StandardFooter } from "@/components/standard-footer";
 import { ArrowRight, MapPin, TrendingUp, Home } from "lucide-react";
 import { SEOHead } from "@/components/seo-head";
+import { SharedHeader } from "@/components/shared-header";
 
 export default function MarketsOverview() {
   const marketAreas = [
@@ -108,30 +108,7 @@ export default function MarketsOverview() {
         keywords="charlotte real estate markets, charlotte neighborhoods, charlotte area homes, best charlotte realtors by area, matthews ballantyne huntersville"
         canonicalUrl="https://www.top5charlotteagents.com/markets"
       />
-      {/* Header Navigation */}
-      <nav className="bg-white shadow-sm border-b">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between items-center h-16">
-            <div className="flex-shrink-0">
-              <a href="/" className="hover:opacity-80 transition-opacity">
-                <div className="text-xl font-bold text-navy-900">Best Real Estate Agents Charlotte</div>
-              </a>
-            </div>
-            <div className="hidden md:block">
-              <div className="ml-10 flex items-baseline space-x-4">
-                <a href="/" className="text-gray-600 hover:text-navy-900 px-3 py-2 text-sm font-medium">Home</a>
-                <a href="/markets" className="text-navy-900 font-medium px-3 py-2 text-sm">Our Markets</a>
-                <Button 
-                  asChild 
-                  className="bg-navy-900 text-white hover:bg-navy-800"
-                >
-                  <a href="/#contact">Contact</a>
-                </Button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </nav>
+      <SharedHeader />
 
       {/* Hero Section */}
       <section className="bg-navy-900 text-white py-16">

@@ -8,30 +8,13 @@ import { SharedHeader } from "@/components/shared-header";
 export default function UptownCharlotteMarketUpdate() {
   return (
     <>
-      {/* Header Navigation */}
-      <nav className="bg-white shadow-sm border-b">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between items-center h-16">
-            <div className="flex-shrink-0">
-              <a href="/" className="hover:opacity-80 transition-opacity">
-                <h1 className="text-xl font-bold text-navy-900">Best Real Estate Agents Charlotte</h1>
-              </a>
-            </div>
-            <div className="hidden md:block">
-              <div className="ml-10 flex items-baseline space-x-4">
-                <a href="/" className="text-gray-600 hover:text-navy-900 px-3 py-2 text-sm font-medium">Home</a>
-                <a href="/#market-insights" className="text-gray-600 hover:text-navy-900 px-3 py-2 text-sm font-medium">About Charlotte</a>
-                <Button 
-                  asChild 
-                  className="bg-navy-900 text-white hover:bg-navy-800"
-                >
-                  <a href="/#contact">Contact</a>
-                </Button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </nav>
+      <SEOHead
+        title="Uptown Charlotte Market Update June 2025 | Urban Real Estate"
+        description="Latest Uptown Charlotte real estate market data from top agents. June 2025 urban living market brief with high-rise condos and downtown lifestyle trends."
+        keywords="uptown charlotte real estate, uptown charlotte market update, charlotte downtown condos, urban living charlotte"
+        canonicalUrl="https://www.top5charlotteagents.com/market-updates/uptown-charlotte"
+      />
+      <SharedHeader />
 
       {/* Hero Section */}
       <section className="bg-navy-900 text-white py-16">

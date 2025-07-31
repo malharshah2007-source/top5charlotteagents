@@ -8,30 +8,13 @@ import { SharedHeader } from "@/components/shared-header";
 export default function DavidsonMarketUpdate() {
   return (
     <>
-      {/* Header Navigation */}
-      <nav className="bg-white shadow-sm border-b">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between items-center h-16">
-            <div className="flex-shrink-0">
-              <a href="/" className="hover:opacity-80 transition-opacity">
-                <h1 className="text-xl font-bold text-navy-900">Best Real Estate Agents Charlotte</h1>
-              </a>
-            </div>
-            <div className="hidden md:block">
-              <div className="ml-10 flex items-baseline space-x-4">
-                <a href="/" className="text-gray-600 hover:text-navy-900 px-3 py-2 text-sm font-medium">Home</a>
-                <a href="/#market-insights" className="text-gray-600 hover:text-navy-900 px-3 py-2 text-sm font-medium">About Charlotte</a>
-                <Button 
-                  asChild 
-                  className="bg-navy-900 text-white hover:bg-navy-800"
-                >
-                  <a href="/#contact">Contact</a>
-                </Button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </nav>
+      <SEOHead
+        title="Davidson NC Market Update June 2025 | Real Estate Analysis"
+        description="Latest Davidson real estate market data from top Charlotte agents. June 2025 market brief with pricing trends, inventory levels, and sales analysis."
+        keywords="davidson nc real estate, davidson market update, charlotte area real estate, davidson homes for sale"
+        canonicalUrl="https://www.top5charlotteagents.com/market-updates/davidson"
+      />
+      <SharedHeader />
 
       {/* Hero Section */}
       <section className="bg-navy-900 text-white py-16">

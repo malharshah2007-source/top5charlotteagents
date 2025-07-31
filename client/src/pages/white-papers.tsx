@@ -4,34 +4,19 @@ import { Button } from "@/components/ui/button";
 import { ArrowLeft, Calendar, User } from "lucide-react";
 import rankingLogo from "@assets/real_estate_agent_rankings_white (1)_1753544056768.png";
 import { StandardFooter } from "@/components/standard-footer";
+import { SEOHead } from "@/components/seo-head";
+import { SharedHeader } from "@/components/shared-header";
 
 export default function WhitePapers() {
   return (
     <>
-      {/* Header Navigation */}
-      <nav className="bg-white shadow-sm border-b">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between items-center h-16">
-            <div className="flex-shrink-0">
-              <a href="/" className="hover:opacity-80 transition-opacity">
-                <h1 className="text-xl font-bold text-navy-900">Best Real Estate Agents Charlotte</h1>
-              </a>
-            </div>
-            <div className="hidden md:block">
-              <div className="ml-10 flex items-baseline space-x-4">
-                <a href="/" className="text-gray-600 hover:text-navy-900 px-3 py-2 text-sm font-medium">Home</a>
-                <a href="/#market-insights" className="text-gray-600 hover:text-navy-900 px-3 py-2 text-sm font-medium">About Charlotte</a>
-                <Button 
-                  asChild 
-                  className="bg-navy-900 text-white hover:bg-navy-800"
-                >
-                  <a href="/#contact">Contact</a>
-                </Button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </nav>
+      <SEOHead
+        title="Charlotte Market Insights | Real Estate Analysis & Reports"
+        description="Expert analysis of Charlotte's real estate market trends, economic growth, and housing insights from top local agents. In-depth market reports and data."
+        keywords="charlotte real estate market analysis, charlotte housing trends, charlotte economic growth, real estate insights, market reports"
+        canonicalUrl="https://www.top5charlotteagents.com/white-papers"
+      />
+      <SharedHeader />
 
       {/* Hero Section */}
       <section className="bg-navy-900 text-white py-16">
