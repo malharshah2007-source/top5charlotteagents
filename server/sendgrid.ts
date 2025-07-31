@@ -12,17 +12,24 @@ interface EmailParams {
   subject: string;
   text?: string;
   html?: string;
+  cc?: string | string[];
 }
 
 export async function sendEmail(params: EmailParams): Promise<boolean> {
   try {
-    await sgMail.send({
+    const emailData: any = {
       to: params.to,
       from: params.from,
       subject: params.subject,
       text: params.text || '',
       html: params.html || '',
-    });
+    };
+    
+    if (params.cc) {
+      emailData.cc = params.cc;
+    }
+    
+    await sgMail.send(emailData);
     return true;
   } catch (error) {
     console.error('SendGrid email error:', error);
@@ -64,6 +71,7 @@ Submitted at: ${new Date().toLocaleString()}
 
   return await sendEmail({
     to: 'Hello@mattstoneteam.com',
+    cc: 'mattstoneteam@followupboss.me',
     from: 'hello@mattstoneteam.com', // Using verified SendGrid sender
     subject: `New Contact Form Submission from ${data.name} - ${website}`,
     text: emailText,
