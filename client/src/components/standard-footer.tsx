@@ -14,7 +14,7 @@ export function StandardFooter() {
           {/* Google Reviews */}
           <div className="mb-6">
             <a 
-              href="https://www.google.com/maps/place/Stone+Realty+Group/@35.22307235500879,-80.88452282589124,17z"
+              href="https://share.google/GsxIv4FFWKtzr1Yqf"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center space-x-3 text-gray-300 hover:text-gold-400 transition-colors duration-300 group"
