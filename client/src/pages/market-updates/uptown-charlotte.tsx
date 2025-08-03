@@ -9,8 +9,8 @@ export default function UptownCharlotteMarketUpdate() {
   return (
     <>
       <SEOHead
-        title="Uptown Charlotte Market Update June 2025 | Urban Real Estate"
-        description="Latest Uptown Charlotte real estate market data from top agents. June 2025 urban living market brief with high-rise condos and downtown lifestyle trends."
+        title="Uptown Charlotte Market Update 2025 | Urban Real Estate"
+        description="Latest Uptown Charlotte real estate market data from top agents. 2025 urban living market brief with high-rise condos and downtown lifestyle trends."
         keywords="uptown charlotte real estate, uptown charlotte market update, charlotte downtown condos, urban living charlotte"
         canonicalUrl="https://www.top5charlotteagents.com/market-updates/uptown-charlotte"
       />
@@ -31,14 +31,14 @@ export default function UptownCharlotteMarketUpdate() {
               Uptown Charlotte <span className="text-gold-400">Market Update</span>
             </h1>
             <p className="text-xl text-blue-100 mb-4">
-              June 2025 Real Estate Market Brief - Urban Living
+              2025 Real Estate Market Brief - Urban Living
             </p>
             <div className="text-center mb-8">
               <p className="text-blue-200 text-lg mb-2">Market Analysis by</p>
               <div className="inline-flex items-center bg-white/10 rounded-lg px-4 py-2">
                 <div className="text-left">
                   <div className="font-bold text-gold-400">Mackenzie Siek</div>
-                  <div className="text-sm text-blue-100">Stone Realty Group | Published January 28, 2025</div>
+                  <div className="text-sm text-blue-100">Stone Realty Group | Published July 27, 2025</div>
                 </div>
               </div>
             </div>

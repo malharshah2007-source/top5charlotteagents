@@ -9,8 +9,8 @@ export default function CharlotteMarketUpdate() {
   return (
     <>
       <SEOHead
-        title="Charlotte NC Market Update June 2025 | Real Estate Analysis"
-        description="Latest Charlotte real estate market data from top agents. June 2025 market brief with economic outlook, population growth impact, and housing trends."
+        title="Charlotte NC Market Update 2025 | Real Estate Analysis"
+        description="Latest Charlotte real estate market data from top agents. 2025 market brief with economic outlook, population growth impact, and housing trends."
         keywords="charlotte nc real estate, charlotte market update, charlotte homes for sale, charlotte real estate trends"
         canonicalUrl="https://www.top5charlotteagents.com/market-updates/charlotte"
       />
@@ -31,14 +31,14 @@ export default function CharlotteMarketUpdate() {
               City of Charlotte <span className="text-gold-400">Market Update</span>
             </h1>
             <p className="text-xl text-blue-100 mb-4">
-              June 2025 Real Estate Market Brief
+              2025 Real Estate Market Brief
             </p>
             <div className="text-center mb-8">
               <p className="text-blue-200 text-lg mb-2">Market Analysis by</p>
               <div className="inline-flex items-center bg-white/10 rounded-lg px-4 py-2">
                 <div className="text-left">
                   <div className="font-bold text-gold-400">Hasty Millen</div>
-                  <div className="text-sm text-blue-100">Stone Realty Group | Published January 28, 2025</div>
+                  <div className="text-sm text-blue-100">Stone Realty Group | Published July 27, 2025</div>
                 </div>
               </div>
             </div>

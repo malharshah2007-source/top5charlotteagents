@@ -9,8 +9,8 @@ export default function BelmontMarketUpdate() {
   return (
     <>
       <SEOHead
-        title="Belmont NC Market Update June 2025 | Real Estate Analysis"
-        description="Latest Belmont real estate market data from top Charlotte agents. June 2025 market brief with historic charm, new developments, and community growth trends."
+        title="Belmont NC Market Update 2025 | Real Estate Analysis"
+        description="Latest Belmont real estate market data from top Charlotte agents. 2025 market brief with historic charm, new developments, and community growth trends."
         keywords="belmont nc real estate, belmont market update, charlotte area real estate, belmont homes for sale"
         canonicalUrl="https://www.top5charlotteagents.com/market-updates/belmont"
       />
@@ -31,14 +31,14 @@ export default function BelmontMarketUpdate() {
               Belmont <span className="text-gold-400">Market Update</span>
             </h1>
             <p className="text-xl text-blue-100 mb-4">
-              June 2025 Real Estate Market Brief
+              2025 Real Estate Market Brief
             </p>
             <div className="text-center mb-8">
               <p className="text-blue-200 text-lg mb-2">Market Analysis by</p>
               <div className="inline-flex items-center bg-white/10 rounded-lg px-4 py-2">
                 <div className="text-left">
                   <div className="font-bold text-gold-400">Josh Stone</div>
-                  <div className="text-sm text-blue-100">Stone Realty Group | Published January 28, 2025</div>
+                  <div className="text-sm text-blue-100">Stone Realty Group | Published July 27, 2025</div>
                 </div>
               </div>
             </div>

@@ -29,15 +29,7 @@ export async function sendEmail(params: EmailParams): Promise<boolean> {
       emailData.cc = params.cc;
     }
     
-    console.log('Sending email via SendGrid:', {
-      to: emailData.to,
-      cc: emailData.cc,
-      from: emailData.from,
-      subject: emailData.subject,
-    });
-    
-    const result = await sgMail.send(emailData);
-    console.log('SendGrid send result:', result[0]?.statusCode);
+    await sgMail.send(emailData);
     return true;
   } catch (error: any) {
     console.error('SendGrid email error:', error);
@@ -55,13 +47,6 @@ export async function sendContactFormEmail(data: {
   goals?: string | null;
 }): Promise<boolean> {
   const website = 'top5charlotteagents.com';
-  
-  console.log('Preparing to send contact form email:', {
-    to: 'Hello@mattstoneteam.com',
-    cc: 'mattstoneteam@followupboss.me',
-    from: 'hello@mattstoneteam.com',
-    subject: `New Contact Form Submission from ${data.name} - ${website}`,
-  });
   
   const emailText = `
 New contact form submission from ${website}:
@@ -87,7 +72,7 @@ Submitted at: ${new Date().toLocaleString()}
 <p><strong>Submitted at:</strong> ${new Date().toLocaleString()}</p>
   `;
 
-  const result = await sendEmail({
+  return await sendEmail({
     to: 'Hello@mattstoneteam.com',
     cc: 'mattstoneteam@followupboss.me',
     from: 'hello@mattstoneteam.com', // Using verified SendGrid sender
@@ -95,7 +80,4 @@ Submitted at: ${new Date().toLocaleString()}
     text: emailText,
     html: emailHtml,
   });
-  
-  console.log('Contact form email send result:', result);
-  return result;
 }
