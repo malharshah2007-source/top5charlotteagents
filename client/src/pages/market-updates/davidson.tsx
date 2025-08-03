@@ -15,7 +15,6 @@ export default function DavidsonMarketUpdate() {
         canonicalUrl="https://www.top5charlotteagents.com/market-updates/davidson"
       />
       <SharedHeader />
-
       {/* Hero Section */}
       <section className="bg-navy-900 text-white py-16">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -37,7 +36,7 @@ export default function DavidsonMarketUpdate() {
               <p className="text-blue-200 text-lg mb-2">Market Analysis by</p>
               <div className="inline-flex items-center bg-white/10 rounded-lg px-4 py-2">
                 <div className="text-left">
-                  <div className="font-bold text-gold-400">Matthew Coles</div>
+                  <div className="font-bold text-gold-400 text-center">Matthew Coles</div>
                   <div className="text-sm text-blue-100">Stone Realty Group | Published July 27, 2025</div>
                 </div>
               </div>
@@ -64,7 +63,6 @@ export default function DavidsonMarketUpdate() {
           </div>
         </div>
       </section>
-
       {/* Market Analysis Content */}
       <section className="py-16 bg-white">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -122,7 +120,6 @@ export default function DavidsonMarketUpdate() {
           </Card>
         </div>
       </section>
-
       {/* Footer */}
       {/* Agent Contact CTA Section */}
       <section className="py-16 bg-navy-900 text-white">
@@ -154,7 +151,6 @@ export default function DavidsonMarketUpdate() {
 
         </div>
       </section>
-
       <StandardFooter />
     </>
   );
