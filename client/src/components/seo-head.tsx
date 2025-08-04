@@ -56,7 +56,17 @@ export function SEOHead({ title, description, keywords, canonicalUrl, ogImage }:
       { property: 'og:description', content: description },
       { property: 'og:type', content: 'website' },
       { property: 'og:url', content: canonicalUrl || window.location.href },
-      { property: 'og:image', content: ogImage || 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&h=630' },
+      { property: 'og:image', content: ogImage || 'https://www.top5charlotteagents.com/stone-realty-group-logo.png' },
+      { property: 'og:site_name', content: 'Top 5 Charlotte Agents - Stone Realty Group' },
+      { property: 'og:locale', content: 'en_US' },
+    ];
+
+    // Set Twitter Card tags
+    const twitterTags = [
+      { name: 'twitter:card', content: 'summary_large_image' },
+      { name: 'twitter:title', content: title },
+      { name: 'twitter:description', content: description },
+      { name: 'twitter:image', content: ogImage || 'https://www.top5charlotteagents.com/stone-realty-group-logo.png' },
     ];
 
     ogTags.forEach(({ property, content }) => {
@@ -66,6 +76,47 @@ export function SEOHead({ title, description, keywords, canonicalUrl, ogImage }:
       } else {
         const meta = document.createElement('meta');
         meta.setAttribute('property', property);
+        meta.content = content;
+        document.head.appendChild(meta);
+      }
+    });
+
+    // Set Twitter Card tags
+    twitterTags.forEach(({ name, content }) => {
+      const existingTag = document.querySelector(`meta[name="${name}"]`);
+      if (existingTag) {
+        existingTag.setAttribute('content', content);
+      } else {
+        const meta = document.createElement('meta');
+        meta.name = name;
+        meta.content = content;
+        document.head.appendChild(meta);
+      }
+    });
+
+    // Set additional SEO meta tags
+    const additionalTags = [
+      { name: 'robots', content: 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1' },
+      { name: 'author', content: 'Stone Realty Group' },
+      { name: 'viewport', content: 'width=device-width, initial-scale=1.0' },
+      { 'http-equiv': 'Content-Type' as const, content: 'text/html; charset=utf-8' },
+    ] as const;
+
+    additionalTags.forEach((tag) => {
+      const { name, content } = tag;
+      const httpEquiv = 'http-equiv' in tag ? tag['http-equiv'] : undefined;
+      const selector = httpEquiv ? `meta[http-equiv="${httpEquiv}"]` : `meta[name="${name}"]`;
+      const existingTag = document.querySelector(selector);
+      
+      if (existingTag) {
+        existingTag.setAttribute('content', content);
+      } else {
+        const meta = document.createElement('meta');
+        if (httpEquiv) {
+          meta.setAttribute('http-equiv', httpEquiv);
+        } else if (name) {
+          meta.name = name;
+        }
         meta.content = content;
         document.head.appendChild(meta);
       }

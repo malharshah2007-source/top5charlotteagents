@@ -7,8 +7,13 @@ import { z } from "zod";
 import path from "path";
 import fs from "fs";
 import { generateSitemapXML } from "./sitemap-generator";
+import { addSEOHeaders } from "./seo-enhancer";
+import { generateSEOReport, generateGSCRecommendations } from "./seo-validator";
 
 export async function registerRoutes(app: Express): Promise<Server> {
+  // Add SEO enhancement middleware
+  app.use(addSEOHeaders);
+  
   // Serve sitemap.xml dynamically with current lastmod dates
   app.get("/sitemap.xml", (req, res) => {
     try {
@@ -32,17 +37,56 @@ export async function registerRoutes(app: Express): Promise<Server> {
     res.redirect(301, '/sitemap.xml');
   });
 
+  // Add redirects for common variations
+  app.get("/sitemap.txt", (req, res) => {
+    res.redirect(301, '/sitemap.xml');
+  });
+
+  // SEO validation and report endpoint
+  app.get("/api/seo-report", (req, res) => {
+    try {
+      const report = generateSEOReport();
+      const recommendations = generateGSCRecommendations();
+      
+      res.json({
+        success: true,
+        report,
+        recommendations,
+        timestamp: new Date().toISOString()
+      });
+    } catch (error) {
+      console.error('Error generating SEO report:', error);
+      res.status(500).json({
+        success: false,
+        error: 'Failed to generate SEO report'
+      });
+    }
+  });
+
+  // Handle trailing slash redirects consistently
+  app.get("*", (req, res, next) => {
+    if (req.path !== '/' && req.path.endsWith('/')) {
+      const newPath = req.path.slice(0, -1);
+      return res.redirect(301, newPath + (req.url.includes('?') ? req.url.substring(req.path.length) : ''));
+    }
+    next();
+  });
+
   // Serve robots.txt
   app.get("/robots.txt", (req, res) => {
     try {
       const robotsTxt = `User-agent: *
 Allow: /
 
-# Block access to private files
+# Block access to private files and development routes
 Disallow: /api/
 Disallow: /*.json$
 Disallow: /server/
 Disallow: /client/
+Disallow: /src/
+Disallow: /@*
+Disallow: /admin
+Disallow: /node_modules/
 
 # Allow important files for SEO
 Allow: /sitemap.xml
@@ -51,8 +95,15 @@ Allow: /robots.txt
 # Sitemap location
 Sitemap: https://www.top5charlotteagents.com/sitemap.xml
 
-# Crawl-delay for politeness
-Crawl-delay: 1`;
+# Crawl-delay for politeness  
+Crawl-delay: 1
+
+# Additional directives for better indexing
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /`;
 
       res.set({
         'Content-Type': 'text/plain',
