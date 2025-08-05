@@ -44,15 +44,14 @@ export function FooterAccessibility() {
   return (
     <div className="relative">
       {/* Accessibility Button */}
-      <Button
+      <button
         onClick={() => setIsOpen(!isOpen)}
-        variant="ghost"
-        className="text-gray-300 hover:text-white transition-colors p-0"
+        className="text-gray-300 hover:text-white transition-colors"
         aria-label="Open accessibility tools"
         title="Accessibility Tools"
       >
         Accessibility
-      </Button>
+      </button>
 
       {/* Accessibility Panel */}
       {isOpen && (
