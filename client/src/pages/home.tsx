@@ -402,13 +402,10 @@ export default function Home() {
           </Card>
         </div>
       </section>
-
       {/* Agent Matcher Section */}
       <AgentMatcher agents={agents} />
-
       {/* Ranking Methodology Section */}
       <RankingMethodology />
-
       {/* Top Agents Section */}
       <section id="agents" className="pt-8 pb-4 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -550,7 +547,7 @@ export default function Home() {
       <section id="contact" className="py-16 bg-navy-900 text-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold mb-6">Ready to Work with Charlotte's Best?</h2>
+            <h2 className="text-3xl md:text-4xl font-bold mb-6">Ready to Work with Charlotte's Best Real Estate Agents?</h2>
             <p className="text-xl text-gray-300 mb-6">Get in Touch</p>
           </div>
           
