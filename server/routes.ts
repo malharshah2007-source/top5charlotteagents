@@ -9,10 +9,13 @@ import fs from "fs";
 import { generateSitemapXML } from "./sitemap-generator";
 import { addSEOHeaders } from "./seo-enhancer";
 import { generateSEOReport, generateGSCRecommendations } from "./seo-validator";
+import { generateRealEstateAgentSchema, generateLocalBusinessSchema, STONE_REALTY_AGENTS, STONE_REALTY_BUSINESS, generateArticleSchema } from "./schema-markup";
+import { recordWebVitals, getPerformanceAnalytics, performanceMiddleware, generatePerformanceRecommendations, getWebVitalsScript } from "./performance-monitor";
 
 export async function registerRoutes(app: Express): Promise<Server> {
-  // Add SEO enhancement middleware
+  // Add SEO enhancement and performance monitoring middleware
   app.use(addSEOHeaders);
+  app.use(performanceMiddleware);
   
   // Serve sitemap.xml dynamically with current lastmod dates
   app.get("/sitemap.xml", (req, res) => {
@@ -60,6 +63,98 @@ export async function registerRoutes(app: Express): Promise<Server> {
         success: false,
         error: 'Failed to generate SEO report'
       });
+    }
+  });
+
+  // Advanced Schema Markup endpoints
+  app.get("/api/schema/agents", (req, res) => {
+    try {
+      const schemas = STONE_REALTY_AGENTS.map(agent => ({
+        agent: agent.name,
+        schema: generateRealEstateAgentSchema(agent)
+      }));
+      
+      res.json({
+        success: true,
+        schemas,
+        timestamp: new Date().toISOString()
+      });
+    } catch (error) {
+      console.error('Error generating agent schemas:', error);
+      res.status(500).json({ success: false, error: 'Failed to generate agent schemas' });
+    }
+  });
+
+  app.get("/api/schema/business", (req, res) => {
+    try {
+      const schema = generateLocalBusinessSchema(STONE_REALTY_BUSINESS);
+      
+      res.json({
+        success: true,
+        schema,
+        timestamp: new Date().toISOString()
+      });
+    } catch (error) {
+      console.error('Error generating business schema:', error);
+      res.status(500).json({ success: false, error: 'Failed to generate business schema' });
+    }
+  });
+
+  app.get("/api/schema/article/:market", (req, res) => {
+    try {
+      const market = req.params.market;
+      const article = {
+        headline: `${market.replace('-', ' ').toUpperCase()} Real Estate Market Analysis 2025`,
+        description: `Expert analysis of ${market.replace('-', ' ')} real estate market trends, pricing, and opportunities.`,
+        author: "Stone Realty Group",
+        datePublished: "2025-07-27",
+        dateModified: new Date().toISOString().split('T')[0],
+        url: `https://www.top5charlotteagents.com/market-updates/${market}`,
+        image: "https://www.top5charlotteagents.com/charlotte-market-analysis.jpg"
+      };
+      
+      const schema = generateArticleSchema(article);
+      
+      res.json({
+        success: true,
+        schema,
+        timestamp: new Date().toISOString()
+      });
+    } catch (error) {
+      console.error('Error generating article schema:', error);
+      res.status(500).json({ success: false, error: 'Failed to generate article schema' });
+    }
+  });
+
+  // Web Vitals and Performance Monitoring endpoints
+  app.post("/api/web-vitals", recordWebVitals);
+
+  app.get("/api/performance", (req, res) => {
+    try {
+      const analytics = getPerformanceAnalytics();
+      const recommendations = generatePerformanceRecommendations();
+      
+      res.json({
+        success: true,
+        analytics,
+        recommendations,
+        timestamp: new Date().toISOString()
+      });
+    } catch (error) {
+      console.error('Error getting performance analytics:', error);
+      res.status(500).json({ success: false, error: 'Failed to get performance data' });
+    }
+  });
+
+  app.get("/api/web-vitals-script", (req, res) => {
+    try {
+      const script = getWebVitalsScript();
+      res.setHeader('Content-Type', 'application/javascript');
+      res.setHeader('Cache-Control', 'public, max-age=3600');
+      res.send(script);
+    } catch (error) {
+      console.error('Error generating web vitals script:', error);
+      res.status(500).send('// Error loading web vitals script');
     }
   });
 

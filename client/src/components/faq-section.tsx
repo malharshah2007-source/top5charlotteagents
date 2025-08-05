@@ -105,7 +105,7 @@ export function FAQSection() {
                   />
                 </button>
                 {openItems.includes(index) && (
-                  <div className="px-6 pb-6">
+                  <div className="px-6 pt-[13px] pb-[13px]">
                     <p className="text-gray-700 leading-relaxed">
                       {faq.answer}
                     </p>

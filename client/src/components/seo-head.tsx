@@ -13,6 +13,13 @@ export function SEOHead({ title, description, keywords, canonicalUrl, ogImage }:
     // Set document title
     document.title = title;
 
+    // Load Web Vitals monitoring script
+    const webVitalsScript = document.createElement('script');
+    webVitalsScript.src = '/api/web-vitals-script';
+    webVitalsScript.async = true;
+    webVitalsScript.defer = true;
+    document.head.appendChild(webVitalsScript);
+
     // Set meta description
     const metaDescription = document.querySelector('meta[name="description"]');
     if (metaDescription) {
