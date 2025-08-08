@@ -30,14 +30,6 @@ export function SharedHeader({ activeRoute }: SharedHeaderProps) {
               <Button 
                 asChild 
                 className="bg-navy-900 text-white hover:bg-navy-800"
-                onClick={() => trackEvent('header_contact_click', 'contact', 'header')}
-                aria-label="Contact our real estate agents"
-              >
-                <a href="/#contact">Contact</a>
-              </Button>
-              <Button 
-                asChild 
-                className="bg-navy-900 text-white hover:bg-navy-800"
                 onClick={() => trackEvent('header_schedule_call_click', 'contact', 'schedule_call')}
                 aria-label="Schedule a call with our real estate agents"
               >
