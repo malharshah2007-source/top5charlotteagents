@@ -35,6 +35,14 @@ export function SharedHeader({ activeRoute }: SharedHeaderProps) {
               >
                 <a href="/#contact">Contact</a>
               </Button>
+              <Button 
+                asChild 
+                className="bg-navy-900 text-white hover:bg-navy-800"
+                onClick={() => trackEvent('header_schedule_call_click', 'contact', 'schedule_call')}
+                aria-label="Schedule a call with our real estate agents"
+              >
+                <a href="https://calendly.com/mattstoneteam/eval" target="_blank" rel="noopener noreferrer">Schedule a Call</a>
+              </Button>
             </div>
           </div>
         </div>
