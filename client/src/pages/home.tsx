@@ -218,10 +218,10 @@ export default function Home() {
         <div className="absolute inset-0 bg-black/20"></div>
         <div className="container relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 flex items-center min-h-[600px]">
           <div className="hero-content text-center w-full bg-gray-900/60 backdrop-blur-sm rounded-2xl p-6 md:p-9 max-w-3xl mx-auto">
-            <div className="hero-title text-3xl md:text-5xl font-bold mb-6 leading-tight text-white">
+            <h1 className="hero-title text-3xl md:text-5xl font-bold mb-6 leading-tight text-white">
               Top 5 Best Real Estate Agents in{" "}
               <span className="text-gold-400">Charlotte NC</span> 2025
-            </div>
+            </h1>
             <p className="hero-subtitle text-xl md:text-2xl mb-8 text-gray-100 max-w-3xl mx-auto">
               Meet the elite real estate professionals who consistently deliver exceptional results for buyers and sellers in the Queen City
             </p>
@@ -241,9 +241,9 @@ export default function Home() {
       {/* Above-the-Fold Section */}
       <section className="py-8 bg-white">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h1 className="text-4xl md:text-5xl font-bold text-navy-900 mb-4">
+          <h2 className="text-4xl md:text-5xl font-bold text-navy-900 mb-4">
             Best Real Estate Agents in Charlotte NC - Top 5 Rankings
-          </h1>
+          </h2>
           <p className="text-xl md:text-2xl text-gray-700 font-medium">
             Vetted by performance. Trusted by locals. Powered by Stone Realty Group.
           </p>
