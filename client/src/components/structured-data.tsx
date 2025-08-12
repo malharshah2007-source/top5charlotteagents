@@ -266,15 +266,16 @@ export function StructuredData({ agents }: StructuredDataProps) {
     // Combine schemas with primary entity first
     const combinedSchema = [primaryEntitySchema, faqSchema, serviceAreaSchema];
 
-    const existingScript = document.querySelector('script[type="application/ld+json"]');
-    if (existingScript) {
-      existingScript.textContent = JSON.stringify(combinedSchema);
-    } else {
-      const script = document.createElement('script');
-      script.type = 'application/ld+json';
-      script.textContent = JSON.stringify(combinedSchema);
-      document.head.appendChild(script);
-    }
+    // Remove ALL existing schema scripts to avoid conflicts
+    const existingScripts = document.querySelectorAll('script[type="application/ld+json"]');
+    existingScripts.forEach(script => script.remove());
+
+    // Create a single new schema script with our consolidated data
+    const script = document.createElement('script');
+    script.type = 'application/ld+json';
+    script.textContent = JSON.stringify(combinedSchema, null, 2);
+    script.id = 'primary-schema';
+    document.head.appendChild(script);
   }, [agents]);
 
   return null;
