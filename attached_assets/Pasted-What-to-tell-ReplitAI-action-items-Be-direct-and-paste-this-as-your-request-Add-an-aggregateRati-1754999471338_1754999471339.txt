@@ -1,0 +1,51 @@
+What to tell ReplitAI (action items)
+Be direct and paste this as your request:
+
+Add an aggregateRating to the main entity JSON-LD wherever multiple reviews are present. Use a single primary entity (@type: LocalBusiness or RealEstateAgent) with a stable @id, then include aggregateRating and (optionally) a curated subset of review objects.
+
+Ensure only one primary entity per page. Nest review and aggregateRating under that entity. Do not mark up multiple businesses on a single page; if it’s a directory or list page, remove review markup from list items (review snippets are for single-item pages).
+
+Validate with Google’s Rich Results Test and fix any remaining warnings (missing name, url, image, etc.). Then re-submit in Search Console.
+
+JSON-LD template to implement
+Ask ReplitAI to merge real values and install site-wide where relevant (one entity per page):
+
+html
+Copy
+Edit
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "RealEstateAgent",
+  "@id": "https://www.top5charlotteagents.com/#srg",
+  "name": "Stone Realty Group",
+  "url": "https://www.top5charlotteagents.com/",
+  "image": "https://www.top5charlotteagents.com/path/to/logo.jpg",
+  "telephone": "+1-XXX-XXX-XXXX",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "123 Example St",
+    "addressLocality": "Charlotte",
+    "addressRegion": "NC",
+    "postalCode": "28202",
+    "addressCountry": "US"
+  },
+  "aggregateRating": {
+    "@type": "AggregateRating",
+    "ratingValue": "4.9",
+    "reviewCount": "187"
+  },
+  "review": [
+    {
+      "@type": "Review",
+      "author": { "@type": "Person", "name": "Jane D." },
+      "datePublished": "2025-07-18",
+      "reviewBody": "Fantastic experience...",
+      "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" }
+    }
+    // Optionally include a few representative reviews; not required if you have aggregateRating.
+  ]
+}
+</script>
+Extra notes (so you’re covered)
+If any page lists multiple agents/businesses, remove Review markup there. Use review schema only on a single-agent/business profile page.
