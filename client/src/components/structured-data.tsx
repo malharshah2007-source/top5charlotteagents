@@ -80,8 +80,8 @@ export function StructuredData({ agents }: StructuredDataProps) {
       "priceRange": "$$",
       "aggregateRating": {
         "@type": "AggregateRating",
-        "ratingValue": "4.8",
-        "reviewCount": "987",
+        "ratingValue": "5.0",
+        "reviewCount": "574",
         "bestRating": "5",
         "worstRating": "1"
       },
