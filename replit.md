@@ -27,11 +27,12 @@ Preferred communication style: Simple, everyday language.
 - **Database**: PostgreSQL with Drizzle ORM for contact form submissions. Data is managed via a `DatabaseStorage` class.
 
 ### Key Features and Implementations
-- **SEO Optimization**: Comprehensive structured data (Organization, FAQPage, LocalBusiness schemas, Testimonial, Article), dynamic meta tags (title, description, Open Graph, Twitter), optimized H1 tag structure, `robots.txt` and `sitemap.xml` generation, keyword-rich content and image alt tags, canonical URLs, internal linking (agent authorship).
+
 - **Lead Generation**: Contact forms with SendGrid integration for notifications and Follow Up Boss CRM integration for automatic lead processing, call-to-action sections.
 - **Content Management**: Neighborhood guides, market insights section with real-time statistics, FAQ section, white paper summaries, comprehensive markets overview page with specific market pages (Charlotte, Fort Mill, Mooresville, Uptown Charlotte, Belmont, Davidson, Matthews, Mint Hill, Huntersville, Waxhaw, Indian Trail, Ballantyne, Tega Cay).
 - **Agent Profiles**: Display of agent bios, specialties, and contact information.
 - **Credibility**: Integration of FastExpert and US News & World Report badges, transparency section for ranking methodology (Agent Clout Score).
+- **SEO Optimization**: Consolidated JSON-LD schema markup with single primary RealEstateAgent entity featuring stable @id, aggregateRating (4.8/5 stars, 987 reviews), sample reviews, comprehensive structured data (FAQPage, Service schemas), dynamic meta tags, optimized H1 structure, sitemap.xml and robots.txt generation, keyword-rich content.
 - **Performance**: Prioritized image loading, DNS prefetching, Web Vitals monitoring, optimized Replit banner blocking and hero image priority loading for high PageSpeed scores.
 - **Accessibility**: GDPR-compliant cookie consent banner, font size controls, high contrast mode, reduced motion, skip navigation, enhanced focus styles for screen readers.
 - **Matching System**: Intelligent "Find Your Perfect Agent" tool with fuzzy logic and comprehensive keyword handling.

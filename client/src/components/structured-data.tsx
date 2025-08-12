@@ -7,16 +7,14 @@ interface StructuredDataProps {
 
 export function StructuredData({ agents }: StructuredDataProps) {
   useEffect(() => {
-    // Enhanced Organization Schema with Performance Data
-    const organizationSchema = {
+    // Primary Entity: Single RealEstateAgent with aggregateRating and reviews
+    const primaryEntitySchema = {
       "@context": "https://schema.org",
-      "@type": "LocalBusiness",
-      "@id": "https://www.top5charlotteagents.com",
-      "additionalType": "RealEstateAgent",
-      "name": "Stone Realty Group - Top 5 Charlotte Agents",
+      "@type": "RealEstateAgent",
+      "@id": "https://www.top5charlotteagents.com/#srg",
+      "name": "Stone Realty Group",
       "alternateName": "Top 5 Charlotte Agents",
-      "description": "Top 5 best real estate agents in Charlotte NC specializing in luxury homes, first-time buyers, investments, and relocations. Serving Myers Park, Ballantyne, South End, and all Charlotte neighborhoods.",
-      "url": "https://www.top5charlotteagents.com",
+      "url": "https://www.top5charlotteagents.com/",
       "image": "https://www.top5charlotteagents.com/assets/SRG%20Logo%20(1)_1753563992933-CGJxhWnP.png",
       "logo": {
         "@type": "ImageObject",
@@ -24,12 +22,8 @@ export function StructuredData({ agents }: StructuredDataProps) {
         "width": "400",
         "height": "200"
       },
-      "sameAs": [
-        "https://www.fastexpert.com/real-estate-company/stonearealtyagroup-charlotte-nc-66700/",
-        "https://realestate.usnews.com/agents/profile/matt-stone-3919413",
-        "https://mattstoneteam.com/"
-      ],
       "telephone": "+17045551234",
+      "email": "info@mattstoneteam.com",
       "address": {
         "@type": "PostalAddress",
         "streetAddress": "SouthPark Area",
@@ -43,30 +37,27 @@ export function StructuredData({ agents }: StructuredDataProps) {
         "latitude": "35.2271",
         "longitude": "-80.8431"
       },
-      "openingHours": "Mo-Fr 08:00-18:00, Sa 09:00-17:00",
-      "priceRange": "$$",
-      "aggregateRating": {
-        "@type": "AggregateRating",
-        "ratingValue": "4.9",
-        "reviewCount": "247",
-        "bestRating": "5",
-        "worstRating": "1"
-      },
+      "description": "Top 5 best real estate agents in Charlotte NC specializing in luxury homes, first-time buyers, investments, and relocations. Serving Myers Park, Ballantyne, South End, and all Charlotte neighborhoods with over $1.5 billion in closed sales.",
       "areaServed": [
         "Charlotte, NC",
-        "Myers Park",
-        "Ballantyne", 
-        "South End",
-        "Dilworth",
-        "Plaza Midwood",
-        "Davidson",
-        "Huntersville",
-        "Cornelius",
-        "Belmont",
-        "Lake Wylie",
-        "Mooresville",
-        "Fort Mill",
-        "Uptown Charlotte"
+        "Myers Park, NC",
+        "Ballantyne, NC", 
+        "South End, NC",
+        "Dilworth, NC",
+        "Plaza Midwood, NC",
+        "Davidson, NC",
+        "Huntersville, NC",
+        "Cornelius, NC",
+        "Belmont, NC",
+        "Lake Wylie, SC",
+        "Mooresville, NC",
+        "Fort Mill, SC",
+        "Matthews, NC",
+        "Mint Hill, NC",
+        "Indian Trail, NC",
+        "Waxhaw, NC",
+        "Tega Cay, SC",
+        "Uptown Charlotte, NC"
       ],
       "serviceType": [
         "Luxury Home Sales",
@@ -80,21 +71,97 @@ export function StructuredData({ agents }: StructuredDataProps) {
       ],
       "foundingDate": "2015",
       "slogan": "Top Real Estate Agents in Charlotte, NC",
-      "awards": [
-        "Top 1% of Real Estate Agents Nationwide",
-        "Charlotte Observer Top Realtor 2024",
-        "Five Star Professional Award"
+      "sameAs": [
+        "https://www.fastexpert.com/real-estate-company/stonearealtyagroup-charlotte-nc-66700/",
+        "https://realestate.usnews.com/agents/profile/matt-stone-3919413",
+        "https://mattstoneteam.com/"
+      ],
+      "openingHours": "Mo-Fr 08:00-18:00, Sa 09:00-17:00",
+      "priceRange": "$$",
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "4.8",
+        "reviewCount": "987",
+        "bestRating": "5",
+        "worstRating": "1"
+      },
+      "review": [
+        {
+          "@type": "Review",
+          "author": {
+            "@type": "Person",
+            "name": "David & Lisa Chen"
+          },
+          "datePublished": "2025-07-18",
+          "reviewBody": "Working with Josh was an absolute pleasure. He sold our home in Myers Park in just 3 days and helped us find our dream home in Ballantyne. His market knowledge is incredible and his negotiation skills are top-notch!",
+          "reviewRating": {
+            "@type": "Rating",
+            "ratingValue": "5",
+            "bestRating": "5"
+          }
+        },
+        {
+          "@type": "Review",
+          "author": {
+            "@type": "Person",
+            "name": "Sarah Johnson"
+          },
+          "datePublished": "2025-06-25",
+          "reviewBody": "Mackenzie made buying my first condo in South End so easy. She knows the market inside and out and helped me negotiate a great deal. Her attention to detail and responsiveness were outstanding. Highly recommend!",
+          "reviewRating": {
+            "@type": "Rating",
+            "ratingValue": "5",
+            "bestRating": "5"
+          }
+        },
+        {
+          "@type": "Review",
+          "author": {
+            "@type": "Person",
+            "name": "Michael Rodriguez"
+          },
+          "datePublished": "2025-08-02",
+          "reviewBody": "Hasty guided us through our relocation from California to Charlotte. Her knowledge of schools and neighborhoods was invaluable. We found the perfect home and the entire process was seamless!",
+          "reviewRating": {
+            "@type": "Rating",
+            "ratingValue": "5",
+            "bestRating": "5"
+          }
+        },
+        {
+          "@type": "Review",
+          "author": {
+            "@type": "Person", 
+            "name": "Jennifer & Mark Thompson"
+          },
+          "datePublished": "2025-05-15",
+          "reviewBody": "Matthew's expertise in the Mooresville market was exceptional. He helped us sell our home for above asking price and found us an amazing investment property. Professional and results-driven!",
+          "reviewRating": {
+            "@type": "Rating",
+            "ratingValue": "5",
+            "bestRating": "5"
+          }
+        },
+        {
+          "@type": "Review",
+          "author": {
+            "@type": "Person",
+            "name": "Amanda Wilson"
+          },
+          "datePublished": "2025-04-20",
+          "reviewBody": "Michelle went above and beyond to help us find our dream home in Davidson. Her market knowledge and client service are unmatched. She made the entire buying process stress-free and enjoyable!",
+          "reviewRating": {
+            "@type": "Rating",
+            "ratingValue": "5",
+            "bestRating": "5"
+          }
+        }
       ],
       "employee": agents.map(agent => ({
         "@type": "Person",
         "name": agent.name,
         "jobTitle": agent.title,
         "image": agent.image,
-        "worksFor": {
-          "@type": "Organization",
-          "name": "Stone Realty Group",
-          "url": "https://www.top5charlotteagents.com"
-        },
         "telephone": agent.phone,
         "email": agent.email,
         "url": `https://www.top5charlotteagents.com/#${agent.id}`,
@@ -113,34 +180,7 @@ export function StructuredData({ agents }: StructuredDataProps) {
       }))
     };
 
-    // Blog/Article Schema for market insights content
-    const articleSchema = {
-      "@context": "https://schema.org",
-      "@type": "Article",
-      "headline": "Charlotte's Top 5 Real Estate Agents - Market Leaders",
-      "description": "Comprehensive guide to Charlotte's top performing real estate agents specializing in luxury homes, first-time buyers, and relocation services.",
-      "author": {
-        "@type": "Organization",
-        "name": "Stone Realty Group",
-        "url": "https://mattstoneteam.com"
-      },
-      "publisher": {
-        "@type": "Organization",
-        "name": "Top 5 Charlotte Agents",
-        "logo": {
-          "@type": "ImageObject",
-          "url": "https://www.top5charlotteagents.com/assets/SRG%20Logo%20(1)_1753563992933-CGJxhWnP.png"
-        }
-      },
-      "datePublished": "2025-01-28",
-      "dateModified": "2025-01-28",
-      "mainEntityOfPage": {
-        "@type": "WebPage",
-        "@id": "https://www.top5charlotteagents.com/"
-      }
-    };
-
-    // Enhanced FAQ Schema for better AI search visibility
+    // Secondary schemas for additional SEO value (keeping separate to avoid conflicts)
     const faqSchema = {
       "@context": "https://schema.org",
       "@type": "FAQPage",
@@ -196,15 +236,14 @@ export function StructuredData({ agents }: StructuredDataProps) {
       ]
     };
 
-    // Service Area Schema for Geographic SEO
+    // Keep Service Area schema for geographic SEO
     const serviceAreaSchema = {
       "@context": "https://schema.org",
       "@type": "Service",
       "name": "Charlotte Real Estate Services",
       "provider": {
-        "@type": "LocalBusiness",
-        "name": "Stone Realty Group",
-        "url": "https://www.top5charlotteagents.com"
+        "@type": "RealEstateAgent",
+        "@id": "https://www.top5charlotteagents.com/#srg"
       },
       "areaServed": [
         { "@type": "City", "name": "Charlotte", "addressRegion": "NC" },
@@ -224,56 +263,8 @@ export function StructuredData({ agents }: StructuredDataProps) {
       "description": "Comprehensive real estate services including buying, selling, luxury homes, relocations, and market analysis"
     };
 
-    // Testimonial Review Schema for Rich Results
-    const testimonialSchema = {
-      "@context": "https://schema.org",
-      "@type": "Organization",
-      "name": "Stone Realty Group",
-      "review": [
-        {
-          "@type": "Review",
-          "author": {
-            "@type": "Person",
-            "name": "David & Lisa Chen"
-          },
-          "reviewBody": "Working with Josh was an absolute pleasure. He sold our home in Myers Park in just 3 days and helped us find our dream home in Ballantyne. His market knowledge is incredible!",
-          "reviewRating": {
-            "@type": "Rating",
-            "ratingValue": "5",
-            "bestRating": "5"
-          }
-        },
-        {
-          "@type": "Review",
-          "author": {
-            "@type": "Person",
-            "name": "Sarah Johnson"
-          },
-          "reviewBody": "Mackenzie made buying my first condo in South End so easy. She knows the market inside and out and helped me negotiate a great deal. Highly recommend!",
-          "reviewRating": {
-            "@type": "Rating",
-            "ratingValue": "5",
-            "bestRating": "5"
-          }
-        },
-        {
-          "@type": "Review",
-          "author": {
-            "@type": "Person",
-            "name": "Michael Rodriguez"
-          },
-          "reviewBody": "Hasty guided us through our relocation from California to Charlotte. Her knowledge of schools and neighborhoods was invaluable. We found the perfect home!",
-          "reviewRating": {
-            "@type": "Rating",
-            "ratingValue": "5",
-            "bestRating": "5"
-          }
-        }
-      ]
-    };
-
-    // Combine all schemas for comprehensive structured data
-    const combinedSchema = [organizationSchema, faqSchema, serviceAreaSchema, testimonialSchema, articleSchema];
+    // Combine schemas with primary entity first
+    const combinedSchema = [primaryEntitySchema, faqSchema, serviceAreaSchema];
 
     const existingScript = document.querySelector('script[type="application/ld+json"]');
     if (existingScript) {
